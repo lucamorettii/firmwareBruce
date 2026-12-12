@@ -151,15 +151,15 @@ typedef struct {
 
 // Single active portal instance
 struct BackgroundPortal {
-    EvilPortal *instance;             // Portal instance
-    String portalId;                  // Unique ID for file naming
-    String ssid;                      // SSID being spoofed
-    uint8_t channel;                   // Channel this portal runs on
-    unsigned long lastHeartbeat;      // Last time we checked this portal
-    unsigned long launchTime;         // When portal was launched
-    bool hasCreds;                    // Whether credentials captured
-    String capturedPassword;          // Captured password if any
-    uint32_t clientFingerprint;       // Fingerprint of connected victim
+    EvilPortal *instance;        // Portal instance
+    String portalId;             // Unique ID for file naming
+    String ssid;                 // SSID being spoofed
+    uint8_t channel;             // Channel this portal runs on
+    unsigned long lastHeartbeat; // Last time we checked this portal
+    unsigned long launchTime;    // When portal was launched
+    bool hasCreds;               // Whether credentials captured
+    String capturedPassword;     // Captured password if any
+    uint32_t clientFingerprint;  // Fingerprint of connected victim
 };
 
 // Karma configuration

@@ -85,7 +85,6 @@ private:
     size_t _rxPos = 0;
 };
 
-
 bool nessoExpanderSetBit(uint8_t reg, uint8_t bit, bool enabled) {
     uint8_t value = 0;
     if (!M5.In_I2C.readRegister(kNessoExpanderAddress, reg, &value, 1, kDefaultI2CFrequency)) return false;

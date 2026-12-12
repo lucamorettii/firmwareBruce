@@ -72,9 +72,7 @@ public:
 
     bool openThemeFile(FS *fs, String filepath, bool overwriteConfigSettings);
     bool validateImgFile(FS *fs, String filepath);
-    const String& getThemeItemImg(const String& item) const {
-        return item;
-    };
+    const String &getThemeItemImg(const String &item) const { return item; };
     void removeTheme(void);
     FS *themeFS(void);
 };

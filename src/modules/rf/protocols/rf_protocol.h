@@ -13,14 +13,14 @@
 // A field left at 0 means "keep the module default" (do not override).
 // ---------------------------------------------------------------------------
 struct RfPreset {
-    const char *name;     // canonical preset name written/read in `.sub`
-    uint8_t modulation;   // CC1101: 0=2-FSK, 1=GFSK, 2=ASK/OOK, 4=MSK
-    float deviation;      // kHz (0 = keep default)
-    float rxBW;           // kHz (0 = keep default)
-    float dataRate;       // kbps (0 = keep default)
-    uint8_t legacyProto;  // default legacy protocol no. for OOK presets
-                          // (kept so the legacy TX path stays bit-identical;
-                          //  irrelevant for FSK/MSK/GFSK presets)
+    const char *name;    // canonical preset name written/read in `.sub`
+    uint8_t modulation;  // CC1101: 0=2-FSK, 1=GFSK, 2=ASK/OOK, 4=MSK
+    float deviation;     // kHz (0 = keep default)
+    float rxBW;          // kHz (0 = keep default)
+    float dataRate;      // kbps (0 = keep default)
+    uint8_t legacyProto; // default legacy protocol no. for OOK presets
+                         // (kept so the legacy TX path stays bit-identical;
+                         //  irrelevant for FSK/MSK/GFSK presets)
 };
 
 // ---------------------------------------------------------------------------
@@ -31,13 +31,13 @@ struct RfPreset {
 // ---------------------------------------------------------------------------
 struct RfProtocolDef {
     const char *name;
-    uint16_t te;     // base pulse length in µs
-    HighLow sync;    // sync / pilot factor ({0,0} = none)
-    HighLow zero;    // bit 0 encoding
-    HighLow one;     // bit 1 encoding
-    uint8_t bits;    // typical payload length in bits (0 = variable)
-    bool inverted;   // inverted signal level
-    uint8_t flags;   // bitmask, see RF_PF_* below
+    uint16_t te;   // base pulse length in µs
+    HighLow sync;  // sync / pilot factor ({0,0} = none)
+    HighLow zero;  // bit 0 encoding
+    HighLow one;   // bit 1 encoding
+    uint8_t bits;  // typical payload length in bits (0 = variable)
+    bool inverted; // inverted signal level
+    uint8_t flags; // bitmask, see RF_PF_* below
 };
 
 // Protocol flags bitmask.

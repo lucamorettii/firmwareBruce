@@ -19,7 +19,6 @@
 #define CMD_DELAY 500      // UI delay after commands
 #define UI_READ_DELAY 2000 // UI delay for read feedback
 
-
 static NimBLEScan *pBLEScan;
 static NimBLEClient *pClient = nullptr;
 
@@ -148,8 +147,7 @@ void BLENinebot::loop() {
                      redrawMainBorder();
                      displayTextLine("Connecting...");
                      scooterDisconnected = false;
-                     if (!pClient->connect(adv->getAddress()))
-                     {
+                     if (!pClient->connect(adv->getAddress())) {
                          displayTextLine("Connection failed.");
                          delay(UI_READ_DELAY);
                          clientDisconnect();

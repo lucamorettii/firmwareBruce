@@ -1,11 +1,11 @@
 #include "FileMenu.h"
+#include "core/connect/file_sharing.h"
+#include "core/connect/serial_commands.h"
 #include "core/display.h"
 #include "core/massStorage.h"
 #include "core/sd_functions.h"
 #include "core/utils.h"
 #include "core/wifi/webInterface.h"
-#include "core/connect/file_sharing.h"
-#include "core/connect/serial_commands.h"
 
 void FileMenu::optionsMenu() {
     options.clear();
@@ -15,15 +15,15 @@ void FileMenu::optionsMenu() {
 
 #if !defined(LITE_VERSION)
     options.push_back({"Connect", [=]() {
-        std::vector<Option> connectOpts = {
-            {"Send File", [=]() { FileSharing().sendFile(); }        },
-            {"Recv File", [=]() { FileSharing().receiveFile(); }     },
-            {"Send Cmds", [=]() { EspSerialCmd().sendCommands(); }   },
-            {"Recv Cmds", [=]() { EspSerialCmd().receiveCommands(); }},
-            {"Back",      [=]() { optionsMenu(); }                   }
-        };
-        loopOptions(connectOpts, MENU_TYPE_SUBMENU, "Connect");
-    }});
+                           std::vector<Option> connectOpts = {
+                               {"Send File", [=]() { FileSharing().sendFile(); }        },
+                               {"Recv File", [=]() { FileSharing().receiveFile(); }     },
+                               {"Send Cmds", [=]() { EspSerialCmd().sendCommands(); }   },
+                               {"Recv Cmds", [=]() { EspSerialCmd().receiveCommands(); }},
+                               {"Back",      [=]() { optionsMenu(); }                   }
+                           };
+                           loopOptions(connectOpts, MENU_TYPE_SUBMENU, "Connect");
+                       }});
 #endif
 
 #if defined(SOC_USB_OTG_SUPPORTED)

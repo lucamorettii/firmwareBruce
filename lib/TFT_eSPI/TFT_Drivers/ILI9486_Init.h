@@ -6,7 +6,7 @@
 // See ST7735_Setup.h file for an alternative format
 
 {
-// From https://github.com/notro/fbtft/blob/master/fb_ili9486.c
+    // From https://github.com/notro/fbtft/blob/master/fb_ili9486.c
 
     writecommand(0x01); // SW reset
     delay(120);
@@ -15,11 +15,11 @@
     delay(120);
 
     writecommand(0x3A);
-    #if defined (TFT_PARALLEL_8_BIT) || defined (TFT_PARALLEL_16_BIT) || defined (RPI_DISPLAY_TYPE)
-      writedata(0x55);           // 16-bit colour interface
-    #else
-      writedata(0x66);           // 18-bit colour interface
-    #endif
+#if defined(TFT_PARALLEL_8_BIT) || defined(TFT_PARALLEL_16_BIT) || defined(RPI_DISPLAY_TYPE)
+    writedata(0x55); // 16-bit colour interface
+#else
+    writedata(0x66); // 18-bit colour interface
+#endif
 
     writecommand(0xC0); //                          1100.0000 Power Control 1
     writedata(0x0E);    //                          0001.0111   ... VRH1
@@ -52,7 +52,7 @@
     writedata(0x11);
     writedata(0x0D);
     writedata(0x00);
- 
+
     writecommand(0xE1);
     writedata(0x0F);
     writedata(0x32);
@@ -69,16 +69,16 @@
     writedata(0x24);
     writedata(0x20);
     writedata(0x00);
- 
-    #if defined (TFT_PARALLEL_8_BIT) || defined (TFT_PARALLEL_16_BIT) || defined (RPI_DISPLAY_TYPE)
-      writecommand(TFT_INVOFF);
-    #else
-      writecommand(TFT_INVON);
-    #endif
- 
+
+#if defined(TFT_PARALLEL_8_BIT) || defined(TFT_PARALLEL_16_BIT) || defined(RPI_DISPLAY_TYPE)
+    writecommand(TFT_INVOFF);
+#else
+    writecommand(TFT_INVON);
+#endif
+
     writecommand(0x36);
     writedata(0x48);
 
-    writecommand(0x29);                     // display on
+    writecommand(0x29); // display on
     delay(150);
 }

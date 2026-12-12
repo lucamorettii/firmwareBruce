@@ -67,9 +67,9 @@ struct NetCutDevice {
     uint8_t macBytes[6]; // MAC address as raw bytes (for ARP packets)
     String macStr;       // MAC address as string (for display/VIP lookup)
 
-    bool isCut;    // Currently being ARP poisoned
-    bool isTroll;  // Currently in troll mode
-    bool isVip;    // VIP-protected
+    bool isCut;   // Currently being ARP poisoned
+    bool isTroll; // Currently in troll mode
+    bool isVip;   // VIP-protected
 
     // Troll mode individual timers
     unsigned long lastTrollToggle; // Last time troll state toggled (millis)
@@ -79,8 +79,8 @@ struct NetCutDevice {
     unsigned long restoreUntil; // Keep sending restore packets until this time (millis)
 
     NetCutDevice()
-        : isCut(false), isTroll(false), isVip(false), lastTrollToggle(0),
-          isTrollOffline(false), restoreUntil(0) {
+        : isCut(false), isTroll(false), isVip(false), lastTrollToggle(0), isTrollOffline(false),
+          restoreUntil(0) {
         memset(macBytes, 0, 6);
     }
 };

@@ -1,8 +1,8 @@
 #ifndef __WIFI_ATKS_H__
 #define __WIFI_ATKS_H__
 
-#include <WiFi.h>
 #include "scan_hosts.h"
+#include <WiFi.h>
 #include <vector>
 
 extern wifi_ap_record_t ap_record;

@@ -5,10 +5,10 @@
 
 // ── RF Jammer modes ─────────────────────────────────────────────
 enum RFJamMode : uint8_t {
-    RF_JAM_FULL = 0,     // Continuous TX — maximum duty cycle
-    RF_JAM_ITMT,         // Intermittent bursts — varied pulse patterns
-    RF_JAM_NOISE,        // CC1101 PN9 random TX — hardware noise generator
-    RF_JAM_SWEEP,        // Frequency sweep around target — CC1101 only
+    RF_JAM_FULL = 0, // Continuous TX — maximum duty cycle
+    RF_JAM_ITMT,     // Intermittent bursts — varied pulse patterns
+    RF_JAM_NOISE,    // CC1101 PN9 random TX — hardware noise generator
+    RF_JAM_SWEEP,    // Frequency sweep around target — CC1101 only
     RF_JAM_MODE_COUNT
 };
 

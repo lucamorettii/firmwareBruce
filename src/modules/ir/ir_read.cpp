@@ -69,8 +69,7 @@ static String getParsedProtocolName(const decode_results &r) {
             if (r.address > 0xFF) return "SIRC20";
             if (r.address > 0x1F) return "SIRC15";
             return "SIRC";
-        case decode_type_t::NEC:
-            return (r.address > 0xFF) ? "NECext" : "NEC";
+        case decode_type_t::NEC: return (r.address > 0xFF) ? "NECext" : "NEC";
         case decode_type_t::UNKNOWN: return "";
         default: return typeToString(r.decode_type, r.repeat);
     }
@@ -279,8 +278,8 @@ void IrRead::emulate_signal() {
         code.protocol = getParsedProtocolName(results);
         code.address = uint32ToString(results.address);
         code.command = (results.decode_type == decode_type_t::NEC)
-            ? uint32ToString(necCommandWithInverse(results.command))
-            : uint32ToString(results.command);
+                           ? uint32ToString(necCommandWithInverse(results.command))
+                           : uint32ToString(results.command);
         code.bits = results.bits;
         code.data = resultToHexidecimal(&results);
         if (code.protocol == "") {
@@ -389,9 +388,13 @@ void IrRead::append_to_file_str(const String &btn_name) {
         }
 
         strDeviceContent += "address: " + uint32ToString(results.address) + "\n";
-        strDeviceContent += "command: " + uint32ToString(
-            (results.decode_type == decode_type_t::NEC) ? necCommandWithInverse(results.command) : results.command
-        ) + "\n";
+        strDeviceContent +=
+            "command: " +
+            uint32ToString(
+                (results.decode_type == decode_type_t::NEC) ? necCommandWithInverse(results.command)
+                                                            : results.command
+            ) +
+            "\n";
 
         strDeviceContent += "bits: " + String(results.bits) + "\n";
         if (hasACState(results.decode_type)) strDeviceContent += "state: " + parse_state_signal() + "\n";

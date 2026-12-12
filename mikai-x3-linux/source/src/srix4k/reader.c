@@ -22,14 +22,13 @@
 
 /* Library to sleep during polling */
 #ifdef _WIN32
-    #include <Windows.h>
+#include <Windows.h>
 #else
-    #include <unistd.h>
+#include <unistd.h>
 #endif
 
-#include "reader.h"
 #include "log.h"
-
+#include "reader.h"
 
 /*
  * libnfc initialization
@@ -40,7 +39,7 @@ int nfc_context_init(nfc_context **context) {
     nfc_init(context);
 
     /* If context set is a null pointer, exit with an error */
-    if (*context == (void *) 0) {
+    if (*context == (void *)0) {
         log_error("Unable to initialize libnfc context.\n");
         return -1;
     }
@@ -53,7 +52,7 @@ int nfc_context_init(nfc_context **context) {
 int nfc_reader_init(nfc_device **reader, nfc_context **context, nfc_connstring target) {
     /* Open selected reader */
     *reader = nfc_open(*context, target);
-    if (*reader == (void *) 0) {
+    if (*reader == (void *)0) {
         log_error("Unable to open NFC reader.\n");
         return -1;
     }
@@ -73,14 +72,15 @@ int nfc_srix4k_init(nfc_device *reader) {
     log_operation("Waiting for tag...\n");
 
     /*
-     * (libnfc) To read ISO14443B2SR you have to initiate first ISO14443B to configure PN532 internal registers.
-     * https://github.com/nfc-tools/libnfc/issues/436#issuecomment-326686914
+     * (libnfc) To read ISO14443B2SR you have to initiate first ISO14443B to configure PN532 internal
+     * registers. https://github.com/nfc-tools/libnfc/issues/436#issuecomment-326686914
      */
     nfc_initiator_list_passive_targets(reader, nfc_ISO14443B, target_key, MAX_TARGET_COUNT);
 
     /* Do tag polling. */
-    while(true) {
-        int targets = nfc_initiator_list_passive_targets(reader, nfc_ISO14443B2SR, target_key, MAX_TARGET_COUNT);
+    while (true) {
+        int targets =
+            nfc_initiator_list_passive_targets(reader, nfc_ISO14443B2SR, target_key, MAX_TARGET_COUNT);
 
         if (targets < 0) {
             log_error("Error with nfc_initiator_list_passive_target(). %s.\n", nfc_strerror(reader));
@@ -98,19 +98,21 @@ int nfc_srix4k_init(nfc_device *reader) {
     return 0;
 }
 
-
 /*
  * libnfc management
  */
 
-size_t nfc_data_exchange(nfc_device *target, const uint8_t *restrict tx_data, size_t tx_size, uint8_t *restrict rx_data, size_t rx_size) {
+size_t nfc_data_exchange(
+    nfc_device *target, const uint8_t *restrict tx_data, size_t tx_size, uint8_t *restrict rx_data,
+    size_t rx_size
+) {
     return nfc_initiator_transceive_bytes(target, tx_data, tx_size, rx_data, rx_size, SRIX_TIMEOUT_MS);
 }
 
 void nfc_close_current(nfc_device **reader, nfc_context **context) {
-    if (*reader != (void *) 0) nfc_close(*reader);
-    if (*context != (void *) 0) nfc_exit(*context);
+    if (*reader != (void *)0) nfc_close(*reader);
+    if (*context != (void *)0) nfc_exit(*context);
 
-    *reader = (void *) 0;
-    *context = (void *) 0;
+    *reader = (void *)0;
+    *context = (void *)0;
 }

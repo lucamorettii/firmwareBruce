@@ -17,7 +17,7 @@
 #define RF_SEPARATION_LIMIT 4300 // µs: a longer low is treated as an inter-frame gap
 #define RF_RECEIVE_TOLERANCE 60  // % tolerance on pulse-length matching
 #define RF_NOMINAL_TE_TOLERANCE 20
-#define RF_MAX_CHANGES 131       // max transitions kept per frame
+#define RF_MAX_CHANGES 131 // max transitions kept per frame
 
 // --- RX noise rejection ----------------------------------------------------
 // In RX the CC1101 OOK slicer outputs random hash when there is no real signal.
@@ -31,9 +31,7 @@
 // (e.g. 100µs) were observed to stop the RMT receive from completing at all.
 
 static inline unsigned int rf_udiff(int a, int b) { return (unsigned int)abs(a - b); }
-static inline unsigned int rf_udiff_u(unsigned int a, unsigned int b) {
-    return (a > b) ? (a - b) : (b - a);
-}
+static inline unsigned int rf_udiff_u(unsigned int a, unsigned int b) { return (a > b) ? (a - b) : (b - a); }
 
 static int rf_push_duration_merge(std::vector<int> &out, int d) {
     if (!out.empty() && ((out.back() > 0) == (d > 0))) {
@@ -76,9 +74,8 @@ static void rf_filter_m5_rx_glitches(std::vector<int> &durations) {
 // ---------------------------------------------------------------------------
 // RMT capture session
 // ---------------------------------------------------------------------------
-static bool rf_rx_done_cb(
-    rmt_channel_handle_t channel, const rmt_rx_done_event_data_t *edata, void *user_data
-) {
+static bool
+rf_rx_done_cb(rmt_channel_handle_t channel, const rmt_rx_done_event_data_t *edata, void *user_data) {
     BaseType_t high_task_wakeup = pdFALSE;
     QueueHandle_t queue = (QueueHandle_t)user_data;
     xQueueSendFromISR(queue, edata, &high_task_wakeup);
@@ -298,8 +295,10 @@ static bool rf_match_protocol(
         if (rf_udiff(timings[i], delay * pro->zero.high) < tol &&
             rf_udiff(timings[i + 1], delay * pro->zero.low) < tol) {
             // zero bit
-        } else if (rf_udiff(timings[i], delay * pro->one.high) < tol &&
-                   rf_udiff(timings[i + 1], delay * pro->one.low) < tol) {
+        } else if (
+            rf_udiff(timings[i], delay * pro->one.high) < tol &&
+            rf_udiff(timings[i + 1], delay * pro->one.low) < tol
+        ) {
             code |= 1; // one bit
         } else {
             return false;
@@ -529,11 +528,17 @@ bool rf_decode_keeloq(const std::vector<int> &durations, RfCodes &out) {
                         }
                         step = ST_RESET;
                         header = 0;
-                    } else if (rf_kl_diff(te_last, RF_KL_TE_SHORT) < RF_KL_TE_DELTA && rf_kl_diff(dur, RF_KL_TE_LONG) < RF_KL_TE_DELTA * 2) {
+                    } else if (
+                        rf_kl_diff(te_last, RF_KL_TE_SHORT) < RF_KL_TE_DELTA &&
+                        rf_kl_diff(dur, RF_KL_TE_LONG) < RF_KL_TE_DELTA * 2
+                    ) {
                         if (bits < RF_KL_MIN_BITS) data = (data << 1) | 1ULL;
                         bits++;
                         step = ST_SAVE;
-                    } else if (rf_kl_diff(te_last, RF_KL_TE_LONG) < RF_KL_TE_DELTA * 2 && rf_kl_diff(dur, RF_KL_TE_SHORT) < RF_KL_TE_DELTA) {
+                    } else if (
+                        rf_kl_diff(te_last, RF_KL_TE_LONG) < RF_KL_TE_DELTA * 2 &&
+                        rf_kl_diff(dur, RF_KL_TE_SHORT) < RF_KL_TE_DELTA
+                    ) {
                         if (bits < RF_KL_MIN_BITS) data = (data << 1);
                         bits++;
                         step = ST_SAVE;

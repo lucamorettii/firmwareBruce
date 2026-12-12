@@ -3,8 +3,8 @@
 
 #include <DNSServer.h>
 #include <ESPAsyncWebServer.h>
-#include <globals.h>
 #include <WiFiType.h>
+#include <globals.h>
 
 class EvilPortal {
     class CaptiveRequestHandler : public AsyncWebHandler {

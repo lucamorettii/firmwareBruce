@@ -7348,144 +7348,29 @@ const IrCode *const NApowerCodes[] = {
 const uint8_t num_NAcodes = sizeof(NApowerCodes) / sizeof(NApowerCodes[0]);
 
 const IrCode *const EUpowerCodes[] = {
-    &code_eu000Code,
-    &code_eu001Code,
-    &code_eu002Code,
-    &code_na000Code,
-    &code_eu004Code,
-    &code_eu005Code,
-    &code_eu006Code,
-    &code_eu007Code,
-    &code_eu008Code,
-    &code_na005Code,
-    &code_na004Code,
-    &code_eu011Code,
-    &code_eu012Code,
-    &code_eu013Code,
-    &code_na021Code,
-    &code_eu015Code,
-    &code_eu016Code,
-    &code_eu017Code,
-    &code_eu018Code,
-    &code_eu019Code,
-    &code_eu020Code,
-    &code_eu021Code,
-    &code_eu022Code,
-    &code_na022Code,
-    &code_eu024Code,
-    &code_eu025Code,
-    &code_eu026Code,
-    &code_eu140Code,
-    &code_eu027Code,
-    &code_eu028Code,
-    &code_eu029Code,
-    &code_eu030Code,
-    &code_eu031Code,
-    &code_eu032Code,
-    &code_eu033Code,
-    &code_eu034Code,
-    &code_eu036Code,
-    &code_eu037Code,
-    &code_eu038Code,
-    &code_eu039Code,
-    &code_eu040Code,
-    &code_eu041Code,
-    &code_eu042Code,
-    &code_eu043Code,
-    &code_eu044Code,
-    &code_eu045Code,
-    &code_eu046Code,
-    &code_eu047Code,
-    &code_eu048Code,
-    &code_eu049Code,
-    &code_eu050Code,
-    &code_eu051Code,
-    &code_eu052Code,
-    &code_eu053Code,
-    &code_eu054Code,
-    &code_eu055Code,
-    &code_eu056Code,
-    &code_eu058Code,
-    &code_eu059Code,
-    &code_eu060Code,
-    &code_eu061Code,
-    &code_eu062Code,
-    &code_eu063Code,
-    &code_eu064Code,
-    &code_eu065Code,
-    &code_eu066Code,
-    &code_eu067Code,
-    &code_eu068Code,
-    &code_eu069Code,
-    &code_eu070Code,
-    &code_eu071Code,
-    &code_eu072Code,
-    &code_eu073Code,
-    &code_eu074Code,
-    &code_eu075Code,
-    &code_eu076Code,
-    &code_eu077Code,
-    &code_eu078Code,
-    &code_eu079Code,
-    &code_eu080Code,
-    &code_eu081Code,
-    &code_eu082Code,
-    &code_eu083Code,
-    &code_eu084Code,
-    &code_eu085Code,
-    &code_eu086Code,
-    &code_eu087Code,
-    &code_eu088Code,
-    &code_eu089Code,
-    &code_eu090Code,
-    &code_eu091Code,
-    &code_eu092Code,
-    &code_eu093Code,
-    &code_eu094Code,
-    &code_eu095Code,
-    &code_eu096Code,
-    &code_eu097Code,
-    &code_eu098Code,
-    &code_eu099Code,
-    &code_eu100Code,
-    &code_eu101Code,
-    &code_eu102Code,
-    &code_eu103Code,
-    &code_eu104Code,
-    &code_eu105Code,
-    &code_eu106Code,
-    &code_eu107Code,
-    &code_eu108Code,
-    &code_eu109Code,
-    &code_eu110Code,
-    &code_eu111Code,
-    &code_eu112Code,
-    &code_eu113Code,
-    &code_eu114Code,
-    &code_eu115Code,
-    &code_eu116Code,
-    &code_eu117Code,
-    &code_eu118Code,
-    &code_eu119Code,
-    &code_eu120Code,
-    &code_eu121Code,
-    &code_eu122Code,
-    &code_eu123Code,
-    &code_eu124Code,
-    &code_eu125Code,
-    &code_eu126Code,
-    &code_eu127Code,
-    &code_eu128Code,
-    &code_eu129Code,
-    &code_eu130Code,
-    &code_eu131Code,
-    &code_eu132Code,
-    &code_eu133Code,
-    &code_eu134Code,
-    &code_eu135Code,
-    &code_eu136Code,
-    &code_eu137Code,
-    &code_eu138Code,
+    &code_eu000Code, &code_eu001Code, &code_eu002Code, &code_na000Code, &code_eu004Code, &code_eu005Code,
+    &code_eu006Code, &code_eu007Code, &code_eu008Code, &code_na005Code, &code_na004Code, &code_eu011Code,
+    &code_eu012Code, &code_eu013Code, &code_na021Code, &code_eu015Code, &code_eu016Code, &code_eu017Code,
+    &code_eu018Code, &code_eu019Code, &code_eu020Code, &code_eu021Code, &code_eu022Code, &code_na022Code,
+    &code_eu024Code, &code_eu025Code, &code_eu026Code, &code_eu140Code, &code_eu027Code, &code_eu028Code,
+    &code_eu029Code, &code_eu030Code, &code_eu031Code, &code_eu032Code, &code_eu033Code, &code_eu034Code,
+    &code_eu036Code, &code_eu037Code, &code_eu038Code, &code_eu039Code, &code_eu040Code, &code_eu041Code,
+    &code_eu042Code, &code_eu043Code, &code_eu044Code, &code_eu045Code, &code_eu046Code, &code_eu047Code,
+    &code_eu048Code, &code_eu049Code, &code_eu050Code, &code_eu051Code, &code_eu052Code, &code_eu053Code,
+    &code_eu054Code, &code_eu055Code, &code_eu056Code, &code_eu058Code, &code_eu059Code, &code_eu060Code,
+    &code_eu061Code, &code_eu062Code, &code_eu063Code, &code_eu064Code, &code_eu065Code, &code_eu066Code,
+    &code_eu067Code, &code_eu068Code, &code_eu069Code, &code_eu070Code, &code_eu071Code, &code_eu072Code,
+    &code_eu073Code, &code_eu074Code, &code_eu075Code, &code_eu076Code, &code_eu077Code, &code_eu078Code,
+    &code_eu079Code, &code_eu080Code, &code_eu081Code, &code_eu082Code, &code_eu083Code, &code_eu084Code,
+    &code_eu085Code, &code_eu086Code, &code_eu087Code, &code_eu088Code, &code_eu089Code, &code_eu090Code,
+    &code_eu091Code, &code_eu092Code, &code_eu093Code, &code_eu094Code, &code_eu095Code, &code_eu096Code,
+    &code_eu097Code, &code_eu098Code, &code_eu099Code, &code_eu100Code, &code_eu101Code, &code_eu102Code,
+    &code_eu103Code, &code_eu104Code, &code_eu105Code, &code_eu106Code, &code_eu107Code, &code_eu108Code,
+    &code_eu109Code, &code_eu110Code, &code_eu111Code, &code_eu112Code, &code_eu113Code, &code_eu114Code,
+    &code_eu115Code, &code_eu116Code, &code_eu117Code, &code_eu118Code, &code_eu119Code, &code_eu120Code,
+    &code_eu121Code, &code_eu122Code, &code_eu123Code, &code_eu124Code, &code_eu125Code, &code_eu126Code,
+    &code_eu127Code, &code_eu128Code, &code_eu129Code, &code_eu130Code, &code_eu131Code, &code_eu132Code,
+    &code_eu133Code, &code_eu134Code, &code_eu135Code, &code_eu136Code, &code_eu137Code, &code_eu138Code,
     &code_eu139Code,
 };
 
@@ -7497,10 +7382,29 @@ const uint8_t num_EUcodes = sizeof(EUpowerCodes) / sizeof(EUpowerCodes[0]);
 
 // Samsung universal power code
 const uint16_t code_universal_samsungTimes[] = {
-    50, 100, 50, 200, 50, 800, 400, 400,
+    50,
+    100,
+    50,
+    200,
+    50,
+    800,
+    400,
+    400,
 };
 const uint8_t code_universal_samsungCodes[] = {
-    0xD5, 0x41, 0x11, 0x00, 0x14, 0x44, 0x6D, 0x54, 0x11, 0x10, 0x01, 0x44, 0x45,
+    0xD5,
+    0x41,
+    0x11,
+    0x00,
+    0x14,
+    0x44,
+    0x6D,
+    0x54,
+    0x11,
+    0x10,
+    0x01,
+    0x44,
+    0x45,
 };
 const struct IrCode code_universal_samsungCode = {
     freq_to_timerval(57143), 52, 2, code_universal_samsungTimes, code_universal_samsungCodes
@@ -7508,10 +7412,37 @@ const struct IrCode code_universal_samsungCode = {
 
 // Grundig universal power code
 const uint16_t code_universal_grundigTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_grundigCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_grundigCode = {
     freq_to_timerval(35714), 40, 3, code_universal_grundigTimes, code_universal_grundigCodes
@@ -7519,10 +7450,37 @@ const struct IrCode code_universal_grundigCode = {
 
 // LG universal power code
 const uint16_t code_universal_lgTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_lgCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_lgCode = {
     freq_to_timerval(35714), 40, 3, code_universal_lgTimes, code_universal_lgCodes
@@ -7530,10 +7488,27 @@ const struct IrCode code_universal_lgCode = {
 
 // Sony universal power code
 const uint16_t code_universal_sonyTimes[] = {
-    88, 90, 88, 91, 88, 181, 88, 8976, 177, 91,
+    88,
+    90,
+    88,
+    91,
+    88,
+    181,
+    88,
+    8976,
+    177,
+    91,
 };
 const uint8_t code_universal_sonyCodes[] = {
-    0x10, 0x92, 0x49, 0x46, 0x33, 0x09, 0x24, 0x94, 0x60,
+    0x10,
+    0x92,
+    0x49,
+    0x46,
+    0x33,
+    0x09,
+    0x24,
+    0x94,
+    0x60,
 };
 const struct IrCode code_universal_sonyCode = {
     freq_to_timerval(35714), 24, 3, code_universal_sonyTimes, code_universal_sonyCodes
@@ -7541,10 +7516,37 @@ const struct IrCode code_universal_sonyCode = {
 
 // Telefunken universal power code
 const uint16_t code_universal_telefunkenTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_telefunkenCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_telefunkenCode = {
     freq_to_timerval(35714), 40, 3, code_universal_telefunkenTimes, code_universal_telefunkenCodes
@@ -7552,10 +7554,22 @@ const struct IrCode code_universal_telefunkenCode = {
 
 // Vizio universal power code
 const uint16_t code_universal_vizioTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_vizioCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_vizioCode = {
     freq_to_timerval(34483), 24, 2, code_universal_vizioTimes, code_universal_vizioCodes
@@ -7563,10 +7577,37 @@ const struct IrCode code_universal_vizioCode = {
 
 // Phillips universal power code
 const uint16_t code_universal_phillipsTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_phillipsCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_phillipsCode = {
     freq_to_timerval(35714), 40, 3, code_universal_phillipsTimes, code_universal_phillipsCodes
@@ -7574,10 +7615,22 @@ const struct IrCode code_universal_phillipsCode = {
 
 // Medion universal power code
 const uint16_t code_universal_medionTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_medionCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_medionCode = {
     freq_to_timerval(34483), 24, 2, code_universal_medionTimes, code_universal_medionCodes
@@ -7585,10 +7638,22 @@ const struct IrCode code_universal_medionCode = {
 
 // Oppo universal power code
 const uint16_t code_universal_oppoTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_oppoCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_oppoCode = {
     freq_to_timerval(34483), 24, 2, code_universal_oppoTimes, code_universal_oppoCodes
@@ -7596,10 +7661,37 @@ const struct IrCode code_universal_oppoCode = {
 
 // Fetch universal power code
 const uint16_t code_universal_fetchTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_fetchCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_fetchCode = {
     freq_to_timerval(35714), 40, 3, code_universal_fetchTimes, code_universal_fetchCodes
@@ -7607,10 +7699,22 @@ const struct IrCode code_universal_fetchCode = {
 
 // Denver universal power code
 const uint16_t code_universal_denverTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_denverCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_denverCode = {
     freq_to_timerval(34483), 24, 2, code_universal_denverTimes, code_universal_denverCodes
@@ -7618,10 +7722,37 @@ const struct IrCode code_universal_denverCode = {
 
 // Xbox universal power code
 const uint16_t code_universal_xboxTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_xboxCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_xboxCode = {
     freq_to_timerval(35714), 40, 3, code_universal_xboxTimes, code_universal_xboxCodes
@@ -7629,10 +7760,22 @@ const struct IrCode code_universal_xboxCode = {
 
 // Platinum universal power code
 const uint16_t code_universal_platinumTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_platinumCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_platinumCode = {
     freq_to_timerval(34483), 24, 2, code_universal_platinumTimes, code_universal_platinumCodes
@@ -7640,10 +7783,22 @@ const struct IrCode code_universal_platinumCode = {
 
 // Hisense universal power code
 const uint16_t code_universal_hisenseTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_hisenseCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_hisenseCode = {
     freq_to_timerval(34483), 24, 2, code_universal_hisenseTimes, code_universal_hisenseCodes
@@ -7651,10 +7806,22 @@ const struct IrCode code_universal_hisenseCode = {
 
 // Elitelux universal power code
 const uint16_t code_universal_eliteluxTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_eliteluxCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_eliteluxCode = {
     freq_to_timerval(34483), 24, 2, code_universal_eliteluxTimes, code_universal_eliteluxCodes
@@ -7662,10 +7829,22 @@ const struct IrCode code_universal_eliteluxCode = {
 
 // Android TV universal power code
 const uint16_t code_universal_androidTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_androidCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_androidCode = {
     freq_to_timerval(34483), 24, 2, code_universal_androidTimes, code_universal_androidCodes
@@ -7673,10 +7852,22 @@ const struct IrCode code_universal_androidCode = {
 
 // Sanyo universal power code
 const uint16_t code_universal_sanyoTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_sanyoCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_sanyoCode = {
     freq_to_timerval(34483), 24, 2, code_universal_sanyoTimes, code_universal_sanyoCodes
@@ -7684,10 +7875,22 @@ const struct IrCode code_universal_sanyoCode = {
 
 // Smart Board MX universal power code
 const uint16_t code_universal_smartboardTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_smartboardCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_smartboardCode = {
     freq_to_timerval(34483), 24, 2, code_universal_smartboardTimes, code_universal_smartboardCodes
@@ -7695,10 +7898,22 @@ const struct IrCode code_universal_smartboardCode = {
 
 // Remotes Replaced universal power code
 const uint16_t code_universal_remotesTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_remotesCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_remotesCode = {
     freq_to_timerval(34483), 24, 2, code_universal_remotesTimes, code_universal_remotesCodes
@@ -7706,10 +7921,22 @@ const struct IrCode code_universal_remotesCode = {
 
 // Bush universal power code
 const uint16_t code_universal_bushTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_bushCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_bushCode = {
     freq_to_timerval(34483), 24, 2, code_universal_bushTimes, code_universal_bushCodes
@@ -7717,10 +7944,22 @@ const struct IrCode code_universal_bushCode = {
 
 // TCL Roku universal power code
 const uint16_t code_universal_tlc_rokuTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_tlc_rokuCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_tlc_rokuCode = {
     freq_to_timerval(34483), 24, 2, code_universal_tlc_rokuTimes, code_universal_tlc_rokuCodes
@@ -7728,10 +7967,37 @@ const struct IrCode code_universal_tlc_rokuCode = {
 
 // LG Projector universal power code
 const uint16_t code_universal_lg_projectorTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_lg_projectorCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_lg_projectorCode = {
     freq_to_timerval(35714), 40, 3, code_universal_lg_projectorTimes, code_universal_lg_projectorCodes
@@ -7739,10 +8005,37 @@ const struct IrCode code_universal_lg_projectorCode = {
 
 // POWER_On universal power code
 const uint16_t code_universal_power_onTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_power_onCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_power_onCode = {
     freq_to_timerval(35714), 40, 3, code_universal_power_onTimes, code_universal_power_onCodes
@@ -7750,10 +8043,37 @@ const struct IrCode code_universal_power_onCode = {
 
 // POWER_Off universal power code
 const uint16_t code_universal_power_offTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_power_offCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_power_offCode = {
     freq_to_timerval(35714), 40, 3, code_universal_power_offTimes, code_universal_power_offCodes
@@ -7761,10 +8081,37 @@ const struct IrCode code_universal_power_offCode = {
 
 // Szxlcom universal power code
 const uint16_t code_universal_szxlcomTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_szxlcomCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_szxlcomCode = {
     freq_to_timerval(35714), 40, 3, code_universal_szxlcomTimes, code_universal_szxlcomCodes
@@ -7772,10 +8119,22 @@ const struct IrCode code_universal_szxlcomCode = {
 
 // Digi Days universal power code
 const uint16_t code_universal_digi_daysTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_digi_daysCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_digi_daysCode = {
     freq_to_timerval(34483), 24, 2, code_universal_digi_daysTimes, code_universal_digi_daysCodes
@@ -7783,10 +8142,22 @@ const struct IrCode code_universal_digi_daysCode = {
 
 // Amazon TV universal power code
 const uint16_t code_universal_amazonTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_amazonCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_amazonCode = {
     freq_to_timerval(34483), 24, 2, code_universal_amazonTimes, code_universal_amazonCodes
@@ -7794,10 +8165,37 @@ const struct IrCode code_universal_amazonCode = {
 
 // NECext 01 72 00 00 / 1E E1 00 00
 const uint16_t code_universal_nec01Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec01Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec01Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec01Times, code_universal_nec01Codes
@@ -7805,10 +8203,37 @@ const struct IrCode code_universal_nec01Code = {
 
 // NECext 01 3E 00 00 / 0A F5 00 00
 const uint16_t code_universal_nec013eTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec013eCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec013eCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec013eTimes, code_universal_nec013eCodes
@@ -7816,10 +8241,37 @@ const struct IrCode code_universal_nec013eCode = {
 
 // NECext 04 F4 00 00 / 08 F7 00 00
 const uint16_t code_universal_nec04f4Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec04f4Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec04f4Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec04f4Times, code_universal_nec04f4Codes
@@ -7827,10 +8279,37 @@ const struct IrCode code_universal_nec04f4Code = {
 
 // NECext 85 7C 00 00 / 80 7F 00 00
 const uint16_t code_universal_nec857cTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec857cCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec857cCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec857cTimes, code_universal_nec857cCodes
@@ -7838,10 +8317,37 @@ const struct IrCode code_universal_nec857cCode = {
 
 // NECext 83 7A 00 00 / 08 00 00 00
 const uint16_t code_universal_nec837aTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec837aCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec837aCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec837aTimes, code_universal_nec837aCodes
@@ -7849,10 +8355,37 @@ const struct IrCode code_universal_nec837aCode = {
 
 // NECext 00 F7 00 00 / 0C F3 00 00
 const uint16_t code_universal_nec00f7Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec00f7Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec00f7Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec00f7Times, code_universal_nec00f7Codes
@@ -7860,10 +8393,37 @@ const struct IrCode code_universal_nec00f7Code = {
 
 // NECext 72 DD 00 00 / 0E F1 00 00
 const uint16_t code_universal_nec72ddTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec72ddCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec72ddCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec72ddTimes, code_universal_nec72ddCodes
@@ -7871,10 +8431,37 @@ const struct IrCode code_universal_nec72ddCode = {
 
 // NECext 72 DD 00 00 / 10 EF 00 00
 const uint16_t code_universal_nec72dd2Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec72dd2Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec72dd2Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec72dd2Times, code_universal_nec72dd2Codes
@@ -7882,10 +8469,37 @@ const struct IrCode code_universal_nec72dd2Code = {
 
 // NECext 04 B9 00 00 / 00 FF 00 00
 const uint16_t code_universal_nec04b9Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec04b9Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec04b9Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec04b9Times, code_universal_nec04b9Codes
@@ -7893,10 +8507,37 @@ const struct IrCode code_universal_nec04b9Code = {
 
 // NECext 00 DF 00 00 / 1C E3 00 00
 const uint16_t code_universal_nec00dfTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec00dfCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec00dfCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec00dfTimes, code_universal_nec00dfCodes
@@ -7904,10 +8545,37 @@ const struct IrCode code_universal_nec00dfCode = {
 
 // NECext 00 BF 00 00 / 03 FC 00 00
 const uint16_t code_universal_nec00bfTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec00bfCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec00bfCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec00bfTimes, code_universal_nec00bfCodes
@@ -7915,10 +8583,37 @@ const struct IrCode code_universal_nec00bfCode = {
 
 // NECext A0 B7 00 00 / E9 16 00 00
 const uint16_t code_universal_necA0b7Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_necA0b7Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_necA0b7Code = {
     freq_to_timerval(35714), 40, 3, code_universal_necA0b7Times, code_universal_necA0b7Codes
@@ -7926,10 +8621,37 @@ const struct IrCode code_universal_necA0b7Code = {
 
 // NECext 00 BF 00 00 / 00 FF 00 00
 const uint16_t code_universal_nec00bf00Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec00bf00Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec00bf00Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec00bf00Times, code_universal_nec00bf00Codes
@@ -7937,10 +8659,37 @@ const struct IrCode code_universal_nec00bf00Code = {
 
 // NECext 00 FB 00 00 / 0A F5 00 00
 const uint16_t code_universal_nec00fbTimes[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec00fbCodes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec00fbCode = {
     freq_to_timerval(35714), 40, 3, code_universal_nec00fbTimes, code_universal_nec00fbCodes
@@ -7948,10 +8697,37 @@ const struct IrCode code_universal_nec00fbCode = {
 
 // NECext 84 E0 00 00 / 20 DF 00 00
 const uint16_t code_universal_nec84e0Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec84e0Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec84e0Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec84e0Times, code_universal_nec84e0Codes
@@ -7959,10 +8735,37 @@ const struct IrCode code_universal_nec84e0Code = {
 
 // NECext 86 05 00 00 / 0F F0 00 00
 const uint16_t code_universal_nec8605Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec8605Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec8605Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec8605Times, code_universal_nec8605Codes
@@ -7970,10 +8773,37 @@ const struct IrCode code_universal_nec8605Code = {
 
 // NECext 40 40 00 00 / 0A F5 00 00
 const uint16_t code_universal_nec4040Times[] = {
-    43, 47, 43, 91, 43, 8324, 88, 47, 133, 133, 264, 90, 264, 91,
+    43,
+    47,
+    43,
+    91,
+    43,
+    8324,
+    88,
+    47,
+    133,
+    133,
+    264,
+    90,
+    264,
+    91,
 };
 const uint8_t code_universal_nec4040Codes[] = {
-    0xA4, 0x08, 0x00, 0x00, 0x00, 0x00, 0x64, 0x2C, 0x40, 0x80, 0x00, 0x00, 0x00, 0x06, 0x41,
+    0xA4,
+    0x08,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x64,
+    0x2C,
+    0x40,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x06,
+    0x41,
 };
 const struct IrCode code_universal_nec4040Code = {
     freq_to_timerval(35714), 40, 3, code_universal_nec4040Times, code_universal_nec4040Codes
@@ -7981,10 +8811,29 @@ const struct IrCode code_universal_nec4040Code = {
 
 // Samsung32 3E 00 00 00 / 0C 00 00 00
 const uint16_t code_universal_samsung3eTimes[] = {
-    50, 100, 50, 200, 50, 800, 400, 400,
+    50,
+    100,
+    50,
+    200,
+    50,
+    800,
+    400,
+    400,
 };
 const uint8_t code_universal_samsung3eCodes[] = {
-    0xD5, 0x41, 0x11, 0x00, 0x14, 0x44, 0x6D, 0x54, 0x11, 0x10, 0x01, 0x44, 0x45,
+    0xD5,
+    0x41,
+    0x11,
+    0x00,
+    0x14,
+    0x44,
+    0x6D,
+    0x54,
+    0x11,
+    0x10,
+    0x01,
+    0x44,
+    0x45,
 };
 const struct IrCode code_universal_samsung3eCode = {
     freq_to_timerval(57143), 52, 2, code_universal_samsung3eTimes, code_universal_samsung3eCodes
@@ -7992,10 +8841,29 @@ const struct IrCode code_universal_samsung3eCode = {
 
 // Samsung32 0E 00 00 00 / 0C 00 00 00
 const uint16_t code_universal_samsung0eTimes[] = {
-    50, 100, 50, 200, 50, 800, 400, 400,
+    50,
+    100,
+    50,
+    200,
+    50,
+    800,
+    400,
+    400,
 };
 const uint8_t code_universal_samsung0eCodes[] = {
-    0xD5, 0x41, 0x11, 0x00, 0x14, 0x44, 0x6D, 0x54, 0x11, 0x10, 0x01, 0x44, 0x45,
+    0xD5,
+    0x41,
+    0x11,
+    0x00,
+    0x14,
+    0x44,
+    0x6D,
+    0x54,
+    0x11,
+    0x10,
+    0x01,
+    0x44,
+    0x45,
 };
 const struct IrCode code_universal_samsung0eCode = {
     freq_to_timerval(57143), 52, 2, code_universal_samsung0eTimes, code_universal_samsung0eCodes
@@ -8003,10 +8871,22 @@ const struct IrCode code_universal_samsung0eCode = {
 
 // Pioneer
 const uint16_t code_universal_pioneerTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_pioneerCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_pioneerCode = {
     freq_to_timerval(34483), 24, 2, code_universal_pioneerTimes, code_universal_pioneerCodes
@@ -8014,10 +8894,22 @@ const struct IrCode code_universal_pioneerCode = {
 
 // RCA
 const uint16_t code_universal_rcaTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_rcaCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_rcaCode = {
     freq_to_timerval(34483), 24, 2, code_universal_rcaTimes, code_universal_rcaCodes
@@ -8025,10 +8917,22 @@ const struct IrCode code_universal_rcaCode = {
 
 // RCA alt (0F 00 00 00 / 54 00 00 00)
 const uint16_t code_universal_rca_altTimes[] = {
-    44, 815, 45, 528, 45, 815, 45, 5000,
+    44,
+    815,
+    45,
+    528,
+    45,
+    815,
+    45,
+    5000,
 };
 const uint8_t code_universal_rca_altCodes[] = {
-    0x29, 0x9A, 0x9B, 0xA9, 0x9A, 0x9A,
+    0x29,
+    0x9A,
+    0x9B,
+    0xA9,
+    0x9A,
+    0x9A,
 };
 const struct IrCode code_universal_rca_altCode = {
     freq_to_timerval(34483), 24, 2, code_universal_rca_altTimes, code_universal_rca_altCodes
@@ -8038,17 +8942,15 @@ const struct IrCode code_universal_rca_altCode = {
 
 // MOST TV'S - raw universal power code
 const uint32_t code_universal_most_tvsTimes[] = {
-    2762, 793, 534, 358, 530, 358, 530, 794, 534, 794, 981, 379, 533, 354, 532, 356,
-    530, 357, 505, 383, 505, 382, 506, 382, 506, 383, 505, 383, 505, 384, 503, 385,
-    502, 386, 501, 388, 499, 389, 498, 390, 497, 391, 943, 389, 495, 834, 495, 394,
-    494, 122265, 2760, 796, 529, 384, 503, 385, 502, 825, 502, 826, 947, 385, 498,
-    391, 496, 392, 496, 392, 496, 392, 496, 393, 495, 393, 495, 393, 495, 393, 495,
-    393, 495, 393, 495, 393, 495, 393, 495, 393, 495, 393, 495, 393, 942, 389, 495,
-    834, 495, 394, 494,
+    2762, 793, 534, 358, 530, 358, 530, 794, 534, 794,    981,  379, 533, 354, 532, 356, 530, 357, 505, 383,
+    505,  382, 506, 382, 506, 383, 505, 383, 505, 384,    503,  385, 502, 386, 501, 388, 499, 389, 498, 390,
+    497,  391, 943, 389, 495, 834, 495, 394, 494, 122265, 2760, 796, 529, 384, 503, 385, 502, 825, 502, 826,
+    947,  385, 498, 391, 496, 392, 496, 392, 496, 392,    496,  393, 495, 393, 495, 393, 495, 393, 495, 393,
+    495,  393, 495, 393, 495, 393, 495, 393, 495, 393,    495,  393, 942, 389, 495, 834, 495, 394, 494,
 };
 const uint8_t code_universal_most_tvsCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 const struct RawIrCode code_universal_most_tvsCode = {
     freq_to_timerval(38000), 20, 3, code_universal_most_tvsTimes, code_universal_most_tvsCodes
@@ -8056,25 +8958,23 @@ const struct RawIrCode code_universal_most_tvsCode = {
 
 // Panasonic raw
 const uint32_t code_universal_panasonicTimes[] = {
-    3481, 1715, 457, 442, 428, 1284, 457, 442, 428, 443, 427, 443, 427, 443, 427, 442,
-    428, 442, 428, 442, 453, 417, 453, 417, 453, 417, 452, 418, 451, 1289, 451, 422,
-    448, 447, 422, 424, 447, 447, 423, 448, 422, 424, 446, 448, 422, 448, 422, 448,
-    422, 1319, 422, 448, 422, 448, 422, 448, 422, 448, 422, 448, 423, 448, 422, 448,
-    422, 1319, 422, 448, 422, 1319, 422, 1319, 422, 1319, 422, 1319, 422, 448, 422,
-    449, 421, 1319, 422, 448, 422, 1320, 421, 1319, 422, 1320, 421, 1319, 422, 449,
-    422, 1319, 422, 74732, 3475, 1750, 422, 448, 422, 1319, 422, 448, 422, 448, 422,
-    448, 422, 448, 422, 448, 422, 448, 422, 448, 422, 448, 422, 448, 422, 448, 422,
-    449, 422, 1319, 422, 449, 421, 449, 421, 448, 422, 449, 421, 449, 421, 449, 421,
-    449, 421, 449, 421, 449, 421, 1320, 421, 449, 421, 449, 421, 449, 421, 449, 421,
-    449, 422, 449, 421, 449, 421, 449, 422, 449, 421, 1320, 421, 449, 421, 1320, 421,
-    1320, 421, 1320, 421, 1320, 421, 449, 421, 449, 421, 1320, 421, 449, 421, 1320,
-    421, 1320, 421, 1320, 421, 1320, 421, 450, 420, 1321, 420, 74732, 3475, 1750,
-    422, 448, 422, 1319, 422, 448, 422, 448, 423, 448, 422, 448, 422, 448, 422, 448,
-    422, 448, 422, 448, 422, 448, 422, 448, 422, 448, 422, 1319, 422, 448, 422, 448,
-    422, 448, 422, 448, 422, 448, 422, 449, 421, 449, 421, 449, 421, 448, 422, 1320,
-    421, 449, 421, 449, 421, 449, 422, 449, 421, 449, 421, 449, 422, 449, 421, 449,
-    421, 1320, 421, 449, 421, 1320, 421, 1320, 421, 1320, 421, 1320, 421, 449, 421,
-    449, 421, 1320, 421, 449, 421, 1320, 421, 1320, 421, 1320, 421, 1320, 421, 449, 421, 1320, 421,
+    3481, 1715,  457,  442,  428, 1284, 457, 442,   428,  443,  427, 443,  427, 443,  427, 442,  428, 442,
+    428,  442,   453,  417,  453, 417,  453, 417,   452,  418,  451, 1289, 451, 422,  448, 447,  422, 424,
+    447,  447,   423,  448,  422, 424,  446, 448,   422,  448,  422, 448,  422, 1319, 422, 448,  422, 448,
+    422,  448,   422,  448,  422, 448,  423, 448,   422,  448,  422, 1319, 422, 448,  422, 1319, 422, 1319,
+    422,  1319,  422,  1319, 422, 448,  422, 449,   421,  1319, 422, 448,  422, 1320, 421, 1319, 422, 1320,
+    421,  1319,  422,  449,  422, 1319, 422, 74732, 3475, 1750, 422, 448,  422, 1319, 422, 448,  422, 448,
+    422,  448,   422,  448,  422, 448,  422, 448,   422,  448,  422, 448,  422, 448,  422, 448,  422, 449,
+    422,  1319,  422,  449,  421, 449,  421, 448,   422,  449,  421, 449,  421, 449,  421, 449,  421, 449,
+    421,  449,   421,  1320, 421, 449,  421, 449,   421,  449,  421, 449,  421, 449,  422, 449,  421, 449,
+    421,  449,   422,  449,  421, 1320, 421, 449,   421,  1320, 421, 1320, 421, 1320, 421, 1320, 421, 449,
+    421,  449,   421,  1320, 421, 449,  421, 1320,  421,  1320, 421, 1320, 421, 1320, 421, 450,  420, 1321,
+    420,  74732, 3475, 1750, 422, 448,  422, 1319,  422,  448,  422, 448,  423, 448,  422, 448,  422, 448,
+    422,  448,   422,  448,  422, 448,  422, 448,   422,  448,  422, 448,  422, 1319, 422, 448,  422, 448,
+    422,  448,   422,  448,  422, 448,  422, 449,   421,  449,  421, 449,  421, 448,  422, 1320, 421, 449,
+    421,  449,   421,  449,  422, 449,  421, 449,   421,  449,  422, 449,  421, 449,  421, 1320, 421, 449,
+    421,  1320,  421,  1320, 421, 1320, 421, 1320,  421,  449,  421, 449,  421, 1320, 421, 449,  421, 1320,
+    421,  1320,  421,  1320, 421, 1320, 421, 449,   421,  1320, 421,
 };
 const uint8_t code_universal_panasonicCodes[] = {
     0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -8087,18 +8987,26 @@ const struct RawIrCode code_universal_panasonicCode = {
 
 // EHP raw
 const uint32_t code_universal_ehpTimes[] = {
-    528, 1870, 433, 380, 432, 386, 426, 392, 431, 780, 428, 390, 433, 386, 426, 392,
-    431, 387, 425, 392, 431, 95569, 536, 1862, 430, 382, 431, 389, 423, 421, 402,
-    783, 425, 394, 429, 389, 434, 386, 426, 418, 405, 387, 425, 95574, 531, 1868,
-    424, 389, 434, 386, 426, 392, 431, 781, 427, 392, 431, 388, 424, 395, 428, 416,
-    407, 411, 402, 95573, 532, 1867, 425, 388, 424, 395, 428, 391, 432, 779, 430,
-    390, 433, 412, 400, 418, 405, 389, 423, 419, 404, 95571, 533, 1866, 426, 387,
-    425, 394, 429, 415, 408, 804, 404, 390, 423, 421, 402, 392, 431, 388, 424, 419,
-    404, 95571, 534, 1864, 428, 385, 427, 392, 431, 388, 424, 787, 432, 388, 424,
-    395, 428, 392, 431, 388, 424, 394, 429,
+    528, 1870, 433,   380, 432,   386, 426,  392,   431, 780,   428, 390,  433, 386, 426,   392, 431,
+    387, 425,  392,   431, 95569, 536, 1862, 430,   382, 431,   389, 423,  421, 402, 783,   425, 394,
+    429, 389,  434,   386, 426,   418, 405,  387,   425, 95574, 531, 1868, 424, 389, 434,   386, 426,
+    392, 431,  781,   427, 392,   431, 388,  424,   395, 428,   416, 407,  411, 402, 95573, 532, 1867,
+    425, 388,  424,   395, 428,   391, 432,  779,   430, 390,   433, 412,  400, 418, 405,   389, 423,
+    419, 404,  95571, 533, 1866,  426, 387,  425,   394, 429,   415, 408,  804, 404, 390,   423, 421,
+    402, 392,  431,   388, 424,   419, 404,  95571, 534, 1864,  428, 385,  427, 392, 431,   388, 424,
+    787, 432,  388,   424, 395,   428, 392,  431,   388, 424,   394, 429,
 };
 const uint8_t code_universal_ehpCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_ehpCode = {
     freq_to_timerval(38000), 10, 3, code_universal_ehpTimes, code_universal_ehpCodes
@@ -8106,23 +9014,30 @@ const struct RawIrCode code_universal_ehpCode = {
 
 // Generic fan raw
 const uint32_t code_universal_generic_fanTimes[] = {
-    1370, 314, 1375, 320, 519, 1167, 1370, 322, 1339, 350, 465, 1221, 467, 1222, 467,
-    1222, 466, 1221, 467, 1221, 467, 1221, 1317, 7067, 1317, 372, 1341, 349, 491,
-    1198, 1340, 352, 1337, 353, 486, 1202, 486, 1226, 462, 1226, 462, 1227, 461,
-    1227, 462, 1227, 1311, 7073, 1312, 378, 1311, 378, 462, 1227, 1311, 378, 1312,
-    378, 462, 1227, 462, 1227, 461, 1227, 462, 1227, 461, 1227, 461, 1227, 1311,
-    7074, 1311, 378, 1311, 378, 462, 1227, 1311, 379, 1310, 379, 461, 1228, 461,
-    1228, 460, 1228, 460, 1228, 460, 1229, 459, 1228, 1310, 7076, 1309, 381, 1309,
-    380, 460, 1229, 1310, 381, 1309, 381, 458, 1230, 458, 1230, 459, 1230, 459, 1230,
-    459, 1230, 458, 1230, 1309, 7077, 1309, 380, 1310, 380, 460, 1229, 1310, 380,
-    1310, 380, 459, 1229, 460, 1229, 459, 1229, 460, 1229, 459, 1229, 459, 1229,
-    1310, 7075, 1310, 379, 1310, 380, 459, 1229, 1310, 380, 1310, 379, 460, 1229,
-    460, 1229, 459, 1229, 460, 1228, 460, 1229, 459, 1229, 1310, 7074, 1310, 380,
-    1310, 379, 460, 1229, 1310, 379, 1310, 379, 460, 1229, 459, 1229, 459, 1229,
-    460, 1229, 460, 1229, 460, 1228, 1311,
+    1370, 314,  1375, 320,  519, 1167, 1370, 322,  1339, 350,  465,  1221, 467, 1222, 467,  1222,
+    466,  1221, 467,  1221, 467, 1221, 1317, 7067, 1317, 372,  1341, 349,  491, 1198, 1340, 352,
+    1337, 353,  486,  1202, 486, 1226, 462,  1226, 462,  1227, 461,  1227, 462, 1227, 1311, 7073,
+    1312, 378,  1311, 378,  462, 1227, 1311, 378,  1312, 378,  462,  1227, 462, 1227, 461,  1227,
+    462,  1227, 461,  1227, 461, 1227, 1311, 7074, 1311, 378,  1311, 378,  462, 1227, 1311, 379,
+    1310, 379,  461,  1228, 461, 1228, 460,  1228, 460,  1228, 460,  1229, 459, 1228, 1310, 7076,
+    1309, 381,  1309, 380,  460, 1229, 1310, 381,  1309, 381,  458,  1230, 458, 1230, 459,  1230,
+    459,  1230, 459,  1230, 458, 1230, 1309, 7077, 1309, 380,  1310, 380,  460, 1229, 1310, 380,
+    1310, 380,  459,  1229, 460, 1229, 459,  1229, 460,  1229, 459,  1229, 459, 1229, 1310, 7075,
+    1310, 379,  1310, 380,  459, 1229, 1310, 380,  1310, 379,  460,  1229, 460, 1229, 459,  1229,
+    460,  1228, 460,  1229, 459, 1229, 1310, 7074, 1310, 380,  1310, 379,  460, 1229, 1310, 379,
+    1310, 379,  460,  1229, 459, 1229, 459,  1229, 460,  1229, 460,  1229, 460, 1228, 1311,
 };
 const uint8_t code_universal_generic_fanCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_generic_fanCode = {
     freq_to_timerval(38000), 10, 3, code_universal_generic_fanTimes, code_universal_generic_fanCodes
@@ -8130,16 +9045,24 @@ const struct RawIrCode code_universal_generic_fanCode = {
 
 // Projector Freeze raw
 const uint32_t code_universal_projector_freeTimes[] = {
-    151, 56105, 9037, 4437, 585, 525, 564, 519, 616, 498, 594, 1673, 586, 1619, 613,
-    459, 652, 524, 587, 529, 587, 1645, 586, 525, 587, 528, 587, 1646, 586, 529, 587,
-    1649, 587, 1650, 586, 1645, 585, 527, 586, 529, 586, 1650, 586, 1645, 563, 518,
-    593, 525, 590, 1668, 564, 553, 563, 1672, 564, 1668, 563, 549, 562, 521, 595,
-    1643, 593, 1668, 563, 552, 564, 1669, 563, 548, 563, 520, 591, 548, 563, 548,
-    563, 548, 563, 548, 697, 414, 697, 419, 695, 1541, 563, 1673, 563, 1673, 563,
-    1673, 563, 1673, 563, 1673, 563, 1673, 563, 1682, 587, 14405, 9030, 2182, 587,
+    151, 56105, 9037, 4437, 585, 525,  564, 519,  616, 498,  594, 1673,  586,  1619, 613, 459,  652, 524,
+    587, 529,   587,  1645, 586, 525,  587, 528,  587, 1646, 586, 529,   587,  1649, 587, 1650, 586, 1645,
+    585, 527,   586,  529,  586, 1650, 586, 1645, 563, 518,  593, 525,   590,  1668, 564, 553,  563, 1672,
+    564, 1668,  563,  549,  562, 521,  595, 1643, 593, 1668, 563, 552,   564,  1669, 563, 548,  563, 520,
+    591, 548,   563,  548,  563, 548,  563, 548,  697, 414,  697, 419,   695,  1541, 563, 1673, 563, 1673,
+    563, 1673,  563,  1673, 563, 1673, 563, 1673, 563, 1682, 587, 14405, 9030, 2182, 587,
 };
 const uint8_t code_universal_projector_freeCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_projector_freeCode = {
     freq_to_timerval(38000), 10, 3, code_universal_projector_freeTimes, code_universal_projector_freeCodes
@@ -8147,16 +9070,24 @@ const struct RawIrCode code_universal_projector_freeCode = {
 
 // Projector On raw
 const uint32_t code_universal_projector_onTimes[] = {
-    9096, 4436, 620, 505, 647, 478, 648, 501, 623, 1599, 647, 1624, 623, 502, 623,
-    503, 621, 504, 619, 1628, 618, 507, 617, 507, 617, 1630, 617, 508, 616, 1630,
-    617, 1630, 617, 1631, 616, 508, 616, 508, 617, 508, 616, 1631, 616, 508, 617,
-    508, 617, 508, 616, 508, 616, 1630, 616, 1630, 616, 1631, 616, 508, 616, 1630,
-    617, 1630, 617, 1630, 617, 1631, 617, 509, 616, 508, 616, 509, 616, 509, 616,
-    509, 616, 509, 615, 509, 616, 508, 617, 1631, 616, 1631, 615, 1631, 616, 1631,
-    616, 1631, 616, 1631, 615, 1631, 616, 14435, 9093, 2186, 615, 96359, 9095, 2184, 617,
+    9096, 4436, 620, 505,  647, 478,  648, 501,   623,  1599, 647, 1624,  623,  502,  623, 503,  621, 504,
+    619,  1628, 618, 507,  617, 507,  617, 1630,  617,  508,  616, 1630,  617,  1630, 617, 1631, 616, 508,
+    616,  508,  617, 508,  616, 1631, 616, 508,   617,  508,  617, 508,   616,  508,  616, 1630, 616, 1630,
+    616,  1631, 616, 508,  616, 1630, 617, 1630,  617,  1630, 617, 1631,  617,  509,  616, 508,  616, 509,
+    616,  509,  616, 509,  616, 509,  615, 509,   616,  508,  617, 1631,  616,  1631, 615, 1631, 616, 1631,
+    616,  1631, 616, 1631, 615, 1631, 616, 14435, 9093, 2186, 615, 96359, 9095, 2184, 617,
 };
 const uint8_t code_universal_projector_onCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_projector_onCode = {
     freq_to_timerval(38000), 10, 3, code_universal_projector_onTimes, code_universal_projector_onCodes
@@ -8164,16 +9095,24 @@ const struct RawIrCode code_universal_projector_onCode = {
 
 // Projector Off raw
 const uint32_t code_universal_projector_offTimes[] = {
-    9075, 4307, 677, 433, 675, 456, 651, 461, 651, 1579, 650, 1576, 649, 459, 649,
-    460, 648, 465, 648, 1578, 647, 461, 622, 491, 622, 1604, 647, 465, 647, 1583,
-    622, 1608, 647, 1579, 647, 461, 647, 466, 622, 1604, 647, 465, 647, 1579, 647,
-    461, 645, 463, 648, 465, 648, 1583, 646, 1580, 646, 466, 647, 1579, 622, 491,
-    647, 1583, 622, 1608, 647, 1579, 647, 461, 647, 461, 622, 486, 622, 486, 647,
-    461, 647, 462, 646, 462, 622, 491, 646, 1584, 622, 1608, 647, 1584, 621, 1608,
-    647, 1583, 646, 1584, 647, 1584, 646, 1592, 622, 14330, 9047, 2137, 621,
+    9075, 4307, 677, 433,  675, 456,  651, 461,  651, 1579,  650,  1576, 649, 459,  649, 460,  648, 465,
+    648,  1578, 647, 461,  622, 491,  622, 1604, 647, 465,   647,  1583, 622, 1608, 647, 1579, 647, 461,
+    647,  466,  622, 1604, 647, 465,  647, 1579, 647, 461,   645,  463,  648, 465,  648, 1583, 646, 1580,
+    646,  466,  647, 1579, 622, 491,  647, 1583, 622, 1608,  647,  1579, 647, 461,  647, 461,  622, 486,
+    622,  486,  647, 461,  647, 462,  646, 462,  622, 491,   646,  1584, 622, 1608, 647, 1584, 621, 1608,
+    647,  1583, 646, 1584, 647, 1584, 646, 1592, 622, 14330, 9047, 2137, 621,
 };
 const uint8_t code_universal_projector_offCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_projector_offCode = {
     freq_to_timerval(38000), 10, 3, code_universal_projector_offTimes, code_universal_projector_offCodes
@@ -8181,17 +9120,25 @@ const struct RawIrCode code_universal_projector_offCode = {
 
 // Projector Menu raw
 const uint32_t code_universal_projector_menuTimes[] = {
-    9036, 4477, 598, 557, 565, 565, 567, 562, 570, 1690, 564, 1668, 597, 559, 563,
-    567, 565, 564, 568, 1692, 562, 541, 591, 565, 567, 1666, 588, 541, 591, 1695,
-    570, 1663, 591, 1694, 571, 559, 563, 1671, 594, 1691, 563, 540, 592, 564, 568,
-    535, 597, 1663, 591, 564, 568, 1691, 563, 540, 592, 537, 595, 1691, 563, 1696,
-    569, 1665, 589, 566, 566, 1667, 598, 558, 564, 566, 566, 563, 569, 534, 598, 558,
-    564, 540, 592, 564, 568, 561, 571, 1689, 565, 1694, 571, 1662, 592, 1667, 597,
-    1688, 566, 1667, 597, 1687, 567, 1692, 562, 13990, 9030, 2221, 589, 96232, 9031,
-    2219, 591, 96227, 9026, 2223, 597, 96223, 9030, 2220, 590,
+    9036, 4477,  598,  557,  565,  565,   567,  562,  570,  1690,  564,  1668, 597,  559,  563,   567,  565,
+    564,  568,   1692, 562,  541,  591,   565,  567,  1666, 588,   541,  591,  1695, 570,  1663,  591,  1694,
+    571,  559,   563,  1671, 594,  1691,  563,  540,  592,  564,   568,  535,  597,  1663, 591,   564,  568,
+    1691, 563,   540,  592,  537,  595,   1691, 563,  1696, 569,   1665, 589,  566,  566,  1667,  598,  558,
+    564,  566,   566,  563,  569,  534,   598,  558,  564,  540,   592,  564,  568,  561,  571,   1689, 565,
+    1694, 571,   1662, 592,  1667, 597,   1688, 566,  1667, 597,   1687, 567,  1692, 562,  13990, 9030, 2221,
+    589,  96232, 9031, 2219, 591,  96227, 9026, 2223, 597,  96223, 9030, 2220, 590,
 };
 const uint8_t code_universal_projector_menuCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_projector_menuCode = {
     freq_to_timerval(38000), 10, 3, code_universal_projector_menuTimes, code_universal_projector_menuCodes
@@ -8199,18 +9146,26 @@ const struct RawIrCode code_universal_projector_menuCode = {
 
 // Roku raw
 const uint32_t code_universal_rokuTimes[] = {
-    8885, 4455, 573, 573, 573, 1641, 573, 573, 573, 1641, 573, 573, 573, 1641, 573,
-    1641, 573, 1641, 573, 573, 573, 1641, 573, 573, 573, 573, 573, 573, 573, 573,
-    573, 1641, 573, 1641, 573, 1641, 573, 1641, 573, 573, 573, 573, 573, 573, 573,
-    573, 573, 573, 573, 573, 573, 573, 573, 573, 573, 1641, 573, 1641, 573, 1641,
-    573, 1641, 573, 1641, 573, 1641, 573, 38196, 8885, 4507, 573, 573, 573, 1641,
-    573, 573, 573, 1641, 573, 573, 573, 1641, 573, 1641, 573, 1641, 573, 573, 573,
-    1641, 573, 573, 573, 573, 573, 573, 573, 573, 573, 1641, 573, 1641, 573, 1641,
-    573, 1641, 573, 573, 573, 573, 573, 573, 573, 573, 573, 573, 573, 1641, 573,
-    573, 573, 573, 573, 1641, 573, 1641, 573, 1641, 573, 1641, 573, 1641, 573, 573, 573, 38196,
+    8885, 4455, 573, 573,  573,  1641, 573,  573, 573,  1641, 573,  573, 573,  1641, 573,  1641, 573,
+    1641, 573,  573, 573,  1641, 573,  573,  573, 573,  573,  573,  573, 573,  573,  1641, 573,  1641,
+    573,  1641, 573, 1641, 573,  573,  573,  573, 573,  573,  573,  573, 573,  573,  573,  573,  573,
+    573,  573,  573, 573,  1641, 573,  1641, 573, 1641, 573,  1641, 573, 1641, 573,  1641, 573,  38196,
+    8885, 4507, 573, 573,  573,  1641, 573,  573, 573,  1641, 573,  573, 573,  1641, 573,  1641, 573,
+    1641, 573,  573, 573,  1641, 573,  573,  573, 573,  573,  573,  573, 573,  573,  1641, 573,  1641,
+    573,  1641, 573, 1641, 573,  573,  573,  573, 573,  573,  573,  573, 573,  573,  573,  1641, 573,
+    573,  573,  573, 573,  1641, 573,  1641, 573, 1641, 573,  1641, 573, 1641, 573,  573,  573,  38196,
 };
 const uint8_t code_universal_rokuCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_rokuCode = {
     freq_to_timerval(38381), 10, 3, code_universal_rokuTimes, code_universal_rokuCodes
@@ -8218,38 +9173,42 @@ const struct RawIrCode code_universal_rokuCode = {
 
 // Xiaomi raw
 const uint32_t code_universal_xiomiTimes[] = {
-    985, 605, 587, 589, 587, 1470, 587, 1472, 586, 589, 587, 1471, 586, 589, 586,
-    1470, 587, 589, 586, 1472, 586, 1472, 585, 10765, 987, 610, 585, 589, 587, 1472,
-    585, 1471, 587, 589, 587, 1470, 588, 588, 587, 1471, 586, 589, 586, 1471, 587,
-    1472, 585, 10765, 987, 609, 586, 590, 585, 1471, 586, 1473, 585, 589, 587, 1471,
-    587, 589, 587, 1471, 586, 589, 587, 1472, 586, 1471, 586, 10765, 987, 609, 587,
-    589, 586, 1471, 586, 1472, 586, 589, 587, 1471, 586, 589, 587, 1472, 585, 589,
-    586, 1472, 586, 1471, 587, 10764, 988, 609, 586, 589, 587, 1471, 586, 1471, 587,
-    588, 588, 1471, 586, 588, 587, 1470, 587, 588, 587, 1471, 587, 1471, 586, 10765,
-    987, 609, 586, 589, 587, 1470, 587, 1471, 587, 589, 587, 1470, 587, 590, 586,
-    1471, 586, 589, 587, 1470, 588, 1472, 585, 10764, 988, 608, 587, 588, 587, 1471,
-    587, 1472, 586, 590, 585, 1470, 587, 589, 587, 1471, 586, 589, 587, 1472, 586,
-    1471, 586, 10765, 987, 609, 586, 589, 587, 1470, 587, 1472, 586, 589, 586, 1471,
-    586, 589, 587, 1472, 585, 590, 585, 1472, 586, 1470, 587, 10765, 987, 609, 586,
-    589, 586, 1471, 586, 1471, 587, 589, 587, 1471, 586, 589, 586, 1471, 587, 588,
-    587, 1470, 588, 1472, 586, 10765, 987, 609, 586, 589, 587, 1470, 587, 1471, 587,
-    589, 586, 1471, 586, 589, 586, 1471, 586, 589, 586, 1471, 587, 1471, 586, 10764,
-    987, 609, 587, 590, 585, 1470, 587, 1472, 586, 589, 587, 1470, 587, 590, 586,
-    1471, 586, 589, 586, 1472, 586, 1471, 586, 10764, 988, 609, 586, 588, 588, 1471,
-    586, 1471, 587, 589, 586, 1471, 586, 589, 587, 1471, 586, 589, 587, 1471, 587,
-    1471, 586, 10764, 988, 609, 586, 589, 587, 1470, 587, 1471, 587, 589, 587, 1471,
-    587, 589, 586, 1470, 587, 589, 587, 1472, 586, 1471, 586, 10764, 988, 609, 586,
-    589, 586, 1471, 586, 1471, 587, 589, 587, 1472, 585, 589, 587, 1472, 585, 588,
-    587, 1472, 586, 1470, 587, 10764, 988, 609, 586, 588, 588, 1471, 586, 1471, 587,
-    589, 586, 1470, 587, 589, 587, 1469, 588, 588, 587, 1471, 587, 1471, 586, 10764,
-    988, 608, 587, 589, 587, 1470, 587, 1471, 587, 588, 587, 1471, 586, 588, 587,
-    1471, 587, 589, 586, 1471, 587, 1471, 586, 10765, 987, 608, 587, 588, 588, 1470,
-    587, 1474, 584, 590, 585, 1471, 586, 588, 588, 1471, 586, 587, 589, 1470, 588,
-    1471, 586, 10764, 988, 609, 586, 588, 588, 1471, 587, 1470, 588, 588, 588, 1470,
-    587, 588, 587, 1471, 586, 587, 588, 1471, 587, 1471, 586,
+    985, 605,  587, 589,  587, 1470,  587, 1472, 586, 589,  587, 1471,  586, 589,  586, 1470, 587, 589,
+    586, 1472, 586, 1472, 585, 10765, 987, 610,  585, 589,  587, 1472,  585, 1471, 587, 589,  587, 1470,
+    588, 588,  587, 1471, 586, 589,   586, 1471, 587, 1472, 585, 10765, 987, 609,  586, 590,  585, 1471,
+    586, 1473, 585, 589,  587, 1471,  587, 589,  587, 1471, 586, 589,   587, 1472, 586, 1471, 586, 10765,
+    987, 609,  587, 589,  586, 1471,  586, 1472, 586, 589,  587, 1471,  586, 589,  587, 1472, 585, 589,
+    586, 1472, 586, 1471, 587, 10764, 988, 609,  586, 589,  587, 1471,  586, 1471, 587, 588,  588, 1471,
+    586, 588,  587, 1470, 587, 588,   587, 1471, 587, 1471, 586, 10765, 987, 609,  586, 589,  587, 1470,
+    587, 1471, 587, 589,  587, 1470,  587, 590,  586, 1471, 586, 589,   587, 1470, 588, 1472, 585, 10764,
+    988, 608,  587, 588,  587, 1471,  587, 1472, 586, 590,  585, 1470,  587, 589,  587, 1471, 586, 589,
+    587, 1472, 586, 1471, 586, 10765, 987, 609,  586, 589,  587, 1470,  587, 1472, 586, 589,  586, 1471,
+    586, 589,  587, 1472, 585, 590,   585, 1472, 586, 1470, 587, 10765, 987, 609,  586, 589,  586, 1471,
+    586, 1471, 587, 589,  587, 1471,  586, 589,  586, 1471, 587, 588,   587, 1470, 588, 1472, 586, 10765,
+    987, 609,  586, 589,  587, 1470,  587, 1471, 587, 589,  586, 1471,  586, 589,  586, 1471, 586, 589,
+    586, 1471, 587, 1471, 586, 10764, 987, 609,  587, 590,  585, 1470,  587, 1472, 586, 589,  587, 1470,
+    587, 590,  586, 1471, 586, 589,   586, 1472, 586, 1471, 586, 10764, 988, 609,  586, 588,  588, 1471,
+    586, 1471, 587, 589,  586, 1471,  586, 589,  587, 1471, 586, 589,   587, 1471, 587, 1471, 586, 10764,
+    988, 609,  586, 589,  587, 1470,  587, 1471, 587, 589,  587, 1471,  587, 589,  586, 1470, 587, 589,
+    587, 1472, 586, 1471, 586, 10764, 988, 609,  586, 589,  586, 1471,  586, 1471, 587, 589,  587, 1472,
+    585, 589,  587, 1472, 585, 588,   587, 1472, 586, 1470, 587, 10764, 988, 609,  586, 588,  588, 1471,
+    586, 1471, 587, 589,  586, 1470,  587, 589,  587, 1469, 588, 588,   587, 1471, 587, 1471, 586, 10764,
+    988, 608,  587, 589,  587, 1470,  587, 1471, 587, 588,  587, 1471,  586, 588,  587, 1471, 587, 589,
+    586, 1471, 587, 1471, 586, 10765, 987, 608,  587, 588,  588, 1470,  587, 1474, 584, 590,  585, 1471,
+    586, 588,  588, 1471, 586, 587,   589, 1470, 588, 1471, 586, 10764, 988, 609,  586, 588,  588, 1471,
+    587, 1470, 588, 588,  588, 1470,  587, 588,  587, 1471, 586, 587,   588, 1471, 587, 1471, 586,
 };
 const uint8_t code_universal_xiomiCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_xiomiCode = {
     freq_to_timerval(38000), 10, 3, code_universal_xiomiTimes, code_universal_xiomiCodes
@@ -8257,32 +9216,38 @@ const struct RawIrCode code_universal_xiomiCode = {
 
 // Power raw
 const uint32_t code_universal_power_rawTimes[] = {
-    3523, 1701, 472, 426, 444, 1269, 472, 426, 444, 426, 442, 429, 443, 427, 443,
-    426, 444, 426, 444, 426, 443, 427, 442, 429, 440, 430, 439, 432, 438, 1304, 437,
-    433, 437, 432, 438, 432, 438, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437,
-    433, 437, 1304, 437, 433, 437, 433, 437, 433, 437, 1304, 437, 433, 437, 433,
-    437, 1304, 437, 433, 437, 434, 436, 433, 437, 434, 436, 434, 436, 434, 436, 433,
-    437, 433, 437, 434, 436, 1304, 437, 1305, 436, 1305, 436, 1305, 436, 1305, 436,
-    1305, 436, 434, 436, 434, 436, 1305, 436, 1305, 436, 1305, 436, 434, 436, 1305,
-    436, 1305, 436, 1306, 435, 1306, 435, 74393, 3515, 1736, 437, 433, 437, 1304,
-    437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 434,
-    436, 433, 437, 434, 436, 434, 436, 1304, 437, 434, 436, 434, 436, 434, 436, 434,
-    436, 434, 436, 434, 436, 434, 436, 434, 436, 434, 436, 1305, 436, 434, 436, 434,
-    436, 434, 436, 1305, 436, 434, 436, 434, 436, 1306, 435, 435, 435, 435, 435,
-    435, 435, 435, 435, 435, 435, 435, 435, 435, 435, 436, 434, 435, 435, 1307, 434,
-    1331, 410, 1307, 434, 1307, 434, 1330, 411, 1307, 434, 460, 410, 460, 410, 1331,
-    410, 1331, 410, 1331, 410, 460, 410, 1331, 410, 1331, 410, 1331, 410, 1331, 410,
-    74393, 3515, 1736, 437, 433, 437, 1304, 437, 433, 437, 433, 437, 433, 437, 433,
-    437, 433, 437, 433, 437, 433, 437, 434, 436, 434, 436, 433, 437, 433, 437, 1304,
-    437, 434, 436, 434, 436, 434, 437, 434, 436, 434, 436, 434, 436, 434, 436, 434,
-    436, 434, 436, 1305, 436, 434, 436, 434, 436, 434, 436, 1305, 436, 435, 435,
-    434, 436, 1305, 436, 434, 436, 435, 435, 435, 435, 435, 435, 435, 435, 435, 435,
-    435, 435, 435, 435, 435, 435, 1307, 434, 1306, 435, 1307, 434, 1307, 434, 1307,
-    434, 1331, 410, 460, 410, 460, 410, 1331, 410, 1331, 410, 1331, 410, 460, 410,
-    1331, 410, 1331, 410, 1331, 410, 1331, 410,
+    3523, 1701, 472, 426,  444, 1269, 472, 426,   444,  426,  442, 429,  443, 427,  443, 426,   444,  426,
+    444,  426,  443, 427,  442, 429,  440, 430,   439,  432,  438, 1304, 437, 433,  437, 432,   438,  432,
+    438,  433,  437, 433,  437, 433,  437, 433,   437,  433,  437, 433,  437, 1304, 437, 433,   437,  433,
+    437,  433,  437, 1304, 437, 433,  437, 433,   437,  1304, 437, 433,  437, 434,  436, 433,   437,  434,
+    436,  434,  436, 434,  436, 433,  437, 433,   437,  434,  436, 1304, 437, 1305, 436, 1305,  436,  1305,
+    436,  1305, 436, 1305, 436, 434,  436, 434,   436,  1305, 436, 1305, 436, 1305, 436, 434,   436,  1305,
+    436,  1305, 436, 1306, 435, 1306, 435, 74393, 3515, 1736, 437, 433,  437, 1304, 437, 433,   437,  433,
+    437,  433,  437, 433,  437, 433,  437, 433,   437,  433,  437, 434,  436, 433,  437, 434,   436,  434,
+    436,  1304, 437, 434,  436, 434,  436, 434,   436,  434,  436, 434,  436, 434,  436, 434,   436,  434,
+    436,  434,  436, 1305, 436, 434,  436, 434,   436,  434,  436, 1305, 436, 434,  436, 434,   436,  1306,
+    435,  435,  435, 435,  435, 435,  435, 435,   435,  435,  435, 435,  435, 435,  435, 436,   434,  435,
+    435,  1307, 434, 1331, 410, 1307, 434, 1307,  434,  1330, 411, 1307, 434, 460,  410, 460,   410,  1331,
+    410,  1331, 410, 1331, 410, 460,  410, 1331,  410,  1331, 410, 1331, 410, 1331, 410, 74393, 3515, 1736,
+    437,  433,  437, 1304, 437, 433,  437, 433,   437,  433,  437, 433,  437, 433,  437, 433,   437,  433,
+    437,  434,  436, 434,  436, 433,  437, 433,   437,  1304, 437, 434,  436, 434,  436, 434,   437,  434,
+    436,  434,  436, 434,  436, 434,  436, 434,   436,  434,  436, 1305, 436, 434,  436, 434,   436,  434,
+    436,  1305, 436, 435,  435, 434,  436, 1305,  436,  434,  436, 435,  435, 435,  435, 435,   435,  435,
+    435,  435,  435, 435,  435, 435,  435, 435,   435,  1307, 434, 1306, 435, 1307, 434, 1307,  434,  1307,
+    434,  1331, 410, 460,  410, 460,  410, 1331,  410,  1331, 410, 1331, 410, 460,  410, 1331,  410,  1331,
+    410,  1331, 410, 1331, 410,
 };
 const uint8_t code_universal_power_rawCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_power_rawCode = {
     freq_to_timerval(38000), 10, 3, code_universal_power_rawTimes, code_universal_power_rawCodes
@@ -8290,32 +9255,38 @@ const struct RawIrCode code_universal_power_rawCode = {
 
 // Off raw
 const uint32_t code_universal_off_rawTimes[] = {
-    3523, 1701, 472, 426, 444, 1269, 472, 426, 444, 426, 442, 429, 443, 427, 443,
-    426, 444, 426, 444, 426, 443, 427, 442, 429, 440, 430, 439, 432, 438, 1304, 437,
-    433, 437, 432, 438, 432, 438, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437,
-    433, 437, 1304, 437, 433, 437, 433, 437, 433, 437, 1304, 437, 433, 437, 433,
-    437, 1304, 437, 433, 437, 434, 436, 433, 437, 434, 436, 434, 436, 434, 436, 433,
-    437, 433, 437, 434, 436, 1304, 437, 1305, 436, 1305, 436, 1305, 436, 1305, 436,
-    1305, 436, 434, 436, 434, 436, 1305, 436, 1305, 436, 1305, 436, 434, 436, 1305,
-    436, 1305, 436, 1306, 435, 1306, 435, 74393, 3515, 1736, 437, 433, 437, 1304,
-    437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 433, 437, 434,
-    436, 433, 437, 434, 436, 434, 436, 1304, 437, 434, 436, 434, 436, 434, 436, 434,
-    436, 434, 436, 434, 436, 434, 436, 434, 436, 434, 436, 1305, 436, 434, 436, 434,
-    436, 434, 436, 1305, 436, 434, 436, 434, 436, 1306, 435, 435, 435, 435, 435,
-    435, 435, 435, 435, 435, 435, 435, 435, 435, 435, 436, 434, 435, 435, 1307, 434,
-    1331, 410, 1307, 434, 1307, 434, 1330, 411, 1307, 434, 460, 410, 460, 410, 1331,
-    410, 1331, 410, 1331, 410, 460, 410, 1331, 410, 1331, 410, 1331, 410, 1331, 410,
-    74393, 3515, 1736, 437, 433, 437, 1304, 437, 433, 437, 433, 437, 433, 437, 433,
-    437, 433, 437, 433, 437, 433, 437, 434, 436, 434, 436, 433, 437, 433, 437, 1304,
-    437, 434, 436, 434, 436, 434, 437, 434, 436, 434, 436, 434, 436, 434, 436, 434,
-    436, 434, 436, 1305, 436, 434, 436, 434, 436, 434, 436, 1305, 436, 435, 435,
-    434, 436, 1305, 436, 434, 436, 435, 435, 435, 435, 435, 435, 435, 435, 435, 435,
-    435, 435, 435, 435, 435, 435, 1307, 434, 1306, 435, 1307, 434, 1307, 434, 1307,
-    434, 1331, 410, 460, 410, 460, 410, 1331, 410, 1331, 410, 1331, 410, 460, 410,
-    1331, 410, 1331, 410, 1331, 410, 1331, 410,
+    3523, 1701, 472, 426,  444, 1269, 472, 426,   444,  426,  442, 429,  443, 427,  443, 426,   444,  426,
+    444,  426,  443, 427,  442, 429,  440, 430,   439,  432,  438, 1304, 437, 433,  437, 432,   438,  432,
+    438,  433,  437, 433,  437, 433,  437, 433,   437,  433,  437, 433,  437, 1304, 437, 433,   437,  433,
+    437,  433,  437, 1304, 437, 433,  437, 433,   437,  1304, 437, 433,  437, 434,  436, 433,   437,  434,
+    436,  434,  436, 434,  436, 433,  437, 433,   437,  434,  436, 1304, 437, 1305, 436, 1305,  436,  1305,
+    436,  1305, 436, 1305, 436, 434,  436, 434,   436,  1305, 436, 1305, 436, 1305, 436, 434,   436,  1305,
+    436,  1305, 436, 1306, 435, 1306, 435, 74393, 3515, 1736, 437, 433,  437, 1304, 437, 433,   437,  433,
+    437,  433,  437, 433,  437, 433,  437, 433,   437,  433,  437, 434,  436, 433,  437, 434,   436,  434,
+    436,  1304, 437, 434,  436, 434,  436, 434,   436,  434,  436, 434,  436, 434,  436, 434,   436,  434,
+    436,  434,  436, 1305, 436, 434,  436, 434,   436,  434,  436, 1305, 436, 434,  436, 434,   436,  1306,
+    435,  435,  435, 435,  435, 435,  435, 435,   435,  435,  435, 435,  435, 435,  435, 436,   434,  435,
+    435,  1307, 434, 1331, 410, 1307, 434, 1307,  434,  1330, 411, 1307, 434, 460,  410, 460,   410,  1331,
+    410,  1331, 410, 1331, 410, 460,  410, 1331,  410,  1331, 410, 1331, 410, 1331, 410, 74393, 3515, 1736,
+    437,  433,  437, 1304, 437, 433,  437, 433,   437,  433,  437, 433,  437, 433,  437, 433,   437,  433,
+    437,  434,  436, 434,  436, 433,  437, 433,   437,  1304, 437, 434,  436, 434,  436, 434,   437,  434,
+    436,  434,  436, 434,  436, 434,  436, 434,   436,  434,  436, 1305, 436, 434,  436, 434,   436,  434,
+    436,  1305, 436, 435,  435, 434,  436, 1305,  436,  434,  436, 435,  435, 435,  435, 435,   435,  435,
+    435,  435,  435, 435,  435, 435,  435, 435,   435,  1307, 434, 1306, 435, 1307, 434, 1307,  434,  1307,
+    434,  1331, 410, 460,  410, 460,  410, 1331,  410,  1331, 410, 1331, 410, 460,  410, 1331,  410,  1331,
+    410,  1331, 410, 1331, 410,
 };
 const uint8_t code_universal_off_rawCodes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_off_rawCode = {
     freq_to_timerval(38000), 10, 3, code_universal_off_rawTimes, code_universal_off_rawCodes
@@ -8323,14 +9294,23 @@ const struct RawIrCode code_universal_off_rawCode = {
 
 // Power raw 2
 const uint32_t code_universal_power_raw2Times[] = {
-    1221, 1171, 433, 566, 433, 881, 433, 2381, 433, 1486, 434, 565, 434, 1486, 433,
-    1776, 433, 2380, 433, 565, 434, 2381, 433, 1170, 434, 87358, 1220, 1171, 433,
-    566, 433, 883, 431, 2381, 433, 1486, 433, 567, 432, 1487, 432, 1775, 434, 2381,
-    432, 566, 433, 2380, 434, 1171, 433, 86252, 1221, 1172, 432, 565, 434, 880, 435,
-    2381, 433, 1486, 433, 565, 434, 1487, 432, 1776, 433, 2380, 434, 566, 433, 2379, 434, 1170, 434,
+    1221, 1171, 433, 566,   433,  881,  433, 2381, 433, 1486,  434,  565,  434, 1486, 433, 1776,
+    433,  2380, 433, 565,   434,  2381, 433, 1170, 434, 87358, 1220, 1171, 433, 566,  433, 883,
+    431,  2381, 433, 1486,  433,  567,  432, 1487, 432, 1775,  434,  2381, 432, 566,  433, 2380,
+    434,  1171, 433, 86252, 1221, 1172, 432, 565,  434, 880,   435,  2381, 433, 1486, 433, 565,
+    434,  1487, 432, 1776,  433,  2380, 434, 566,  433, 2379,  434,  1170, 434,
 };
 const uint8_t code_universal_power_raw2Codes[] = {
-    0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x80,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
+    0x00,
 };
 const struct RawIrCode code_universal_power_raw2Code = {
     freq_to_timerval(38000), 10, 3, code_universal_power_raw2Times, code_universal_power_raw2Codes
@@ -8338,54 +9318,22 @@ const struct RawIrCode code_universal_power_raw2Code = {
 
 // Universal codes arrays for IrCode and RawIrCode
 const IrCode *const UniversalParsedCodes[] = {
-    &code_universal_samsungCode,
-    &code_universal_grundigCode,
-    &code_universal_lgCode,
-    &code_universal_sonyCode,
-    &code_universal_telefunkenCode,
-    &code_universal_vizioCode,
-    &code_universal_phillipsCode,
-    &code_universal_medionCode,
-    &code_universal_oppoCode,
-    &code_universal_fetchCode,
-    &code_universal_denverCode,
-    &code_universal_xboxCode,
-    &code_universal_platinumCode,
-    &code_universal_hisenseCode,
-    &code_universal_eliteluxCode,
-    &code_universal_androidCode,
-    &code_universal_sanyoCode,
-    &code_universal_smartboardCode,
-    &code_universal_remotesCode,
-    &code_universal_bushCode,
-    &code_universal_tlc_rokuCode,
-    &code_universal_lg_projectorCode,
-    &code_universal_power_onCode,
-    &code_universal_power_offCode,
-    &code_universal_szxlcomCode,
-    &code_universal_digi_daysCode,
-    &code_universal_amazonCode,
-    &code_universal_nec01Code,
-    &code_universal_nec013eCode,
-    &code_universal_nec04f4Code,
-    &code_universal_nec857cCode,
-    &code_universal_nec837aCode,
-    &code_universal_nec00f7Code,
-    &code_universal_nec72ddCode,
-    &code_universal_nec72dd2Code,
-    &code_universal_nec04b9Code,
-    &code_universal_nec00dfCode,
-    &code_universal_nec00bfCode,
-    &code_universal_necA0b7Code,
-    &code_universal_nec00bf00Code,
-    &code_universal_nec00fbCode,
-    &code_universal_nec84e0Code,
-    &code_universal_nec8605Code,
-    &code_universal_nec4040Code,
-    &code_universal_samsung3eCode,
-    &code_universal_samsung0eCode,
-    &code_universal_pioneerCode,
-    &code_universal_rcaCode,
+    &code_universal_samsungCode,      &code_universal_grundigCode,    &code_universal_lgCode,
+    &code_universal_sonyCode,         &code_universal_telefunkenCode, &code_universal_vizioCode,
+    &code_universal_phillipsCode,     &code_universal_medionCode,     &code_universal_oppoCode,
+    &code_universal_fetchCode,        &code_universal_denverCode,     &code_universal_xboxCode,
+    &code_universal_platinumCode,     &code_universal_hisenseCode,    &code_universal_eliteluxCode,
+    &code_universal_androidCode,      &code_universal_sanyoCode,      &code_universal_smartboardCode,
+    &code_universal_remotesCode,      &code_universal_bushCode,       &code_universal_tlc_rokuCode,
+    &code_universal_lg_projectorCode, &code_universal_power_onCode,   &code_universal_power_offCode,
+    &code_universal_szxlcomCode,      &code_universal_digi_daysCode,  &code_universal_amazonCode,
+    &code_universal_nec01Code,        &code_universal_nec013eCode,    &code_universal_nec04f4Code,
+    &code_universal_nec857cCode,      &code_universal_nec837aCode,    &code_universal_nec00f7Code,
+    &code_universal_nec72ddCode,      &code_universal_nec72dd2Code,   &code_universal_nec04b9Code,
+    &code_universal_nec00dfCode,      &code_universal_nec00bfCode,    &code_universal_necA0b7Code,
+    &code_universal_nec00bf00Code,    &code_universal_nec00fbCode,    &code_universal_nec84e0Code,
+    &code_universal_nec8605Code,      &code_universal_nec4040Code,    &code_universal_samsung3eCode,
+    &code_universal_samsung0eCode,    &code_universal_pioneerCode,    &code_universal_rcaCode,
     &code_universal_rca_altCode,
 };
 const uint8_t num_UniversalParsedCodes = sizeof(UniversalParsedCodes) / sizeof(UniversalParsedCodes[0]);

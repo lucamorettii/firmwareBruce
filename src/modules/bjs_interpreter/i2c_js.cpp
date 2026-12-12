@@ -42,7 +42,9 @@ JSValue native_i2c_scan(JSContext *ctx, JSValue *this_val, int argc, JSValue *ar
     uint32_t idx = 0;
     for (uint8_t a = 1; a < 127; a++) {
         jsI2CBus->beginTransmission(a);
-        if (jsI2CBus->endTransmission(true) == 0) { JS_SetPropertyUint32(ctx, arr, idx++, JS_NewInt32(ctx, a)); }
+        if (jsI2CBus->endTransmission(true) == 0) {
+            JS_SetPropertyUint32(ctx, arr, idx++, JS_NewInt32(ctx, a));
+        }
     }
     return arr;
 }

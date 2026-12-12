@@ -7,14 +7,10 @@ JSValue native_nrf24Begin(JSContext *ctx, JSValue *this_val, int argc, JSValue *
     // usage: nrf24.begin(channel)
     // Initialize the NRF24 module via SPI
     bool ok = nrf_start(NRF_MODE_SPI);
-    if (!ok) {
-        return JS_NewBool(false);
-    }
+    if (!ok) { return JS_NewBool(false); }
 
     int channel = 76; // default
-    if (argc > 0 && JS_IsNumber(ctx, argv[0])) {
-        JS_ToInt32(ctx, &channel, argv[0]);
-    }
+    if (argc > 0 && JS_IsNumber(ctx, argv[0])) { JS_ToInt32(ctx, &channel, argv[0]); }
     if (channel < 0) channel = 0;
     if (channel > 125) channel = 125;
 
@@ -32,9 +28,7 @@ JSValue native_nrf24Send(JSContext *ctx, JSValue *this_val, int argc, JSValue *a
 
     const char *addrStr = NULL;
     JSCStringBuf addr_buf;
-    if (JS_IsString(ctx, argv[0])) {
-        addrStr = JS_ToCString(ctx, argv[0], &addr_buf);
-    }
+    if (JS_IsString(ctx, argv[0])) { addrStr = JS_ToCString(ctx, argv[0], &addr_buf); }
     if (!addrStr) return JS_NewBool(false);
 
     // Parse address from hex string
@@ -69,9 +63,7 @@ JSValue native_nrf24Receive(JSContext *ctx, JSValue *this_val, int argc, JSValue
     // usage: nrf24.receive(timeout_ms)
     // returns: hex string of received data, or empty string on timeout
     int timeout = 5000;
-    if (argc > 0 && JS_IsNumber(ctx, argv[0])) {
-        JS_ToInt32(ctx, &timeout, argv[0]);
-    }
+    if (argc > 0 && JS_IsNumber(ctx, argv[0])) { JS_ToInt32(ctx, &timeout, argv[0]); }
     if (timeout < 100) timeout = 100;
     if (timeout > 30000) timeout = 30000;
 

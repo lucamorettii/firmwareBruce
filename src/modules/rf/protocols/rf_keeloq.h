@@ -46,7 +46,7 @@
 #define KEELOQ_NORMAL_LEARNING 2
 #define KEELOQ_SECURE_LEARNING 3
 #define KEELOQ_MAGIC_XOR_TYPE1_LEARNING 4
-#define KEELOQ_FAAC_LEARNING 5             // separate protocol (FAAC SLH) — not handled here
+#define KEELOQ_FAAC_LEARNING 5 // separate protocol (FAAC SLH) — not handled here
 #define KEELOQ_MAGIC_SERIAL_TYPE1_LEARNING 6
 #define KEELOQ_MAGIC_SERIAL_TYPE2_LEARNING 7
 #define KEELOQ_MAGIC_SERIAL_TYPE3_LEARNING 8

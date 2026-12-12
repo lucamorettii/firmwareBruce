@@ -21,8 +21,8 @@ Distributed under Creative Commons 2.5 -- Attribution & Share Alike
 #include "core/utils.h"
 #include "ir_utils.h"
 #include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
 #include <freertos/semphr.h>
+#include <freertos/task.h>
 
 // The TV-B-Gone for Arduino can use either the EU (European Union) or the NA (North America) database of
 // POWER CODES EU is for Europe, Middle East, Australia, New Zealand, and some countries in Africa and South
@@ -133,23 +133,17 @@ void checkIrTxPin() {
 bool init_ir_tx_mutex() {
     if (ir_tx_mutex == NULL) {
         ir_tx_mutex = xSemaphoreCreateMutex();
-        if (ir_tx_mutex == NULL) {
-            return false;
-        }
+        if (ir_tx_mutex == NULL) { return false; }
     }
     return true;
 }
 
 void lock_ir_tx() {
-    if (ir_tx_mutex != NULL) {
-        xSemaphoreTake(ir_tx_mutex, portMAX_DELAY);
-    }
+    if (ir_tx_mutex != NULL) { xSemaphoreTake(ir_tx_mutex, portMAX_DELAY); }
 }
 
 void unlock_ir_tx() {
-    if (ir_tx_mutex != NULL) {
-        xSemaphoreGive(ir_tx_mutex);
-    }
+    if (ir_tx_mutex != NULL) { xSemaphoreGive(ir_tx_mutex); }
 }
 
 // Send parsed protocol codes (16-bit times)
@@ -171,9 +165,7 @@ void sendParsedCodeBatch(const IrCode *const *codes, uint8_t count, IRsend &irse
             rawData[(k * 2) + 1] = powerCode->times[ti + 1] * 10;
         }
 
-        if (i % 5 == 0) {
-            progressHandler(i, count);
-        }
+        if (i % 5 == 0) { progressHandler(i, count); }
 
         irsend.sendRaw(rawData, (numpairs * 2), freq);
         unlock_ir_tx();
@@ -184,7 +176,10 @@ void sendParsedCodeBatch(const IrCode *const *codes, uint8_t count, IRsend &irse
             while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);
             displayTextLine("Paused");
             while (!check(SelPress)) {
-                if (check(EscPress)) { returnToMenu = true; return; }
+                if (check(EscPress)) {
+                    returnToMenu = true;
+                    return;
+                }
                 vTaskDelay(10 / portTICK_PERIOD_MS);
             }
             while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);
@@ -212,9 +207,7 @@ void sendRawCodeBatch(const RawIrCode *const *codes, uint8_t count, IRsend &irse
             rawData[(k * 2) + 1] = (uint16_t)(rawPowerCode->times[(k * 2) + 1]);
         }
 
-        if (i % 5 == 0) {
-            progressHandler(i, count);
-        }
+        if (i % 5 == 0) { progressHandler(i, count); }
 
         irsend.sendRaw(rawData, (numpairs * 2), freq);
         unlock_ir_tx();
@@ -225,7 +218,10 @@ void sendRawCodeBatch(const RawIrCode *const *codes, uint8_t count, IRsend &irse
             while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);
             displayTextLine("Paused");
             while (!check(SelPress)) {
-                if (check(EscPress)) { returnToMenu = true; return; }
+                if (check(EscPress)) {
+                    returnToMenu = true;
+                    return;
+                }
                 vTaskDelay(10 / portTICK_PERIOD_MS);
             }
             while (check(SelPress)) vTaskDelay(10 / portTICK_PERIOD_MS);

@@ -23,10 +23,10 @@
 #ifndef MIKAI_MYKEY_H
 #define MIKAI_MYKEY_H
 
+#include "srix.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
-#include "srix.h"
 
 /**
  * Init mykey fields (MK, OTP, SK)
@@ -54,7 +54,6 @@ bool mykey_isReset(mykey key[static 1]);
  */
 void mykey_print_info(mykey key[static 1]);
 
-
 /* EEPROM */
 
 /**
@@ -63,7 +62,9 @@ void mykey_print_info(mykey key[static 1]);
  * @param block18 block18 value as 4 bytes array
  * @param block19 block19 value as 4 bytes array
  */
-void mykey_import_vendor(mykey key[static 1], uint8_t block18[const static 4], uint8_t block19[const static 4]);
+void mykey_import_vendor(
+    mykey key[static 1], uint8_t block18[const static 4], uint8_t block19[const static 4]
+);
 
 /**
  * Export vendor code to the buffer (length = 8 byte)
@@ -85,7 +86,6 @@ void mykey_reset(mykey key[static 1]);
  */
 void mykey_reset_otp(mykey key[static 1]);
 
-
 /* credit */
 
 /**
@@ -106,14 +106,14 @@ uint16_t mykey_get_current_credit(mykey key[static 1]);
 int mykey_add_cents(mykey key[static 1], uint16_t cents, uint8_t day, uint8_t month, uint8_t year);
 
 /**
-* Reset credit history and charge n cents
-* @param key pointer to mykey data struct
-* @param cents cents to write
-* @param day today number (0-31)
-* @param month this month (1-12)
-* @param year this year from 2000 (0-127)
-* @return negative value if there is an error
-*/
+ * Reset credit history and charge n cents
+ * @param key pointer to mykey data struct
+ * @param cents cents to write
+ * @param day today number (0-31)
+ * @param month this month (1-12)
+ * @param year this year from 2000 (0-127)
+ * @return negative value if there is an error
+ */
 int mykey_set_cents(mykey key[static 1], uint16_t cents, uint8_t day, uint8_t month, uint8_t year);
 
 #endif /* MIKAI_MYKEY_H */

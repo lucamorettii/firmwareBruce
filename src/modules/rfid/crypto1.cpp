@@ -1,9 +1,9 @@
 #include "crypto1.h"
 
-#define LF_POLY_ODD  (0x29CE5Cu)
+#define LF_POLY_ODD (0x29CE5Cu)
 #define LF_POLY_EVEN (0x870804u)
 
-#define C1_BIT(x, n)   ((uint32_t)(((uint64_t)(x)) >> (n)) & 1u)
+#define C1_BIT(x, n) ((uint32_t)(((uint64_t)(x)) >> (n)) & 1u)
 #define C1_BEBIT(x, n) C1_BIT((x), (n) ^ 24)
 
 // Crypto1 non-linear filter function f(x).
@@ -52,7 +52,9 @@ uint8_t crypto1_bit(Crypto1State *s, uint8_t in, int is_encrypted) {
 
 uint8_t crypto1_byte(Crypto1State *s, uint8_t in, int is_encrypted) {
     uint8_t ret = 0;
-    for (int i = 0; i < 8; i++) { ret |= (uint8_t)(crypto1_bit(s, (uint8_t)C1_BIT(in, i), is_encrypted) << i); }
+    for (int i = 0; i < 8; i++) {
+        ret |= (uint8_t)(crypto1_bit(s, (uint8_t)C1_BIT(in, i), is_encrypted) << i);
+    }
     return ret;
 }
 

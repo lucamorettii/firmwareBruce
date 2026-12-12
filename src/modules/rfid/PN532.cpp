@@ -1,9 +1,8 @@
 /**
  * @file PN532.cpp
  * @author Luca Moretti
- * @brief Read, Write and Emulate RFID tags using PN532 module
- * @version 0.3
- * @date 2026-09-26
+ * @version 0.1
+ * @date 2026-12-12
  */
 #include "PN532.h"
 #include "apdu.h"
@@ -415,7 +414,8 @@ int PN532::readMifareBlock(byte block, byte *buffer) {
     if (!nfc.readDetectedPassiveTargetID()) return FAILURE;
     set_uid();
     format_data();
-    if (authenticate_mifare_classic(block) != SUCCESS) return TAG_AUTH_ERROR;
+    int authStatus = authenticate_mifare_classic(block);
+    if (authStatus != SUCCESS) return authStatus;
     if (!nfc.mifareclassic_ReadDataBlock(block, buffer)) return FAILURE;
     return SUCCESS;
 }
@@ -425,7 +425,8 @@ int PN532::writeMifareBlock(byte block, byte *buffer) {
     if (!nfc.readDetectedPassiveTargetID()) return FAILURE;
     set_uid();
     format_data();
-    if (authenticate_mifare_classic(block) != SUCCESS) return TAG_AUTH_ERROR;
+    int authStatus = authenticate_mifare_classic(block);
+    if (authStatus != SUCCESS) return authStatus;
     return nfc.mifareclassic_WriteDataBlock(block, buffer) ? SUCCESS : FAILURE;
 }
 
@@ -529,8 +530,8 @@ int PN532::emulate() {
             emulatedNdefMessage = rawNdefRecord;
         } else {
             bool canParseUltralightDump = (uid.sak == PICC_TYPE_MIFARE_UL);
-            if ((!canParseUltralightDump || !extractNdefMessageFromPageDump(strAllPages, emulatedNdefMessage)
-                )) {
+            if ((!canParseUltralightDump ||
+                 !extractNdefMessageFromPageDump(strAllPages, emulatedNdefMessage))) {
                 if (!buildNdefMessageFromStruct(this->ndefMessage, emulatedNdefMessage)) {
                     std::vector<uint8_t> uriPayload = Ndef::urlNdefAbbrv("https://bruce.computer");
                     emulatedNdefMessage = Ndef::newMessage(uriPayload);
@@ -780,9 +781,10 @@ int PN532::emulate() {
             if (p1 == ApduCommand::C_APDU_P1_SELECT_BY_ID) {
                 if (p2 != 0x0C) {
                     response = kSwOk;
-                } else if (lc == 2 && apdu.size() >= 7 && apdu[ApduCommand::C_APDU_DATA] == 0xE1 &&
-                           (apdu[ApduCommand::C_APDU_DATA + 1] == 0x03 ||
-                            apdu[ApduCommand::C_APDU_DATA + 1] == 0x04)) {
+                } else if (
+                    lc == 2 && apdu.size() >= 7 && apdu[ApduCommand::C_APDU_DATA] == 0xE1 &&
+                    (apdu[ApduCommand::C_APDU_DATA + 1] == 0x03 || apdu[ApduCommand::C_APDU_DATA + 1] == 0x04)
+                ) {
                     currentFile = (apdu[ApduCommand::C_APDU_DATA + 1] == 0x03) ? TagFile::CC : TagFile::NDEF;
                     response = kSwOk;
                 } else {
@@ -1298,7 +1300,8 @@ int PN532::read_felica_data() {
     for (uint16_t i = 0x8000; i < 0x8000 + totalPages; i++) {
         uint16_t block_list[1] = {i}; // Read the block i
         uint8_t block_data[1][16] = {0};
-        uint16_t default_service_code[1] = {0x000B
+        uint16_t default_service_code[1] = {
+            0x000B
         }; // Default service code for reading. Should works for every card
         int res = nfc.felica_ReadWithoutEncryption(1, default_service_code, 1, block_list, block_data);
 
@@ -1407,10 +1410,11 @@ int PN532::write_felica_data_block(int block, String data) {
         block_data[0][i / 2] = strtoul(data.substring(i, i + 2).c_str(), NULL, 16);
     }
 
-    uint16_t block_list[1] = {(uint16_t)(block + 0x8000)
-    }; // Write the block i. Block in FeliCa start from 0x8000
+    uint16_t block_list[1] = {(uint16_t)(block +
+                                         0x8000)}; // Write the block i. Block in FeliCa start from 0x8000
 
-    uint16_t default_service_code[1] = {0x0009
+    uint16_t default_service_code[1] = {
+        0x0009
     }; // Default service code for writing. Should works for every card
 
     return nfc.felica_WriteWithoutEncryption(1, default_service_code, block, block_list, block_data);

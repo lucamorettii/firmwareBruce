@@ -12,7 +12,7 @@ public:
     virtual void drawIconImg() {
         drawImg(
             *bruceConfig.themeFS(),
-            bruceConfig.getThemeItemImg(themePath()),  // const String& - no heap alloc
+            bruceConfig.getThemeItemImg(themePath()), // const String& - no heap alloc
             0,
             imgCenterY,
             true,
@@ -21,7 +21,7 @@ public:
         );
     }
     virtual bool hasTheme() = 0;
-    virtual const String& themePath() = 0;
+    virtual const String &themePath() = 0;
 
     bool checkTheme() { return hasTheme() && themePath().length() > 0; }
     String getName() const { return String(_name); }

@@ -1,13 +1,13 @@
 // Initialisation for RM68120
 
-//ENABLE PAGE 1
+// ENABLE PAGE 1
 writeRegister8(0xF000, 0x55);
 writeRegister8(0xF001, 0xAA);
 writeRegister8(0xF002, 0x52);
 writeRegister8(0xF003, 0x08);
 writeRegister8(0xF004, 0x01);
 
-//GAMMA SETING  RED
+// GAMMA SETING  RED
 writeRegister8(0xD400, 0x00);
 writeRegister8(0xD401, 0x00);
 writeRegister8(0xD402, 0x1b);
@@ -62,7 +62,7 @@ writeRegister8(0xD432, 0x0f);
 writeRegister8(0xD433, 0x8e);
 writeRegister8(0xD434, 0xff);
 
-//GAMMA SETING GREEN
+// GAMMA SETING GREEN
 writeRegister8(0xD500, 0x00);
 writeRegister8(0xD501, 0x00);
 writeRegister8(0xD502, 0x1b);
@@ -117,7 +117,7 @@ writeRegister8(0xD532, 0x0f);
 writeRegister8(0xD533, 0x8e);
 writeRegister8(0xD534, 0xff);
 
-//GAMMA SETING BLUE
+// GAMMA SETING BLUE
 writeRegister8(0xD600, 0x00);
 writeRegister8(0xD601, 0x00);
 writeRegister8(0xD602, 0x1b);
@@ -172,96 +172,96 @@ writeRegister8(0xD632, 0x0f);
 writeRegister8(0xD633, 0x8e);
 writeRegister8(0xD634, 0xff);
 
-//AVDD VOLTAGE SETTING
+// AVDD VOLTAGE SETTING
 writeRegister8(0xB000, 0x05);
 writeRegister8(0xB001, 0x05);
 writeRegister8(0xB002, 0x05);
-//AVEE VOLTAGE SETTING
+// AVEE VOLTAGE SETTING
 writeRegister8(0xB100, 0x05);
 writeRegister8(0xB101, 0x05);
 writeRegister8(0xB102, 0x05);
 
-//AVDD Boosting
+// AVDD Boosting
 writeRegister8(0xB600, 0x34);
 writeRegister8(0xB601, 0x34);
 writeRegister8(0xB603, 0x34);
-//AVEE Boosting
+// AVEE Boosting
 writeRegister8(0xB700, 0x24);
 writeRegister8(0xB701, 0x24);
 writeRegister8(0xB702, 0x24);
-//VCL Boosting
+// VCL Boosting
 writeRegister8(0xB800, 0x24);
 writeRegister8(0xB801, 0x24);
 writeRegister8(0xB802, 0x24);
-//VGLX VOLTAGE SETTING
+// VGLX VOLTAGE SETTING
 writeRegister8(0xBA00, 0x14);
 writeRegister8(0xBA01, 0x14);
 writeRegister8(0xBA02, 0x14);
-//VCL Boosting
+// VCL Boosting
 writeRegister8(0xB900, 0x24);
 writeRegister8(0xB901, 0x24);
 writeRegister8(0xB902, 0x24);
-//Gamma Voltage
+// Gamma Voltage
 writeRegister8(0xBc00, 0x00);
-writeRegister8(0xBc01, 0xa0);//vgmp=5.0
+writeRegister8(0xBc01, 0xa0); // vgmp=5.0
 writeRegister8(0xBc02, 0x00);
 writeRegister8(0xBd00, 0x00);
-writeRegister8(0xBd01, 0xa0);//vgmn=5.0
+writeRegister8(0xBd01, 0xa0); // vgmn=5.0
 writeRegister8(0xBd02, 0x00);
-//VCOM Setting
-writeRegister8(0xBe01, 0x3d);//3
+// VCOM Setting
+writeRegister8(0xBe01, 0x3d); // 3
 
-//ENABLE PAGE 0
+// ENABLE PAGE 0
 writeRegister8(0xF000, 0x55);
 writeRegister8(0xF001, 0xAA);
 writeRegister8(0xF002, 0x52);
 writeRegister8(0xF003, 0x08);
 writeRegister8(0xF004, 0x00);
-//Vivid Color Function Control
+// Vivid Color Function Control
 writeRegister8(0xB400, 0x10);
-//Z-INVERSION
+// Z-INVERSION
 writeRegister8(0xBC00, 0x05);
 writeRegister8(0xBC01, 0x05);
 writeRegister8(0xBC02, 0x05);
 //*************** add on 20111021**********************//
-writeRegister8(0xB700, 0x22);//GATE EQ CONTROL
-writeRegister8(0xB701, 0x22);//GATE EQ CONTROL
-writeRegister8(0xC80B, 0x2A);//DISPLAY TIMING CONTROL
-writeRegister8(0xC80C, 0x2A);//DISPLAY TIMING CONTROL
-writeRegister8(0xC80F, 0x2A);//DISPLAY TIMING CONTROL
-writeRegister8(0xC810, 0x2A);//DISPLAY TIMING CONTROL
+writeRegister8(0xB700, 0x22); // GATE EQ CONTROL
+writeRegister8(0xB701, 0x22); // GATE EQ CONTROL
+writeRegister8(0xC80B, 0x2A); // DISPLAY TIMING CONTROL
+writeRegister8(0xC80C, 0x2A); // DISPLAY TIMING CONTROL
+writeRegister8(0xC80F, 0x2A); // DISPLAY TIMING CONTROL
+writeRegister8(0xC810, 0x2A); // DISPLAY TIMING CONTROL
 //*************** add on 20111021**********************//
-//PWM_ENH_OE =1
+// PWM_ENH_OE =1
 writeRegister8(0xd000, 0x01);
-//DM_SEL =1
+// DM_SEL =1
 writeRegister8(0xb300, 0x10);
-//VBPDA=07h
+// VBPDA=07h
 writeRegister8(0xBd02, 0x07);
-//VBPDb=07h
+// VBPDb=07h
 writeRegister8(0xBe02, 0x07);
-//VBPDc=07h
+// VBPDc=07h
 writeRegister8(0xBf02, 0x07);
 
-//ENABLE PAGE 2
+// ENABLE PAGE 2
 writeRegister8(0xF000, 0x55);
 writeRegister8(0xF001, 0xAA);
 writeRegister8(0xF002, 0x52);
 writeRegister8(0xF003, 0x08);
 writeRegister8(0xF004, 0x02);
-//SDREG0 =0
+// SDREG0 =0
 writeRegister8(0xc301, 0xa9);
-//DS=14
+// DS=14
 writeRegister8(0xfe01, 0x94);
-//OSC =60h
+// OSC =60h
 writeRegister8(0xf600, 0x60);
-//TE ON
+// TE ON
 writeRegister8(0x3500, 0x00);
 writeRegister8(0xFFFF, 0xFF);
 
-//SLEEP OUT
+// SLEEP OUT
 writecommand(0x1100);
 delay(100);
-//DISPLY ON
+// DISPLY ON
 writecommand(0x2900);
 delay(100);
 

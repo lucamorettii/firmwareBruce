@@ -27,20 +27,20 @@
 #include <stdio.h>
 
 /* Text style constants */
-#define ANSI_COLOR_RESET    "\x1b[0m"
-#define ANSI_BOLD           "\x1b[1m"
-#define ANSI_COLOR_RED      "\x1b[31m"
-#define ANSI_COLOR_GREEN    "\x1b[32m"
+#define ANSI_COLOR_RESET "\x1b[0m"
+#define ANSI_BOLD "\x1b[1m"
+#define ANSI_COLOR_RED "\x1b[31m"
+#define ANSI_COLOR_GREEN "\x1b[32m"
 
 /* Logging */
 #define LOG_STREAM stderr
 #define OUT_STREAM stdout
 
 /**
-* Print an error (stderr)
-* @param format printf() format
-* @param ... optional parameters
-*/
+ * Print an error (stderr)
+ * @param format printf() format
+ * @param ... optional parameters
+ */
 static inline void log_error(char const *const format, ...) {
     fprintf(LOG_STREAM, ANSI_BOLD ANSI_COLOR_RED "ERROR: ");
 

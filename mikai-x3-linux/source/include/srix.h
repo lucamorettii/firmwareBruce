@@ -23,13 +23,13 @@
 #ifndef MIKAI_SRIX_H
 #define MIKAI_SRIX_H
 
+#include "flag.h"
 #include <inttypes.h>
 #include <nfc/nfc.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include "flag.h"
 
 /**
  * Struct that represent a generic SRIX4K tag
@@ -53,16 +53,16 @@ struct mykey {
 typedef struct mykey mykey;
 
 /* SRIX4K EEPROM */
-#define SRIX4K_BLOCKS     128
-#define SRIX4K_BYTES      512
+#define SRIX4K_BLOCKS 128
+#define SRIX4K_BYTES 512
 
 /* SRIX4K Commands */
-#define SRIX_GET_UID      0x0B
-#define SRIX_READ_BLOCK   0x08
-#define SRIX_WRITE_BLOCK  0x09
+#define SRIX_GET_UID 0x0B
+#define SRIX_READ_BLOCK 0x08
+#define SRIX_WRITE_BLOCK 0x09
 
 /* SRIX4K Constants */
-#define SRIX_UID_LENGTH   8
+#define SRIX_UID_LENGTH 8
 #define SRIX_BLOCK_LENGTH 4
 
 /**

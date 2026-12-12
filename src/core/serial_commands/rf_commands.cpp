@@ -388,13 +388,9 @@ void createRfTxByNameCommand(Command *rfCmd) {
 }
 
 #if RF_DEBUG
-void createRfSelftestCommand(Command *rfCmd) {
-    rfCmd->addCommand("selftest", rfSelftestCallback);
-}
+void createRfSelftestCommand(Command *rfCmd) { rfCmd->addCommand("selftest", rfSelftestCallback); }
 
-void createRfKeeloqTestCommand(Command *rfCmd) {
-    rfCmd->addCommand("keeloqtest", rfKeeloqTestCallback);
-}
+void createRfKeeloqTestCommand(Command *rfCmd) { rfCmd->addCommand("keeloqtest", rfKeeloqTestCallback); }
 
 void createRfKeeloqFileTestCommand(Command *rfCmd) {
     rfCmd->addCommand("keeloqfiletest", rfKeeloqFileTestCallback);

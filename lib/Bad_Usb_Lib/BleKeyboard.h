@@ -6,9 +6,9 @@
 #include "sdkconfig.h"
 #if defined(CONFIG_BT_ENABLED)
 #define USE_NIMBLE
+#include "NimBLEAdvertising.h"
 #include "NimBLECharacteristic.h"
 #include "NimBLEHIDDevice.h"
-#include "NimBLEAdvertising.h"
 #include "NimBLEServer.h"
 #define BLEDevice NimBLEDevice
 #define BLEServerCallbacks NimBLEServerCallbacks

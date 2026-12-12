@@ -72,8 +72,7 @@ static void jd_stop_wifi() {
     vTaskDelay(1 / portTICK_RATE_MS);
 }
 
-static void
-jd_draw(const uint16_t *dps, const uint16_t *peak, uint32_t thr, uint8_t curCh, int attackCh) {
+static void jd_draw(const uint16_t *dps, const uint16_t *peak, uint32_t thr, uint8_t curCh, int attackCh) {
     drawMainBorderWithTitle("Jam Detect");
     tft.setTextSize(FP);
 
@@ -118,17 +117,21 @@ jd_draw(const uint16_t *dps, const uint16_t *peak, uint32_t thr, uint8_t curCh, 
         tft.fillRect(barX + 1, ry + 1, barW - 2, bh - 2, bruceConfig.bgColor);
         uint32_t fillW = (uint32_t)(barW - 2) * dps[ch] / scale;
         if (fillW > (uint32_t)(barW - 2)) fillW = barW - 2;
-        if (fillW > 0) tft.fillRect(barX + 1, ry + 1, (int)fillW, bh - 2, over ? TFT_RED : bruceConfig.priColor);
+        if (fillW > 0)
+            tft.fillRect(barX + 1, ry + 1, (int)fillW, bh - 2, over ? TFT_RED : bruceConfig.priColor);
         // peak-hold marker
         uint32_t pkX = (uint32_t)(barX + 1) + (uint32_t)(barW - 2) * peak[ch] / scale;
-        if (peak[ch] > 0 && pkX > (uint32_t)(barX + 1)) tft.drawFastVLine((int)pkX, ry + 1, bh - 2, TFT_YELLOW);
+        if (peak[ch] > 0 && pkX > (uint32_t)(barX + 1))
+            tft.drawFastVLine((int)pkX, ry + 1, bh - 2, TFT_YELLOW);
 
         tft.setTextColor(over ? TFT_RED : bruceConfig.priColor, bruceConfig.bgColor);
         tft.drawString(String(dps[ch]), barX + barW + 4, ry, 1);
     }
 
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-    tft.drawString("scan ch" + String(curCh) + " thr" + String(thr) + "/s  UP/DN  ESC", x0, tftHeight - 12, 1);
+    tft.drawString(
+        "scan ch" + String(curCh) + " thr" + String(thr) + "/s  UP/DN  ESC", x0, tftHeight - 12, 1
+    );
 }
 
 void jam_detect_setup() {

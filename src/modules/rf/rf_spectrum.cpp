@@ -43,8 +43,7 @@ void rf_spectrum() {
                 for (size_t i = 0; i < durations.size(); i++) {
                     int pulse = abs(durations[i]);
                     int lineHeight = map(pulse, 0, SIGNAL_STRENGTH_THRESHOLD, 0, tftHeight / 2);
-                    int lineX =
-                        map(i, 0, durations.size() > 1 ? durations.size() - 1 : 1, 0, tftWidth - 1);
+                    int lineX = map(i, 0, durations.size() > 1 ? durations.size() - 1 : 1, 0, tftWidth - 1);
                     int startY = constrain(20 + tftHeight / 2 - lineHeight / 2, 20, 20 + tftHeight);
                     int endY = constrain(20 + tftHeight / 2 + lineHeight / 2, 20, 20 + tftHeight);
                     tft.drawLine(lineX, startY, lineX, endY, bruceConfig.priColor);

@@ -30,14 +30,12 @@ void _pre_storage_gpio();
 ***************************************************************************************/
 int getBattery();
 
-
 /*********************************************************************
 ** Function: setBrightness
 ** location: settings.cpp
 ** set brightness value
 **********************************************************************/
 void _setBrightness(uint8_t brightval);
-
 
 /*********************************************************************
 ** Function: InputHandler
@@ -54,7 +52,6 @@ void InputHandler(void);
 ** input event was consumed. No-op on boards without HAS_ENCODER.
 **********************************************************************/
 void __attribute__((weak)) pollEncoder(void);
-
 
 /*********************************************************************
 ** Function: powerOff

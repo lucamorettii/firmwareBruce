@@ -15,9 +15,7 @@ JSValue native_menuShow(JSContext *ctx, JSValue *this_val, int argc, JSValue *ar
     // Get title
     const char *title = "Menu";
     JSCStringBuf title_buf;
-    if (JS_IsString(ctx, argv[0])) {
-        title = JS_ToCString(ctx, argv[0], &title_buf);
-    }
+    if (JS_IsString(ctx, argv[0])) { title = JS_ToCString(ctx, argv[0], &title_buf); }
 
     // Get options array (arrays are objects with a length property)
     if (!JS_IsObject(ctx, argv[1])) return JS_NewInt32(ctx, -1);
@@ -62,9 +60,7 @@ JSValue native_menuShow(JSContext *ctx, JSValue *this_val, int argc, JSValue *ar
 
 JSValue native_menuShowMainBorder(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     bool clear = true;
-    if (argc > 0 && JS_IsBool(argv[0])) {
-        clear = JS_ToBool(ctx, argv[0]);
-    }
+    if (argc > 0 && JS_IsBool(argv[0])) { clear = JS_ToBool(ctx, argv[0]); }
     drawMainBorder(clear);
     return JS_UNDEFINED;
 }
@@ -72,9 +68,7 @@ JSValue native_menuShowMainBorder(JSContext *ctx, JSValue *this_val, int argc, J
 JSValue native_menuShowMainBorderWithTitle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     const char *title = "";
     JSCStringBuf title_buf;
-    if (argc > 0 && JS_IsString(ctx, argv[0])) {
-        title = JS_ToCString(ctx, argv[0], &title_buf);
-    }
+    if (argc > 0 && JS_IsString(ctx, argv[0])) { title = JS_ToCString(ctx, argv[0], &title_buf); }
     drawMainBorderWithTitle(String(title));
     return JS_UNDEFINED;
 }
@@ -82,9 +76,7 @@ JSValue native_menuShowMainBorderWithTitle(JSContext *ctx, JSValue *this_val, in
 JSValue native_menuPrintTitle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     const char *title = "";
     JSCStringBuf title_buf;
-    if (argc > 0 && JS_IsString(ctx, argv[0])) {
-        title = JS_ToCString(ctx, argv[0], &title_buf);
-    }
+    if (argc > 0 && JS_IsString(ctx, argv[0])) { title = JS_ToCString(ctx, argv[0], &title_buf); }
     printTitle(String(title));
     return JS_UNDEFINED;
 }
@@ -92,9 +84,7 @@ JSValue native_menuPrintTitle(JSContext *ctx, JSValue *this_val, int argc, JSVal
 JSValue native_menuPrintSubtitle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     const char *text = "";
     JSCStringBuf text_buf;
-    if (argc > 0 && JS_IsString(ctx, argv[0])) {
-        text = JS_ToCString(ctx, argv[0], &text_buf);
-    }
+    if (argc > 0 && JS_IsString(ctx, argv[0])) { text = JS_ToCString(ctx, argv[0], &text_buf); }
     printSubtitle(String(text));
     return JS_UNDEFINED;
 }
@@ -102,9 +92,7 @@ JSValue native_menuPrintSubtitle(JSContext *ctx, JSValue *this_val, int argc, JS
 JSValue native_menuDisplayMessage(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     const char *msg = "";
     JSCStringBuf msg_buf;
-    if (argc > 0 && JS_IsString(ctx, argv[0])) {
-        msg = JS_ToCString(ctx, argv[0], &msg_buf);
-    }
+    if (argc > 0 && JS_IsString(ctx, argv[0])) { msg = JS_ToCString(ctx, argv[0], &msg_buf); }
     displayTextLine(String(msg));
     return JS_UNDEFINED;
 }

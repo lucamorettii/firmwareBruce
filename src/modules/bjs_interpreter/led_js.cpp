@@ -43,9 +43,7 @@ JSValue native_ledOff(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv
 JSValue native_ledBlink(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     // usage: led.blink(delay_ms) - blink current color once
     int delayMs = 100;
-    if (argc > 0 && JS_IsNumber(ctx, argv[0])) {
-        JS_ToInt32(ctx, &delayMs, argv[0]);
-    }
+    if (argc > 0 && JS_IsNumber(ctx, argv[0])) { JS_ToInt32(ctx, &delayMs, argv[0]); }
     delayMs = constrain(delayMs, 10, 5000);
 
 #ifdef HAS_RGB_LED

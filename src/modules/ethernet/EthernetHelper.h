@@ -2,8 +2,8 @@
 
 #ifndef ETHERNET_HELPER_H
 #define ETHERNET_HELPER_H
-#include <ETH.h>
 #include <Arduino.h>
+#include <ETH.h>
 #include <Network.h>
 #include <SPI.h>
 #include <esp_netif.h>

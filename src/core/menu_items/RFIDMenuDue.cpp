@@ -1,9 +1,8 @@
 /**
  * @file RFIDMenuDue.cpp
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
 #include "RFIDMenuDue.h"
 #include "core/display.h"
@@ -24,9 +23,9 @@ void RFIDMenuDue::optionsMenu() {
         {"YBB",      [=]() { startYBB(); }     },
         {"Sto&Bene", [=]() { startStoBene(); } },
         {"Aqvagold", [=]() { startAqvagold(); }},
+#endif
+#endif
         {"Config",   [=]() { configMenu(); }   },
-#endif
-#endif
     };
 
     addOptionToMainMenu();

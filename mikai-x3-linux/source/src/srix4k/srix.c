@@ -23,8 +23,8 @@
 #include "srix.h"
 #include "log.h"
 #include "reader.h"
-#include "srix_private.h"
 #include "srix_flag.h"
+#include "srix_private.h"
 
 /*
  * SRIX4K datasheet
@@ -37,7 +37,6 @@
  * 255 System OTP bits
  */
 
-
 /**
  * Get UID from SRIX4K
  * @param target pointer to srix struct to save uid
@@ -47,21 +46,23 @@ static inline int srix_get_uid(srix target[static 1]) {
     uint8_t uid_bytes[SRIX_UID_LENGTH];
 
     /* Send command (length = 1) and check length */
-    if (nfc_data_exchange(target->reader, (uint8_t[]) {SRIX_GET_UID}, 1, uid_bytes, SRIX_UID_LENGTH) != SRIX_UID_LENGTH) {
+    if (nfc_data_exchange(target->reader, (uint8_t[]){SRIX_GET_UID}, 1, uid_bytes, SRIX_UID_LENGTH) !=
+        SRIX_UID_LENGTH) {
         log_error("Invalid UID length.");
         return -1;
     }
 
     /* Manufacturer code from datasheet (SRIX4K or ST25TB04K) */
-    if(uid_bytes[7] != 0xD0 || uid_bytes[6] != 0x02) {
+    if (uid_bytes[7] != 0xD0 || uid_bytes[6] != 0x02) {
         log_error("Invalid UID header. Different from D0 02.");
         return -2;
     }
 
     /* Reverse UID bytes and convert to uint64 */
-    target->uid = (uint64_t) uid_bytes[7] << 56u | (uint64_t) uid_bytes[6] << 48u | (uint64_t) uid_bytes[5] << 40u |
-                  (uint64_t) uid_bytes[4] << 32u | (uint64_t) uid_bytes[3] << 24u | (uint64_t) uid_bytes[2] << 16u |
-                  (uint64_t) uid_bytes[1] << 8u | (uint64_t) uid_bytes[0];
+    target->uid = (uint64_t)uid_bytes[7] << 56u | (uint64_t)uid_bytes[6] << 48u |
+                  (uint64_t)uid_bytes[5] << 40u | (uint64_t)uid_bytes[4] << 32u |
+                  (uint64_t)uid_bytes[3] << 24u | (uint64_t)uid_bytes[2] << 16u |
+                  (uint64_t)uid_bytes[1] << 8u | (uint64_t)uid_bytes[0];
 
     return 0;
 }
@@ -77,8 +78,8 @@ static inline bool srix_decrease_block6(srix target[static 1], uint32_t toDecrea
     if (toDecrease == 0) return true;
 
     /* Reverse bytes */
-    uint32_t block6 = ((uint32_t) target->eeprom[0x06][3] << 24) + ((uint32_t) target->eeprom[0x06][2] << 16) +
-                      ((uint32_t) target->eeprom[0x06][1] << 8) + (uint32_t) target->eeprom[0x06][0];
+    uint32_t block6 = ((uint32_t)target->eeprom[0x06][3] << 24) + ((uint32_t)target->eeprom[0x06][2] << 16) +
+                      ((uint32_t)target->eeprom[0x06][1] << 8) + (uint32_t)target->eeprom[0x06][0];
 
     if (block6 < toDecrease) return false;
 
@@ -105,12 +106,13 @@ static inline bool srix_decrease_block6(srix target[static 1], uint32_t toDecrea
  */
 static inline void read_block(nfc_device *target, uint8_t rx_data[static 4], const uint8_t blockNum) {
     /* Read while read block length is different than expected */
-    while(nfc_data_exchange(target, (uint8_t[]) {SRIX_READ_BLOCK, blockNum}, 2, rx_data, SRIX_BLOCK_LENGTH) != SRIX_BLOCK_LENGTH) {
+    while (nfc_data_exchange(target, (uint8_t[]){SRIX_READ_BLOCK, blockNum}, 2, rx_data, SRIX_BLOCK_LENGTH) !=
+           SRIX_BLOCK_LENGTH) {
         /* Show error to the user */
         log_error("The SRIX4K tag has been removed. Reposition it correctly.");
         /* tag reselect */
         nfc_target target_key[MAX_TARGET_COUNT];
-        nfc_initiator_select_passive_target(target, nfc_ISO14443B2SR, (void *) 0, 0, target_key);
+        nfc_initiator_select_passive_target(target, nfc_ISO14443B2SR, (void *)0, 0, target_key);
     }
 }
 
@@ -120,14 +122,12 @@ static inline void read_block(nfc_device *target, uint8_t rx_data[static 4], con
  * @return negative value if there is an error
  */
 static inline int srix_read_blocks(srix target[static 1]) {
-    if (target->reader == (void *) 0) {
+    if (target->reader == (void *)0) {
         log_error("NFC reader hasn't been initialized.");
         return -1;
     }
 
-    for (uint8_t i = 0; i < SRIX4K_BLOCKS; i++) {
-        read_block(target->reader, target->eeprom[i], i);
-    }
+    for (uint8_t i = 0; i < SRIX4K_BLOCKS; i++) { read_block(target->reader, target->eeprom[i], i); }
 
     return 0;
 }
@@ -143,8 +143,20 @@ static inline void write_block(srix target[static 1], const uint8_t blockNum) {
     /* While data aren't right, rewrite them. */
     while (true) {
         /* Write data */
-        nfc_data_exchange(target->reader, (uint8_t[]) {SRIX_WRITE_BLOCK, blockNum, target->eeprom[blockNum][0], target->eeprom[blockNum][1],
-                                                       target->eeprom[blockNum][2], target->eeprom[blockNum][3]}, 6, (void *) 0, 0);
+        nfc_data_exchange(
+            target->reader,
+            (uint8_t[]){
+                SRIX_WRITE_BLOCK,
+                blockNum,
+                target->eeprom[blockNum][0],
+                target->eeprom[blockNum][1],
+                target->eeprom[blockNum][2],
+                target->eeprom[blockNum][3]
+            },
+            6,
+            (void *)0,
+            0
+        );
 
         /* Read to check */
         uint8_t check[4];
@@ -160,10 +172,9 @@ static inline void write_block(srix target[static 1], const uint8_t blockNum) {
         /* If different, reselect tag */
         log_error("The SRIX4K tag has been removed. Reposition it correctly.");
         nfc_target target_key[MAX_TARGET_COUNT];
-        nfc_initiator_select_passive_target(target->reader, nfc_ISO14443B2SR, (void *) 0, 0, target_key);
+        nfc_initiator_select_passive_target(target->reader, nfc_ISO14443B2SR, (void *)0, 0, target_key);
     }
 }
-
 
 /* Functions used by other files in this library */
 
@@ -172,27 +183,25 @@ int srix_nfc_init(srix target[static 1], char *reader) {
     target->srixFlag = srix_flag_init();
 
     /* Init context */
-    if(target->context == (void *) 0) {
-        if (nfc_context_init(&target->context) < 0) {
-            return -1;
-        }
+    if (target->context == (void *)0) {
+        if (nfc_context_init(&target->context) < 0) { return -1; }
     }
 
     /* Init reader */
-    if(nfc_reader_init(&target->reader, &target->context, reader) < 0) {
+    if (nfc_reader_init(&target->reader, &target->context, reader) < 0) {
         nfc_close_current(&target->reader, &target->context);
         return -2;
     }
 
     /* Init srix4k */
-    if(nfc_srix4k_init(target->reader) < 0) {
+    if (nfc_srix4k_init(target->reader) < 0) {
         nfc_close_current(&target->reader, &target->context);
         return -3;
     }
 
     /* Get SRIX4K UID */
     log_operation("Reading UID...\n");
-    if(srix_get_uid(target) < 0) {
+    if (srix_get_uid(target) < 0) {
         nfc_close_current(&target->reader, &target->context);
         return -4;
     }
@@ -207,9 +216,9 @@ int srix_nfc_init(srix target[static 1], char *reader) {
 
 void srix_memory_init(srix target[static 1], uint8_t eeprom[const static SRIX4K_BYTES], uint64_t uid) {
     /* If memory is already initialized (key id not null), skip read of first 9 blocks */
-    if(target->eeprom[0x07][0] != 0x00 && target->eeprom[0x07][1] != 0x00
-    && target->eeprom[0x07][2] != 0x00 && target->eeprom[0x07][3] != 0x00) {
-        memcpy(target->eeprom[0] + 9*SRIX_BLOCK_LENGTH, eeprom, SRIX4K_BYTES - 9*SRIX_BLOCK_LENGTH);
+    if (target->eeprom[0x07][0] != 0x00 && target->eeprom[0x07][1] != 0x00 &&
+        target->eeprom[0x07][2] != 0x00 && target->eeprom[0x07][3] != 0x00) {
+        memcpy(target->eeprom[0] + 9 * SRIX_BLOCK_LENGTH, eeprom, SRIX4K_BYTES - 9 * SRIX_BLOCK_LENGTH);
 
         /* If already initialized, flag all blocks by default (from 0x09) */
         target->srixFlag.memory[0] = 0xFFFFFE00;
@@ -226,14 +235,14 @@ void srix_memory_init(srix target[static 1], uint8_t eeprom[const static SRIX4K_
 
 int srix_reset_otp(srix target[static 1]) {
     /* If at least one OTP block is different than 0xFFFFFFFF, reset OTP writing 0xFFFFFFFF. */
-    unsigned char reset[5*SRIX_BLOCK_LENGTH];
+    unsigned char reset[5 * SRIX_BLOCK_LENGTH];
     memset(reset, 0xFF, sizeof(reset));
 
-    if(memcmp(target->eeprom[0x00], reset, sizeof(reset)) != 0) {
+    if (memcmp(target->eeprom[0x00], reset, sizeof(reset)) != 0) {
         /* If decrease is done, proceed, else print an error */
         if (srix_decrease_block6(target, 0x00200000)) {
             /* Set 0x00-0x04 blocks to 0xFFFFFFFF */
-            memset(target->eeprom[0x00], 0xFF, 5*SRIX_BLOCK_LENGTH);
+            memset(target->eeprom[0x00], 0xFF, 5 * SRIX_BLOCK_LENGTH);
 
             /* Flag the blocks */
             srix_flag_add(&target->srixFlag, 0x00);
@@ -250,15 +259,12 @@ int srix_reset_otp(srix target[static 1]) {
     return 0;
 }
 
-
 /* Public API */
 
 size_t nfc_get_readers_count(mykey key[static 1]) {
     /* Init context */
-    if(key->srix4k->context == (void *) 0) {
-        if (nfc_context_init(&key->srix4k->context) < 0) {
-            return 0;
-        }
+    if (key->srix4k->context == (void *)0) {
+        if (nfc_context_init(&key->srix4k->context) < 0) { return 0; }
     }
 
     nfc_connstring readers[MAX_DEVICE_COUNT];
@@ -269,23 +275,17 @@ size_t nfc_get_readers_count(mykey key[static 1]) {
 
 char *nfc_get_reader(mykey key[static 1], uint8_t reader) {
     /* Init context */
-    if(key->srix4k->context == (void *) 0) {
-        if (nfc_context_init(&key->srix4k->context) < 0) {
-            return 0;
-        }
+    if (key->srix4k->context == (void *)0) {
+        if (nfc_context_init(&key->srix4k->context) < 0) { return 0; }
     }
 
     /* Check if reader will be out of range (with known max length) */
-    if(reader >= MAX_DEVICE_COUNT) {
-        return (void *) 0;
-    }
+    if (reader >= MAX_DEVICE_COUNT) { return (void *)0; }
 
     static nfc_connstring readers[MAX_DEVICE_COUNT];
 
     /* Check if reader is out of range (if found readers number is less than index) */
-    if(nfc_list_devices(key->srix4k->context, readers, MAX_DEVICE_COUNT) <= reader) {
-        return (void *) 0;
-    }
+    if (nfc_list_devices(key->srix4k->context, readers, MAX_DEVICE_COUNT) <= reader) { return (void *)0; }
 
     return readers[reader];
 }
@@ -299,9 +299,7 @@ void srix_export_dump(mykey key[static 1], uint64_t uid[static 1], uint8_t eepro
 
 void srix_modify_block(mykey key[static 1], uint8_t block[static 4], const uint8_t blockNum) {
     /* Skip dangerous blocks (OTP + resettable OTP) and set limit to block 127 */
-    if (blockNum < 0x10 || blockNum > 0x7F) {
-        return;
-    }
+    if (blockNum < 0x10 || blockNum > 0x7F) { return; }
 
     key->srix4k->eeprom[blockNum][0] = block[0];
     key->srix4k->eeprom[blockNum][1] = block[1];
@@ -311,7 +309,7 @@ void srix_modify_block(mykey key[static 1], uint8_t block[static 4], const uint8
 }
 
 int srix_write_blocks(mykey key[static 1]) {
-    if (key->srix4k->reader == (void *) 0) {
+    if (key->srix4k->reader == (void *)0) {
         log_error("NFC reader hasn't been initialized.");
         return -1;
     }
@@ -326,9 +324,7 @@ int srix_write_blocks(mykey key[static 1]) {
 
     for (uint8_t i = 0; i < SRIX4K_BLOCKS; i++) {
         /* If current block is flagged (modified), write it. */
-        if (srix_flag_get(&key->srix4k->srixFlag, i)) {
-            write_block(key->srix4k, i);
-        }
+        if (srix_flag_get(&key->srix4k->srixFlag, i)) { write_block(key->srix4k, i); }
     }
 
     /* Reset flags for next write */
@@ -339,11 +335,18 @@ int srix_write_blocks(mykey key[static 1]) {
 
 bool srix_is_modified(mykey key[static 1]) {
     /* If target has been modified and nfc device is initialized, return a positive response. */
-    return srix_flag_isModified(&key->srix4k->srixFlag) && key->srix4k->reader != (void *) 0;
+    return srix_flag_isModified(&key->srix4k->srixFlag) && key->srix4k->reader != (void *)0;
 }
 
 void srix_print_eeprom(mykey key[static 1]) {
     for (uint8_t i = 0; i < SRIX4K_BLOCKS; i++) {
-        log_operation("[%02X] %02X%02X%02X%02X\n", i, key->srix4k->eeprom[i][0], key->srix4k->eeprom[i][1], key->srix4k->eeprom[i][2], key->srix4k->eeprom[i][3]);
+        log_operation(
+            "[%02X] %02X%02X%02X%02X\n",
+            i,
+            key->srix4k->eeprom[i][0],
+            key->srix4k->eeprom[i][1],
+            key->srix4k->eeprom[i][2],
+            key->srix4k->eeprom[i][3]
+        );
     }
 }

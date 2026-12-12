@@ -32,8 +32,7 @@ bool rf_tx_durations(const std::vector<int> &durations);
 // `te` overrides def->te when > 0. Pure / hardware-free: used both by
 // rf_tx_protocol and by the encoder self-test. Returns false on bad input.
 bool rf_encode_protocol(
-    uint64_t data, unsigned int bits, int te, const RfProtocolDef *def, int repeat,
-    std::vector<int> &out
+    uint64_t data, unsigned int bits, int te, const RfProtocolDef *def, int repeat, std::vector<int> &out
 );
 
 // Encode `data` (`bits` long, MSB first) using protocol `def`, repeated

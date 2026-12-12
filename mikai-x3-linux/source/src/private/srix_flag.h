@@ -20,20 +20,21 @@
  * @license     https://opensource.org/licenses/LGPL-3.0 LGPLv3
  */
 
-
 #ifndef MIKAI_SRIX_FLAG_H
 #define MIKAI_SRIX_FLAG_H
 
+#include "flag.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include "flag.h"
 
 /**
  * Initialize a srix_flag struct
  * @return an empty srix_flag struct
  */
 static inline struct srix_flag srix_flag_init() {
-    return (struct srix_flag) {{0, 0, 0, 0}};
+    return (struct srix_flag){
+        {0, 0, 0, 0}
+    };
 }
 
 /**

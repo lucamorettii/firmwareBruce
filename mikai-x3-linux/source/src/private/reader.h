@@ -29,21 +29,20 @@
 #include <stdlib.h>
 
 /* libnfc settings */
-#define SRIX_TIMEOUT_MS  0
+#define SRIX_TIMEOUT_MS 0
 #define MAX_DEVICE_COUNT 8
 #define MAX_TARGET_COUNT 1
 
 /* Modulation constant structs */
 static const nfc_modulation nfc_ISO14443B = {
-        .nmt = NMT_ISO14443B,
-        .nbr = NBR_106,
+    .nmt = NMT_ISO14443B,
+    .nbr = NBR_106,
 };
 
 static const nfc_modulation nfc_ISO14443B2SR = {
-        .nmt = NMT_ISO14443B2SR,
-        .nbr = NBR_106,
+    .nmt = NMT_ISO14443B2SR,
+    .nbr = NBR_106,
 };
-
 
 /* libnfc initialization functions (used only in srix.c) */
 
@@ -70,7 +69,6 @@ int nfc_reader_init(nfc_device **reader, nfc_context **context, nfc_connstring t
  */
 int nfc_srix4k_init(nfc_device *reader);
 
-
 /* libnfc data management */
 
 /**
@@ -82,7 +80,10 @@ int nfc_srix4k_init(nfc_device *reader);
  * @param rx_size size of rx_data
  * @return response length in bytes
  */
-size_t nfc_data_exchange(nfc_device *target, const uint8_t *restrict tx_data, size_t tx_size, uint8_t *restrict rx_data, size_t rx_size);
+size_t nfc_data_exchange(
+    nfc_device *target, const uint8_t *restrict tx_data, size_t tx_size, uint8_t *restrict rx_data,
+    size_t rx_size
+);
 
 /**
  * Function that closes current LibNFC reader instance

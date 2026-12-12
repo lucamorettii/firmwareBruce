@@ -6,9 +6,7 @@ JSValue native_bleScan(JSContext *ctx, JSValue *this_val, int argc, JSValue *arg
     // usage: ble.scan(timeout_seconds)
     // returns: array of objects [{name, address, rssi}, ...]
     int timeout = 5; // default 5 seconds
-    if (argc > 0 && JS_IsNumber(ctx, argv[0])) {
-        JS_ToInt32(ctx, &timeout, argv[0]);
-    }
+    if (argc > 0 && JS_IsNumber(ctx, argv[0])) { JS_ToInt32(ctx, &timeout, argv[0]); }
     if (timeout < 1) timeout = 1;
     if (timeout > 30) timeout = 30;
 
@@ -51,9 +49,7 @@ JSValue native_bleAdvertise(JSContext *ctx, JSValue *this_val, int argc, JSValue
     // usage: ble.advertise(name_string)
     const char *name = "Bruce-App";
     JSCStringBuf name_buf;
-    if (argc > 0 && JS_IsString(ctx, argv[0])) {
-        name = JS_ToCString(ctx, argv[0], &name_buf);
-    }
+    if (argc > 0 && JS_IsString(ctx, argv[0])) { name = JS_ToCString(ctx, argv[0], &name_buf); }
 
     BLEDevice::init(name);
     NimBLEServer *pServer = BLEDevice::createServer();

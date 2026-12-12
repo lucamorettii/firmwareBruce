@@ -45,18 +45,18 @@ public:
 
     // Milestone 5 — MIFARE Classic dump (1K / 4K / Mini)
     struct MifareClassicDump {
-        uint8_t blocks[256][16];      // up to 256 blocks (4K)
-        uint8_t keyA[40][6];          // recovered Key A per sector
-        uint8_t keyB[40][6];          // recovered Key B per sector
-        bool blockRead[256];          // which blocks were read successfully
-        bool keyAFound[40];           // which Key A were found
-        bool keyBFound[40];           // which Key B were found
-        uint8_t sectors;              // 5 (Mini), 16 (1K), 40 (4K)
-        uint16_t totalBlocks;         // 20, 64 or 256
+        uint8_t blocks[256][16]; // up to 256 blocks (4K)
+        uint8_t keyA[40][6];     // recovered Key A per sector
+        uint8_t keyB[40][6];     // recovered Key B per sector
+        bool blockRead[256];     // which blocks were read successfully
+        bool keyAFound[40];      // which Key A were found
+        bool keyBFound[40];      // which Key B were found
+        uint8_t sectors;         // 5 (Mini), 16 (1K), 40 (4K)
+        uint16_t totalBlocks;    // 20, 64 or 256
     };
     MifareClassicDump mfcDump;
-    bool mfcLoaded = false;           // true when mfcDump holds a valid MIFARE Classic dump
-    String mfcType;                   // "Mini", "1K", "4K"
+    bool mfcLoaded = false; // true when mfcDump holds a valid MIFARE Classic dump
+    String mfcType;         // "Mini", "1K", "4K"
 
     bool isMifareClassicSak(uint8_t sak) const;
 
@@ -102,8 +102,8 @@ private:
     bool _mifareReadBlock(uint8_t block, uint8_t data[16]);
     bool _mifareWriteBlock(uint8_t block, const uint8_t data[16]);
     void _mfcHalt();
-    int _writeMifareClassic(rfalNfcDevice *dev);       // authenticated write of loaded dump
-    int _writeMifareClassicMagic(rfalNfcDevice *dev);  // clone to Magic Gen1
+    int _writeMifareClassic(rfalNfcDevice *dev);      // authenticated write of loaded dump
+    int _writeMifareClassicMagic(rfalNfcDevice *dev); // clone to Magic Gen1
     void _mfcRebuildStrAllPages();
     int _saveMifareClassicFlipper(const String &filename);
 
@@ -155,8 +155,8 @@ private:
     uint32_t _emuDbgArCalc = 0;
     uint32_t _emuDbgArExp = 0;
     uint8_t _emuDbgBlock = 0;
-    bool _buildEmuMfc();                 // parse strAllPages -> mfcDump (keys injected into trailers)
-    bool _emuMfcHandle(uint8_t *fifo, uint16_t n);          // handle one MFC command in listen loop
+    bool _buildEmuMfc(); // parse strAllPages -> mfcDump (keys injected into trailers)
+    bool _emuMfcHandle(uint8_t *fifo, uint16_t n);                  // handle one MFC command in listen loop
     void _emuTxClear(const uint8_t *data, uint8_t n, bool withCrc); // plain TX (HW parity)
     void _emuTxBits(const uint8_t *bitstream, uint16_t nbits);      // raw TX, no HW parity
     uint16_t _emuRxRaw(uint8_t *out, uint8_t maxBytes, uint32_t toMs); // RX keeping parity, returns bits
@@ -164,7 +164,7 @@ private:
     // Type 4 Tag (NDEF) emulation over the NFC-A target — Milestone 6
     bool _emuIsT4T = false;
     uint8_t _t4tCC[15];
-    uint8_t _t4tNdef[512];   // NLEN(2) + NDEF message
+    uint8_t _t4tNdef[512]; // NLEN(2) + NDEF message
     uint16_t _t4tNdefLen = 0;
     uint8_t _t4tSelected = 0; // 0 = none, 1 = CC, 2 = NDEF
     void _buildT4TFiles();

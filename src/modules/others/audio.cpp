@@ -660,9 +660,7 @@ void playTone(unsigned int frequency, unsigned long duration, short waveType) {
     _setup_codec_speaker(true);
 
     if (frequency == 0 || duration == 0) {
-        if (frequency == 0 && duration > 0) {
-            delay(duration);
-        }
+        if (frequency == 0 && duration > 0) { delay(duration); }
         _setup_codec_speaker(false);
         return;
     }

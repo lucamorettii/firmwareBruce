@@ -21,8 +21,7 @@
 
 // Resolve the GPIO that actually drives the RF output for the current board.
 static gpio_num_t rf_tx_gpio() {
-    if (bruceConfigPins.rfModule == CC1101_SPI_MODULE)
-        return gpio_num_t(bruceConfigPins.CC1101_bus.io0);
+    if (bruceConfigPins.rfModule == CC1101_SPI_MODULE) return gpio_num_t(bruceConfigPins.CC1101_bus.io0);
     return gpio_num_t(bruceConfigPins.rfTx);
 }
 
@@ -95,8 +94,8 @@ bool rf_tx_durations(const std::vector<int> &durations) {
     bool ok = (rmt_enable(ch) == ESP_OK);
     if (ok) {
         rmt_transmit_config_t txc = {};
-        txc.loop_count = 0;        // repetitions are already baked into `syms`
-        txc.flags.eot_level = 0;   // leave the line LOW when done
+        txc.loop_count = 0;      // repetitions are already baked into `syms`
+        txc.flags.eot_level = 0; // leave the line LOW when done
         err = rmt_transmit(ch, encoder, syms.data(), syms.size() * sizeof(rmt_symbol_word_t), &txc);
         if (err != ESP_OK) {
             RF_DBG("rmt_transmit failed: %d", (int)err);
@@ -117,8 +116,7 @@ bool rf_tx_durations(const std::vector<int> &durations) {
 }
 
 bool rf_encode_protocol(
-    uint64_t data, unsigned int bits, int te, const RfProtocolDef *def, int repeat,
-    std::vector<int> &out
+    uint64_t data, unsigned int bits, int te, const RfProtocolDef *def, int repeat, std::vector<int> &out
 ) {
     out.clear();
     if (def == nullptr || bits == 0) return false;
@@ -254,15 +252,15 @@ bool rf_tx_raw_bits(const String &bits, int te) {
 #define RF_GOLDEN_TOL 16 // µs (covers the few protocols whose te_long != k*te_short)
 
 // key=0xA -> bits 1,0,1,0 (MSB first) -> one,zero,one,zero,sync
-static const int g_linear[]     = {1500,-500, 500,-1500, 1500,-500, 500,-1500, 1500,-21000};
-static const int g_clemsa[]     = {2695,-385, 385,-2695, 2695,-385, 385,-2695, 2695,-19250};
-static const int g_mastercode[] = {2145,-1072, 1072,-2145, 2145,-1072, 1072,-2145, 2145,-15008};
-static const int g_came[]       = {-320,640, -640,320, -320,640, -640,320, -11520,320};
-static const int g_nice12[]     = {-1400,700, -700,1400, -1400,700, -700,1400, -25200,700};
-static const int g_ansonic[]    = {-1111,555, -555,1111, -1111,555, -555,1111, -19425,555};
-static const int g_gatetx[]     = {-700,350, -350,700, -700,350, -350,700, -17150,700};
-static const int g_holtek[]     = {-870,430, -430,870, -870,430, -430,870, -15480,430};
-static const int g_phoenixv2[]  = {-853,427, -427,853, -853,427, -427,853, -25620,2562};
+static const int g_linear[] = {1500, -500, 500, -1500, 1500, -500, 500, -1500, 1500, -21000};
+static const int g_clemsa[] = {2695, -385, 385, -2695, 2695, -385, 385, -2695, 2695, -19250};
+static const int g_mastercode[] = {2145, -1072, 1072, -2145, 2145, -1072, 1072, -2145, 2145, -15008};
+static const int g_came[] = {-320, 640, -640, 320, -320, 640, -640, 320, -11520, 320};
+static const int g_nice12[] = {-1400, 700, -700, 1400, -1400, 700, -700, 1400, -25200, 700};
+static const int g_ansonic[] = {-1111, 555, -555, 1111, -1111, 555, -555, 1111, -19425, 555};
+static const int g_gatetx[] = {-700, 350, -350, 700, -700, 350, -350, 700, -17150, 700};
+static const int g_holtek[] = {-870, 430, -430, 870, -870, 430, -430, 870, -15480, 430};
+static const int g_phoenixv2[] = {-853, 427, -427, 853, -853, 427, -427, 853, -25620, 2562};
 
 bool rf_encoder_selftest() {
     struct Case {
@@ -273,16 +271,16 @@ bool rf_encoder_selftest() {
         size_t n;
     };
     static const Case cases[] = {
-        {"Linear", 0xA, 4, g_linear, sizeof(g_linear) / sizeof(int)},
-        {"Clemsa", 0xA, 4, g_clemsa, sizeof(g_clemsa) / sizeof(int)},
-        {"Mastercode", 0xA, 4, g_mastercode, sizeof(g_mastercode) / sizeof(int)},
-        {"CAME", 0xA, 4, g_came, sizeof(g_came) / sizeof(int)},
-        {"Nice_12bit", 0xA, 4, g_nice12, sizeof(g_nice12) / sizeof(int)},
-        {"Ansonic", 0xA, 4, g_ansonic, sizeof(g_ansonic) / sizeof(int)},
-        {"GateTX", 0xA, 4, g_gatetx, sizeof(g_gatetx) / sizeof(int)},
-        {"Holtek", 0xA, 4, g_holtek, sizeof(g_holtek) / sizeof(int)},
-        {"Holtek_12bit", 0xA, 4, g_holtek, sizeof(g_holtek) / sizeof(int)},
-        {"PhoenixV2", 0xA, 4, g_phoenixv2, sizeof(g_phoenixv2) / sizeof(int)},
+        {"Linear",       0xA, 4, g_linear,     sizeof(g_linear) / sizeof(int)    },
+        {"Clemsa",       0xA, 4, g_clemsa,     sizeof(g_clemsa) / sizeof(int)    },
+        {"Mastercode",   0xA, 4, g_mastercode, sizeof(g_mastercode) / sizeof(int)},
+        {"CAME",         0xA, 4, g_came,       sizeof(g_came) / sizeof(int)      },
+        {"Nice_12bit",   0xA, 4, g_nice12,     sizeof(g_nice12) / sizeof(int)    },
+        {"Ansonic",      0xA, 4, g_ansonic,    sizeof(g_ansonic) / sizeof(int)   },
+        {"GateTX",       0xA, 4, g_gatetx,     sizeof(g_gatetx) / sizeof(int)    },
+        {"Holtek",       0xA, 4, g_holtek,     sizeof(g_holtek) / sizeof(int)    },
+        {"Holtek_12bit", 0xA, 4, g_holtek,     sizeof(g_holtek) / sizeof(int)    },
+        {"PhoenixV2",    0xA, 4, g_phoenixv2,  sizeof(g_phoenixv2) / sizeof(int) },
     };
 
     bool allok = true;
@@ -310,9 +308,7 @@ bool rf_encoder_selftest() {
         } else if (bad == -2) {
             RF_DBG("selftest %-11s FAIL (len got=%u exp=%u)", c.name, (unsigned)durs.size(), (unsigned)c.n);
         } else if (bad >= 0) {
-            RF_DBG(
-                "selftest %-11s FAIL @%d got=%d exp=%d", c.name, bad, durs[bad], c.exp[bad]
-            );
+            RF_DBG("selftest %-11s FAIL @%d got=%d exp=%d", c.name, bad, durs[bad], c.exp[bad]);
         } else {
             RF_DBG("selftest %-11s FAIL (no def/encode)", c.name);
         }

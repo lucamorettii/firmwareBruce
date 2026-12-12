@@ -86,8 +86,8 @@ bool Arduino_PN532_SRIX::readACK() {
 
 #ifdef SRIX_LIB_DEBUG
     Serial.print("[PN532] ACK Read: ");
-    for(int i=0; i<6; i++) {
-        if(ackBuffer[i] < 0x10) Serial.print("0");
+    for (int i = 0; i < 6; i++) {
+        if (ackBuffer[i] < 0x10) Serial.print("0");
         Serial.print(ackBuffer[i], HEX);
         Serial.print(" ");
     }
@@ -95,9 +95,9 @@ bool Arduino_PN532_SRIX::readACK() {
 #endif
 
     bool result = (memcmp(ackBuffer, pn532ack, 6) == 0);
-    
+
 #ifdef SRIX_LIB_DEBUG
-    if(!result) Serial.println("[PN532] ❌ ACK Failed");
+    if (!result) Serial.println("[PN532] ❌ ACK Failed");
 #endif
 
     return result;
@@ -123,7 +123,7 @@ bool Arduino_PN532_SRIX::isReady() {
 
 #ifdef SRIX_LIB_DEBUG
         Serial.print("[PN532] Status byte: 0x");
-        if(status < 0x10) Serial.print("0");
+        if (status < 0x10) Serial.print("0");
         Serial.print(status, HEX);
         Serial.print(" -> ");
         Serial.println((status & 0x01) ? "READY" : "BUSY");
@@ -317,7 +317,8 @@ bool Arduino_PN532_SRIX::SRIX_write_block(uint8_t address, uint8_t *block) {
 
     if (!sendCommandCheckAck(_packetbuffer, 7)) {
         SRIX_LIB_LOG("[SRIX_LIB] Write FAIL");
-        return false; }
+        return false;
+    }
     SRIX_LIB_LOG("[SRIX_LIB] Write OK");
     return true;
 }

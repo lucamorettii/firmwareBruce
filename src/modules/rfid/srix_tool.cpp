@@ -856,9 +856,7 @@ SRIXTool::SRIXTool(bool headless_mode) {
     memset(_dump, 0, sizeof(_dump));
     memset(_uid, 0, sizeof(_uid));
 
-    SRIX_LOG(
-        "[SRIX] I2C pins: SDA=%d, SCL=%d", bruceConfigPins.i2c_bus.sda, bruceConfigPins.i2c_bus.scl
-    );
+    SRIX_LOG("[SRIX] I2C pins: SDA=%d, SCL=%d", bruceConfigPins.i2c_bus.sda, bruceConfigPins.i2c_bus.scl);
 
     TwoWire *Wire = acquireI2CBus();
     Wire->setClock(100000);

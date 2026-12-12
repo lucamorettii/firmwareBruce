@@ -56,7 +56,7 @@ void RFIDMenu::optionsMenu() {
 #ifndef LITE_VERSION
     if (bruceConfigPins.rfidModule == PN532_I2C_MODULE) {
         // Added SRIX Menu only if PN is set to i2c mode
-        options.insert(options.begin() + 0, {"SRIX Tool", [=]() { PN532_SRIX(); }});
+        options.insert(options.begin() + 3, {"SRIX Tool", [=]() { PN532_SRIX(); }});
     }
 #endif
 #endif

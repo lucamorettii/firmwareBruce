@@ -26,20 +26,16 @@
 
 mykey *mykey_new() {
     /* Allocate mykey struct and check if there are errors */
-    mykey *target = (mykey *) malloc(sizeof(mykey));
-    if(target == (void *) 0) {
-        return (void *) 0;
-    }
+    mykey *target = (mykey *)malloc(sizeof(mykey));
+    if (target == (void *)0) { return (void *)0; }
 
     /* Allocate srix struct and check if there are errors */
-    target->srix4k = (srix *) malloc(sizeof(srix));
-    if(target->srix4k == (void *) 0) {
-        return (void *) 0;
-    }
+    target->srix4k = (srix *)malloc(sizeof(srix));
+    if (target->srix4k == (void *)0) { return (void *)0; }
 
     /* Set nfc context to null to avoid problems */
-    target->srix4k->context = (void *) 0;
-    target->srix4k->reader = (void *) 0;
+    target->srix4k->context = (void *)0;
+    target->srix4k->reader = (void *)0;
 
     /* Reset mykey chip id (for the check if it's new) */
     target->srix4k->eeprom[0x07][0] = 0x00;
@@ -52,19 +48,17 @@ mykey *mykey_new() {
 
 mykey *mykey_nfc_init(mykey **target, char *reader) {
     /* Allocate struct memory if pointer isn't null */
-    if(*target == (void *) 0) {
+    if (*target == (void *)0) {
         *target = mykey_new();
         /* If there is an error when allocating return null */
-        if(*target == (void *) 0) {
-            return (void *) 0;
-        }
+        if (*target == (void *)0) { return (void *)0; }
     }
 
     /* Initialize srix from NFC */
-    if(srix_nfc_init((*target)->srix4k, reader) < 0) {
+    if (srix_nfc_init((*target)->srix4k, reader) < 0) {
         mykey_delete(*target);
-        *target = (void *) 0;
-        return (void *) 0;
+        *target = (void *)0;
+        return (void *)0;
     }
 
     /* Calculate mykey keys */
@@ -76,13 +70,11 @@ mykey *mykey_nfc_init(mykey **target, char *reader) {
 
 mykey *mykey_memory_init(mykey **target, uint8_t dump[const static SRIX4K_BYTES], uint64_t uid) {
     /* Allocate struct memory if pointer isn't null */
-    if(*target == (void *) 0) {
+    if (*target == (void *)0) {
         *target = mykey_new();
 
         /* If there is an error when allocating return null */
-        if(*target == (void *) 0) {
-            return (void *) 0;
-        }
+        if (*target == (void *)0) { return (void *)0; }
     }
 
     /* Initialize srix from memory */
@@ -97,14 +89,10 @@ mykey *mykey_memory_init(mykey **target, uint8_t dump[const static SRIX4K_BYTES]
 
 void mykey_delete(mykey *key) {
     /* If nfc was opened, close it. */
-    if (key->srix4k->reader != (void *) 0) {
-        nfc_close_current(&key->srix4k->reader, &key->srix4k->context);
-    }
+    if (key->srix4k->reader != (void *)0) { nfc_close_current(&key->srix4k->reader, &key->srix4k->context); }
     /* Free memory */
     free(key->srix4k);
     free(key);
 }
 
-const char *mikai_version() {
-    return MIKAI_VERSION;
-}
+const char *mikai_version() { return MIKAI_VERSION; }

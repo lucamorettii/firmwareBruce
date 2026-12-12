@@ -28,7 +28,7 @@ void EthernetMenu::optionsMenu() {
                  run_arp_scanner();
                  eth->stop();
              } else {
-                    displayError("W5500 not found");
+                 displayError("W5500 not found");
              }
          }                        },
         {"DHCP Starvation",
@@ -38,7 +38,7 @@ void EthernetMenu::optionsMenu() {
                  DHCPStarvation();
                  eth->stop();
              } else {
-                    displayError("W5500 not found");
+                 displayError("W5500 not found");
              }
          }                        },
         {"MAC Flooding",    [this]() {
@@ -47,7 +47,7 @@ void EthernetMenu::optionsMenu() {
                  MACFlooding();
                  eth->stop();
              } else {
-                    displayError("W5500 not found");
+                 displayError("W5500 not found");
              }
          }}
     };
@@ -81,7 +81,6 @@ void EthernetMenu::drawIcon(float scale) {
     int nw = 20 * scale;
     if (nw % 2 != 0) nw++;
     int nh = 12 * scale;
-
 
     // Borders
     tft.fillRect(x1, y1, w, t, bruceConfig.priColor);

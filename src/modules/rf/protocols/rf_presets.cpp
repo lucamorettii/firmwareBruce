@@ -6,12 +6,12 @@
 //   dataRate=10. So OOK presets only override what differs.
 static const RfPreset rf_presets[] = {
     // name                         mod  dev        rxBW   dataRate  legacyProto
-    {"Ook270Async",                  2, 0.0f,       270.f, 0.0f,     1},
-    {"Ook650Async",                  2, 0.0f,       650.f, 0.0f,     2},
-    {"2FSKDev238Async",              0, 2.380371f,  238.f, 0.0f,     1},
-    {"2FSKDev476Async",              0, 47.60742f,  476.f, 0.0f,     1},
-    {"MSK99_97KbAsync",              4, 47.60742f,  0.0f,  99.97f,   1},
-    {"GFSK9_99KbAsync",              1, 19.042969f, 0.0f,  9.996f,   1},
+    {"Ook270Async",     2, 0.0f,       270.f, 0.0f,   1},
+    {"Ook650Async",     2, 0.0f,       650.f, 0.0f,   2},
+    {"2FSKDev238Async", 0, 2.380371f,  238.f, 0.0f,   1},
+    {"2FSKDev476Async", 0, 47.60742f,  476.f, 0.0f,   1},
+    {"MSK99_97KbAsync", 4, 47.60742f,  0.0f,  99.97f, 1},
+    {"GFSK9_99KbAsync", 1, 19.042969f, 0.0f,  9.996f, 1},
 };
 
 // Alias map: legacy Furi preset names found in existing `.sub` files →
@@ -22,12 +22,12 @@ struct PresetAlias {
     const char *canonical;
 };
 static const PresetAlias rf_preset_aliases[] = {
-    {"FuriHalSubGhzPresetOok270Async",      "Ook270Async"    },
-    {"FuriHalSubGhzPresetOok650Async",      "Ook650Async"    },
-    {"FuriHalSubGhzPreset2FSKDev238Async",  "2FSKDev238Async"},
-    {"FuriHalSubGhzPreset2FSKDev476Async",  "2FSKDev476Async"},
-    {"FuriHalSubGhzPresetMSK99_97KbAsync",  "MSK99_97KbAsync"},
-    {"FuriHalSubGhzPresetGFSK9_99KbAsync",  "GFSK9_99KbAsync"},
+    {"FuriHalSubGhzPresetOok270Async",     "Ook270Async"    },
+    {"FuriHalSubGhzPresetOok650Async",     "Ook650Async"    },
+    {"FuriHalSubGhzPreset2FSKDev238Async", "2FSKDev238Async"},
+    {"FuriHalSubGhzPreset2FSKDev476Async", "2FSKDev476Async"},
+    {"FuriHalSubGhzPresetMSK99_97KbAsync", "MSK99_97KbAsync"},
+    {"FuriHalSubGhzPresetGFSK9_99KbAsync", "GFSK9_99KbAsync"},
 };
 
 const RfPreset *rf_find_preset(const String &name) {

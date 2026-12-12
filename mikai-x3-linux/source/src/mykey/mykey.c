@@ -20,11 +20,10 @@
  * @license     https://opensource.org/licenses/LGPL-3.0 LGPLv3
  */
 
-#include "log.h"
 #include "mykey.h"
+#include "log.h"
 #include "srix_flag.h"
 #include "srix_private.h"
-
 
 /*
  * Private functions
@@ -93,7 +92,7 @@ static uint8_t get_current_transaction_offset(mykey *key) {
     encode_decode_block(current);
 
     /* Check transaction pointer */
-    if(current[1] > 7) {
+    if (current[1] > 7) {
         log_operation("Wrong transaction pointer. Setting it to 7.\n");
         return 0x07;
     } else {
@@ -107,11 +106,18 @@ static uint8_t get_current_transaction_offset(mykey *key) {
  * @param key pointer to mykey struct
  */
 static void mykey_print_production_date(mykey *key) {
-    log_operation("Production date: %02X/%02X/%X%X%02X [%02X%02X%02X%02X]\n", key->srix4k->eeprom[0x08][0],
-                  key->srix4k->eeprom[0x08][1], key->srix4k->eeprom[0x08][3] & 0xF,
-                  (key->srix4k->eeprom[0x08][3] >> 4) & 0xF,
-                  key->srix4k->eeprom[0x08][2], key->srix4k->eeprom[0x08][0], key->srix4k->eeprom[0x08][1],
-                  key->srix4k->eeprom[0x08][2], key->srix4k->eeprom[0x08][3]);
+    log_operation(
+        "Production date: %02X/%02X/%X%X%02X [%02X%02X%02X%02X]\n",
+        key->srix4k->eeprom[0x08][0],
+        key->srix4k->eeprom[0x08][1],
+        key->srix4k->eeprom[0x08][3] & 0xF,
+        (key->srix4k->eeprom[0x08][3] >> 4) & 0xF,
+        key->srix4k->eeprom[0x08][2],
+        key->srix4k->eeprom[0x08][0],
+        key->srix4k->eeprom[0x08][1],
+        key->srix4k->eeprom[0x08][2],
+        key->srix4k->eeprom[0x08][3]
+    );
 }
 
 /**
@@ -129,30 +135,43 @@ static void mykey_print_transactions_history(mykey *key) {
     uint16_t year;
     uint16_t credit;
 
-    for(uint8_t i = 0; i < 8; i++) {
+    for (uint8_t i = 0; i < 8; i++) {
         /* Start with first transaction (the cycle of transactions iterate so the next) */
-        if(current == 7) {
+        if (current == 7) {
             current = 0;
         } else {
             current++;
         }
 
-        if(key->srix4k->eeprom[0x34 + current][0] == 0xFF && key->srix4k->eeprom[0x34 + current][1] == 0xFF
-        && key->srix4k->eeprom[0x34 + current][2] == 0xFF && key->srix4k->eeprom[0x34 + current][3] == 0xFF) {
+        if (key->srix4k->eeprom[0x34 + current][0] == 0xFF &&
+            key->srix4k->eeprom[0x34 + current][1] == 0xFF &&
+            key->srix4k->eeprom[0x34 + current][2] == 0xFF &&
+            key->srix4k->eeprom[0x34 + current][3] == 0xFF) {
             log_operation("[%" PRIu8 "] -> No transaction.\n", i);
             continue;
         }
 
         /* Decode data about current transaction */
         day = key->srix4k->eeprom[0x34 + current][0] >> 3;
-        month = (((key->srix4k->eeprom[0x34 + current][0] & 0x07) << 1) | ((key->srix4k->eeprom[0x34 + current][1] & 0x80) >> 7));
+        month =
+            (((key->srix4k->eeprom[0x34 + current][0] & 0x07) << 1) |
+             ((key->srix4k->eeprom[0x34 + current][1] & 0x80) >> 7));
         year = 2000 + (key->srix4k->eeprom[0x34 + current][1] & 0x7F);
         credit = (key->srix4k->eeprom[0x34 + current][2] << 8) | key->srix4k->eeprom[0x34 + current][3];
 
         /* Print result */
-        log_operation("[%" PRIu8 "] -> %02" PRIu8 "/%02" PRIu8 "/%" PRIu16 " %.2f€ [%02X%02X%02X%02X]\n", i, day, month, year, credit/100.0,
-                        key->srix4k->eeprom[0x34 + current][0], key->srix4k->eeprom[0x34 + current][1],
-                        key->srix4k->eeprom[0x34 + current][2], key->srix4k->eeprom[0x34 + current][3]);
+        log_operation(
+            "[%" PRIu8 "] -> %02" PRIu8 "/%02" PRIu8 "/%" PRIu16 " %.2f€ [%02X%02X%02X%02X]\n",
+            i,
+            day,
+            month,
+            year,
+            credit / 100.0,
+            key->srix4k->eeprom[0x34 + current][0],
+            key->srix4k->eeprom[0x34 + current][1],
+            key->srix4k->eeprom[0x34 + current][2],
+            key->srix4k->eeprom[0x34 + current][3]
+        );
     }
 }
 
@@ -163,20 +182,30 @@ static void mykey_print_transactions_history(mykey *key) {
 static inline void calculateEncryptionKey(mykey *key) {
     /* OTP calculation (reverse of block 6, incremental. 1,2,3, ecc.) */
     uint32_t otp = (((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][3]) << 24) |
-                   ((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][2]) << 16) |
-                   ((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][1]) << 8) |
-                   (uint32_t)(0xFFu - key->srix4k->eeprom[0x06][0])) + 1u;
+                    ((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][2]) << 16) |
+                    ((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][1]) << 8) |
+                    (uint32_t)(0xFFu - key->srix4k->eeprom[0x06][0])) +
+                   1u;
 
     /* MasterKey calculation: based on vendor code and UID */
-    uint8_t block18[4] = {key->srix4k->eeprom[0x18][0], key->srix4k->eeprom[0x18][1], key->srix4k->eeprom[0x18][2],
-                          key->srix4k->eeprom[0x18][3]};
-    uint8_t block19[4] = {key->srix4k->eeprom[0x19][0], key->srix4k->eeprom[0x19][1], key->srix4k->eeprom[0x19][2],
-                          key->srix4k->eeprom[0x19][3]};
+    uint8_t block18[4] = {
+        key->srix4k->eeprom[0x18][0],
+        key->srix4k->eeprom[0x18][1],
+        key->srix4k->eeprom[0x18][2],
+        key->srix4k->eeprom[0x18][3]
+    };
+    uint8_t block19[4] = {
+        key->srix4k->eeprom[0x19][0],
+        key->srix4k->eeprom[0x19][1],
+        key->srix4k->eeprom[0x19][2],
+        key->srix4k->eeprom[0x19][3]
+    };
     encode_decode_block(block18);
     encode_decode_block(block19);
 
-    uint32_t masterKey = key->srix4k->uid * ((((uint32_t) block18[2] << 24) | ((uint32_t) block18[3] << 16) |
-                                            ((uint32_t) block19[2] << 8) | ((uint32_t) block19[3])) + 1u);
+    uint32_t masterKey = key->srix4k->uid * ((((uint32_t)block18[2] << 24) | ((uint32_t)block18[3] << 16) |
+                                              ((uint32_t)block19[2] << 8) | ((uint32_t)block19[3])) +
+                                             1u);
 
     /* Save encryption key (or SessionKey): MasterKey X OTP */
     key->encryptionKey = masterKey * otp;
@@ -188,7 +217,8 @@ static inline void calculateEncryptionKey(mykey *key) {
  * @param blockNum number of the block(0-127)
  */
 static inline void calculateBlockChecksum(uint8_t block[static 4], const uint8_t blockNum) {
-    block[0] = 0xFF - blockNum - (block[3] & 0x0F) - (block[3] >> 4 & 0x0F) - (block[2] & 0x0F) - (block[2] >> 4 & 0x0F) - (block[1] & 0x0F) - (block[1] >> 4 & 0x0F);
+    block[0] = 0xFF - blockNum - (block[3] & 0x0F) - (block[3] >> 4 & 0x0F) - (block[2] & 0x0F) -
+               (block[2] >> 4 & 0x0F) - (block[1] & 0x0F) - (block[1] >> 4 & 0x0F);
 }
 
 /**
@@ -211,9 +241,7 @@ static uint32_t days_difference(int day, int month, int year) {
  * mykey functions
  */
 
-void mykey_init(mykey key[static 1]) {
-    calculateEncryptionKey(key);
-}
+void mykey_init(mykey key[static 1]) { calculateEncryptionKey(key); }
 
 int checkLockID(mykey key[static 1]) {
     /* If there is lock id but block 21 checksum is right, don't block mikai */
@@ -231,11 +259,8 @@ int checkLockID(mykey key[static 1]) {
     /* Calculate checksum */
     calculateBlockChecksum(creditCheck, 0x21);
 
-
     /* Check lock id and checksum */
-    if (key->srix4k->eeprom[0x05][3] == 0x7F && check != creditCheck[0]) {
-        return 1;
-    }
+    if (key->srix4k->eeprom[0x05][3] == 0x7F && check != creditCheck[0]) { return 1; }
 
     return 0;
 }
@@ -250,8 +275,8 @@ bool mykey_isReset(mykey key[static 1]) {
 void mykey_print_info(mykey key[static 1]) {
     log_operation("Lock ID: %s\n", checkLockID(key) > 0 ? "yes" : "no");
 
-    if(checkLockID(key) <= 0) {
-        if(!mykey_isReset(key)) {
+    if (checkLockID(key) <= 0) {
+        if (!mykey_isReset(key)) {
             log_operation("Actual credit: %.2f€\n", mykey_get_current_credit(key) / 100.0);
         }
         log_operation("SK: %" PRIX32 "\n", key->encryptionKey);
@@ -262,12 +287,13 @@ void mykey_print_info(mykey key[static 1]) {
     mykey_print_transactions_history(key);
 }
 
-
 /*
  * EEPROM
  */
 
-void mykey_import_vendor(mykey key[static 1], uint8_t block18[const static 4], uint8_t block19[const static 4]) {
+void mykey_import_vendor(
+    mykey key[static 1], uint8_t block18[const static 4], uint8_t block19[const static 4]
+) {
     /* Set new block 18 and 19 */
     memcpy(key->srix4k->eeprom[0x18], block18, SRIX_BLOCK_LENGTH);
     srix_flag_add(&key->srix4k->srixFlag, 0x18);
@@ -320,11 +346,9 @@ void mykey_import_vendor(mykey key[static 1], uint8_t block18[const static 4], u
 
 int mykey_export_vendor(mykey key[static 1], uint8_t buffer[static 8]) {
     /* Export vendor value to buffer */
-    if(mykey_isReset(key)) {
-        return -1;
-    }
+    if (mykey_isReset(key)) { return -1; }
 
-    memcpy(buffer, key->srix4k->eeprom[0x18], SRIX_BLOCK_LENGTH*2);
+    memcpy(buffer, key->srix4k->eeprom[0x18], SRIX_BLOCK_LENGTH * 2);
 
     return 0;
 }
@@ -345,12 +369,14 @@ void mykey_reset(mykey key[static 1]) {
                 block[1] = key->srix4k->eeprom[0x07][0];
 
                 /* Decoding BCD (Binary Coded Decimal) date*/
-                int day = ((key->srix4k->eeprom[0x08][0] & 0xF0u) >> 4) * 10 + (key->srix4k->eeprom[0x08][0] & 0x0Fu);
-                int month = ((key->srix4k->eeprom[0x08][1] & 0xF0u) >> 4) * 10 + (key->srix4k->eeprom[0x08][1] & 0x0Fu);
+                int day = ((key->srix4k->eeprom[0x08][0] & 0xF0u) >> 4) * 10 +
+                          (key->srix4k->eeprom[0x08][0] & 0x0Fu);
+                int month = ((key->srix4k->eeprom[0x08][1] & 0xF0u) >> 4) * 10 +
+                            (key->srix4k->eeprom[0x08][1] & 0x0Fu);
                 /* year: thousands, hundreds and units */
                 int year = (key->srix4k->eeprom[0x08][3] & 0x0Fu) * 1000 +
-                           ((key->srix4k->eeprom[0x08][3] & 0xF0u) >> 4) * 100
-                           + ((key->srix4k->eeprom[0x08][2] & 0xF0u) >> 4) * 10 +
+                           ((key->srix4k->eeprom[0x08][3] & 0xF0u) >> 4) * 100 +
+                           ((key->srix4k->eeprom[0x08][2] & 0xF0u) >> 4) * 10 +
                            (key->srix4k->eeprom[0x08][2] & 0x0Fu);
 
                 /* Calculate days difference */
@@ -520,12 +546,11 @@ void mykey_reset(mykey key[static 1]) {
 }
 
 void mykey_reset_otp(mykey key[static 1]) {
-    if(srix_reset_otp(key->srix4k) >= 0) {
+    if (srix_reset_otp(key->srix4k) >= 0) {
         calculateEncryptionKey(key);
         log_operation("Mykey reset OTP successfully!\n");
     }
 }
-
 
 /*
  * credit functions
@@ -605,7 +630,7 @@ int mykey_add_cents(mykey key[static 1], uint16_t cents, uint8_t day, uint8_t mo
         }
 
         /* Point to new charge position */
-        if(current == 7){
+        if (current == 7) {
             current = 0;
         } else {
             current++;
@@ -675,7 +700,7 @@ int mykey_set_cents(mykey key[static 1], uint16_t cents, uint8_t day, uint8_t mo
     /* dump precedent blocks (in case of failure) */
     uint8_t dump[10][4];
     memcpy(dump[0], key->srix4k->eeprom[0x21], SRIX_BLOCK_LENGTH);
-    memcpy(dump[1], key->srix4k->eeprom[0x34], 9*SRIX_BLOCK_LENGTH);
+    memcpy(dump[1], key->srix4k->eeprom[0x34], 9 * SRIX_BLOCK_LENGTH);
 
     /* Set block 21 to calculated credit 0 (checksum + 0x00 + 0x00 + 0x00 encoded) */
     key->srix4k->eeprom[0x21][0] = 0xC0;
@@ -688,12 +713,12 @@ int mykey_set_cents(mykey key[static 1], uint16_t cents, uint8_t day, uint8_t mo
     key->srix4k->eeprom[0x21][3] ^= key->encryptionKey;
 
     /* Reset transaction history and pointer (0x24-0x3C) */
-    memset(key->srix4k->eeprom[0x34], 0xFF, 9*SRIX_BLOCK_LENGTH);
+    memset(key->srix4k->eeprom[0x34], 0xFF, 9 * SRIX_BLOCK_LENGTH);
 
     /* If there is an error, restore precedent dump */
-    if(mykey_add_cents(key, cents, day, month, year) < 0) {
+    if (mykey_add_cents(key, cents, day, month, year) < 0) {
         memcpy(key->srix4k->eeprom[0x21], dump[0], SRIX_BLOCK_LENGTH);
-        memcpy(key->srix4k->eeprom[0x34], dump[1], 9*SRIX_BLOCK_LENGTH);
+        memcpy(key->srix4k->eeprom[0x34], dump[1], 9 * SRIX_BLOCK_LENGTH);
         return -1;
     }
 
