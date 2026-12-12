@@ -1,10 +1,12 @@
 /**
  * @file PN532.h
- * @author Rennan Cockles (https://github.com/rennancockles)
- * @brief Read and Write RFID tags using PN532 module
- * @version 0.1
- * @date 2024-08-19
+ * @author Luca Moretti
+ * @brief Read, Write and Emulate RFID tags using PN532 module
+ * @version 0.2
+ * @date 2026-09-26
  */
+#ifndef BRUCE_PN532_H
+#define BRUCE_PN532_H
 
 #include "RFIDInterface.h"
 #define private public
@@ -44,6 +46,8 @@ public:
     // Operations
     /////////////////////////////////////////////////////////////////////////////////////
     int read(int cardBaudRate = PN532_MIFARE_ISO14443A);
+    int readMifareBlock(byte block, byte *buffer);
+    int writeMifareBlock(byte block, byte *buffer);
     int clone();
     int erase();
     int write(int cardBaudRate = PN532_MIFARE_ISO14443A);
@@ -87,3 +91,5 @@ private:
 
     int write_felica_data_block(int block, String data);
 };
+
+#endif

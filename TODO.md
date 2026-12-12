@@ -1,0 +1,88 @@
+- Funzioni Mikai
+  - Reset (aggiungere possibilità di uscita in lettura e scrittura, fare test)
+  - Import vendor (da sistemare il menu e da verificare)
+
+- Funzioni Microel
+  - Set (da testare) e Add
+
+- Brief dei file di rfidDue
+- DisplayError da controllare in rfidDue
+
+- YBB (controllo che funzioni)
+- StoBene (controllo che funzioni)
+
+- Cartelle modificate tra origin/main e origin/moretti
+  - .vscode/
+  - microel/
+  - mikai-x3-linux/
+    - library/
+    - mikai/
+    - personal/
+    - source/
+  - src/core/
+    - menu_items/
+  - src/modules/
+    - rfid/
+    - rfidDue/
+
+- File modificati
+  - M .vscode/settings.json
+  - A TODO.md
+  - A microel/microel.cpp
+  - A microel/microel.h
+  - A mikai-x3-linux/LICENSE.md
+  - A mikai-x3-linux/README.md
+  - A mikai-x3-linux/library/README.md
+  - A mikai-x3-linux/library/arm/libmikai.a
+  - A mikai-x3-linux/library/include/flag.h
+  - A mikai-x3-linux/library/include/mikai.h
+  - A mikai-x3-linux/library/include/mykey.h
+  - A mikai-x3-linux/library/include/srix.h
+  - A mikai-x3-linux/library/x86/libmikai.a
+  - A mikai-x3-linux/library/x86_64/libmikai.a
+  - A mikai-x3-linux/mikai/arm/libnfc.so.6
+  - A mikai-x3-linux/mikai/arm/mikai
+  - A mikai-x3-linux/mikai/x86/libnfc.so.6
+  - A mikai-x3-linux/mikai/x86/mikai
+  - A mikai-x3-linux/mikai/x86_64/libnfc.so.6
+  - A mikai-x3-linux/mikai/x86_64/mikai
+  - A mikai-x3-linux/personal/mikai.cpp
+  - A mikai-x3-linux/personal/mikai.h
+  - A mikai-x3-linux/source/LICENSE
+  - A mikai-x3-linux/source/LICENSE.md
+  - A mikai-x3-linux/source/include/flag.h
+  - A mikai-x3-linux/source/include/mikai.h
+  - A mikai-x3-linux/source/include/mykey.h
+  - A mikai-x3-linux/source/include/srix.h
+  - A mikai-x3-linux/source/src/mikai.c
+  - A mikai-x3-linux/source/src/mykey/mykey.c
+  - A mikai-x3-linux/source/src/private/log.h
+  - A mikai-x3-linux/source/src/private/reader.h
+  - A mikai-x3-linux/source/src/private/srix_flag.h
+  - A mikai-x3-linux/source/src/private/srix_private.h
+  - A mikai-x3-linux/source/src/srix4k/reader.c
+  - A mikai-x3-linux/source/src/srix4k/srix.c
+  - A mikai-x3-linux/source/src/srix4k/srix_flag.c
+  - M platformio.ini
+  - M src/core/main_menu.cpp
+  - M src/core/main_menu.h
+  - M src/core/menu_items/RFIDMenu.cpp
+  - M src/core/menu_items/RFIDMenu.h
+  - A src/core/menu_items/RFIDMenuDue.cpp
+  - A src/core/menu_items/RFIDMenuDue.h
+  - M src/modules/rfid/PN532.cpp
+  - M src/modules/rfid/PN532.h
+  - A src/modules/rfidDue/YBB.cpp
+  - A src/modules/rfidDue/YBB.h
+  - A src/modules/rfidDue/aqvagold.cpp
+  - A src/modules/rfidDue/aqvagold.h
+  - A src/modules/rfidDue/microel.cpp
+  - A src/modules/rfidDue/microel.h
+  - A src/modules/rfidDue/microel_logic.cpp
+  - A src/modules/rfidDue/microel_logic.h
+  - A src/modules/rfidDue/mikai.cpp
+  - A src/modules/rfidDue/mikai.h
+  - A src/modules/rfidDue/mikai_logic.cpp
+  - A src/modules/rfidDue/mikai_logic.h
+  - A src/modules/rfidDue/stoBene.cpp
+  - A src/modules/rfidDue/stoBene.h
