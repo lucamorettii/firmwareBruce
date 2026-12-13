@@ -2,8 +2,6 @@
   - Mikai
     - Reset (aggiungere possibilità di uscita in lettura e scrittura, fare test)
     - Import vendor (da sistemare il menu e da verificare)
-  - Microel
-    - Set (da testare) e Add
 
 - File modificati
   - A mikai-x3-linux/personal/mikai.cpp
@@ -21,3 +19,4 @@
   - Aqvagold
   - YBB
   - stoBene
+  - Microel

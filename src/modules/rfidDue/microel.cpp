@@ -1,9 +1,8 @@
 /**
  * @file microel.cpp
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
 #include "microel.h"
 #include "core/bus_HAL.h"
@@ -12,72 +11,71 @@
 #include "core/settings.h"
 #include "microel_logic.h"
 
-Microel::Microel() {
-    current_state = IDLE_MODE;
-    setup();
+static constexpr long MIN_CREDIT_CENTS = 200;
+static constexpr long MAX_CREDIT_CENTS = 5000;
+
+static void print_multiline(const String &text) {
+    int line_start = 0;
+    while (line_start < text.length()) {
+        int line_end = text.indexOf('\n', line_start);
+        if (line_end < 0) line_end = text.length();
+        padprintln(text.substring(line_start, line_end));
+        line_start = line_end + 1;
+    }
 }
 
-Microel::~Microel() {
-    delete nfc;
-    releaseI2CBus();
-}
+Microel::~Microel() { releaseI2CBus(); }
 
-void Microel::setup() {
+void Microel::run() {
     drawMainBorderWithTitle("MICROEL");
     padprintln("");
     padprintln("Initializing I2C...");
-
     padprintln("Initializing PN532...");
 
-    nfc = new PN532(PN532::CONNECTION_TYPE::I2C);
-    if (!nfc->begin()) {
+    if (!nfc_.begin()) {
         displayError("PN532 not found!", true);
         return;
     }
 
     padprintln("PN532 ready for MIFARE.");
-
     delay(1000);
-    set_state(IDLE_MODE);
-    return loop();
+    set_state(State::IDLE_MODE);
+    event_loop();
 }
 
-void Microel::loop() {
-    while (1) {
+void Microel::event_loop() {
+    while (!returnToMenu) {
         if (check(EscPress)) {
             returnToMenu = true;
             break;
         }
 
-        if (check(SelPress)) { select_state(); }
-
-        switch (current_state) {
-            case IDLE_MODE: show_main_menu(); break;
-            case READ_TAG_MODE: read_tag(); break;
-            case SET_CREDIT_MODE: set_credit_tag(); break;
-            case ADD_CREDIT_MODE: add_credit_tag(); break;
-            case CALCULATE_KEYS_MODE: calculate_keys_tag(); break;
-        }
-
+        if (check(SelPress)) select_state();
         if (returnToMenu) break;
+
+        switch (current_state_) {
+            case State::IDLE_MODE: show_main_menu(); break;
+            case State::READ_TAG_MODE: read_tag(); break;
+            case State::SET_CREDIT_MODE: change_credit(false); break;
+            case State::ADD_CREDIT_MODE: change_credit(true); break;
+            case State::CALCULATE_KEYS_MODE: calculate_keys_tag(); break;
+        }
     }
 }
 
 void Microel::select_state() {
     options = {};
-
-    options.emplace_back("Main Menu", [this]() { set_state(IDLE_MODE); });
-    options.emplace_back("Read tag", [this]() { set_state(READ_TAG_MODE); });
-    options.emplace_back("Set credit", [this]() { set_state(SET_CREDIT_MODE); });
-    options.emplace_back("Add credit", [this]() { set_state(ADD_CREDIT_MODE); });
-    options.emplace_back("Calculate Keys", [this]() { set_state(CALCULATE_KEYS_MODE); });
-
+    options.emplace_back("Main Menu", [this]() { set_state(State::IDLE_MODE); });
+    options.emplace_back("Read tag", [this]() { set_state(State::READ_TAG_MODE); });
+    options.emplace_back("Set credit", [this]() { set_state(State::SET_CREDIT_MODE); });
+    options.emplace_back("Add credit", [this]() { set_state(State::ADD_CREDIT_MODE); });
+    options.emplace_back("Calculate Keys", [this]() { set_state(State::CALCULATE_KEYS_MODE); });
     loopOptions(options);
 }
 
-void Microel::set_state(Microel_State state) {
-    current_state = state;
-    _screen_drawn = false;
+void Microel::set_state(State state) {
+    current_state_ = state;
+    screen_drawn_ = false;
     display_banner();
     delay(300);
 }
@@ -85,12 +83,12 @@ void Microel::set_state(Microel_State state) {
 void Microel::display_banner() {
     drawMainBorderWithTitle("MICROEL");
 
-    switch (current_state) {
-        case READ_TAG_MODE: printSubtitle("READ TAG MODE"); break;
-        case SET_CREDIT_MODE: printSubtitle("SET CREDIT MODE"); break;
-        case ADD_CREDIT_MODE: printSubtitle("ADD CREDIT MODE"); break;
-        case CALCULATE_KEYS_MODE: printSubtitle("CALCULATE KEYS MODE"); break;
-        case IDLE_MODE: printSubtitle("MAIN MENU"); break;
+    switch (current_state_) {
+        case State::READ_TAG_MODE: printSubtitle("READ TAG MODE"); break;
+        case State::SET_CREDIT_MODE: printSubtitle("SET CREDIT MODE"); break;
+        case State::ADD_CREDIT_MODE: printSubtitle("ADD CREDIT MODE"); break;
+        case State::CALCULATE_KEYS_MODE: printSubtitle("CALCULATE KEYS MODE"); break;
+        case State::IDLE_MODE: printSubtitle("MAIN MENU"); break;
     }
 
     tft.setTextSize(FP);
@@ -98,14 +96,13 @@ void Microel::display_banner() {
 }
 
 void Microel::show_main_menu() {
-    if (_screen_drawn) {
+    if (screen_drawn_) {
         delay(50);
         return;
     }
 
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     tft.setTextSize(FP);
-
     padprintln("Microel version: 0.1");
     padprintln("");
     padprintln("Features:");
@@ -118,153 +115,104 @@ void Microel::show_main_menu() {
     tft.setTextColor(getColorVariation(bruceConfig.priColor), bruceConfig.bgColor);
     padprintln("Press [OK] to open menu");
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+    screen_drawn_ = true;
+}
 
-    _screen_drawn = true;
+bool Microel::prepare_tag() {
+    display_banner();
+    padprintln("Place a Microel tag on the reader.");
+    padprintln("");
+
+    if (microel_read_tag(microel_blocks, &nfc_)) return true;
+    if (returnToMenu) return false;
+
+    displayError("Microel tag read failed!");
+    delay(2000);
+    set_state(current_state_);
+    return false;
 }
 
 void Microel::read_tag() {
-
-    if (_screen_drawn) {
+    if (screen_drawn_) {
         delay(50);
         return;
     }
 
-    display_banner();
-    padprintln("Place a Microel tag on the reader.");
-    padprintln("");
-
-    if (!microel_read_tag(settore, nfc)) {
-        if (returnToMenu) return;
-        displayError("Microel tag read failed!");
-        delay(2000);
-        set_state(READ_TAG_MODE);
-        return;
-    }
+    if (!prepare_tag()) return;
 
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-
-    String info = microel_get_info_string(settore);
-    int inizio = 0;
-    while (inizio < info.length()) {
-        int fine = info.indexOf('\n', inizio);
-        if (fine < 0) fine = info.length();
-        String riga = info.substring(inizio, fine);
-        padprintln(riga);
-        inizio = fine + 1;
-    }
+    print_multiline(microel_get_info_string(microel_blocks));
     padprintln("");
 
     tft.setTextColor(getColorVariation(bruceConfig.priColor), bruceConfig.bgColor);
     padprintln("Press [OK] for Main Menu");
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-
-    _screen_drawn = true;
+    screen_drawn_ = true;
 }
 
-void Microel::set_credit_tag() {
-    if (_screen_drawn) {
+void Microel::change_credit(bool add) {
+    if (screen_drawn_) {
         delay(50);
         return;
     }
 
-    display_banner();
-    padprintln("Place a Microel tag on the reader.");
-    padprintln("");
+    if (!prepare_tag()) return;
 
-    if (!microel_read_tag(settore, nfc)) {
-        if (returnToMenu) return;
-        displayError("Microel tag read failed!");
-        delay(2000);
-        set_state(SET_CREDIT_MODE);
+    const String prompt = add ? "Add cents (" : "Credit in cents (";
+    String value = num_keyboard("", 5, prompt + microel_get_current_credit(microel_blocks) + "):");
+    if (value == "\x1B") {
+        set_state(current_state_);
         return;
     }
 
-    String value = num_keyboard("", 5, "Credit in cents:");
-    if (value == "\x1B") { // User pressed ESC
-        set_state(SET_CREDIT_MODE);
-        return;
-    }
-
+    const long entered_cents = value.toInt();
+    const long current_cents = microel_blocks[0].credit;
+    const long new_credit_cents = add ? current_cents + entered_cents : entered_cents;
     display_banner();
     padprintln("Updating Microel tag...");
     padprintln("");
-    long cents = value.toInt();
-    if (value.isEmpty() || cents < 200 || cents > 5000) {
+    if (value.isEmpty() || entered_cents < MIN_CREDIT_CENTS || new_credit_cents > MAX_CREDIT_CENTS) {
         displayError("Invalid credit!", true);
-        set_state(SET_CREDIT_MODE);
+        set_state(current_state_);
         return;
     }
 
-    if (!microel_set_cents(settore, (uint16_t)cents)) {
-        displayError("Impossible to set credit!", true);
-        set_state(SET_CREDIT_MODE);
+    if (!microel_set_cents(microel_blocks, static_cast<uint16_t>(new_credit_cents))) {
+        displayError("Impossible to update credit!", true);
+        set_state(current_state_);
         return;
     }
 
-    // Debug: Stampo i tre blocchi modificati
-    uint8_t debugBuf[16];
-    for (int i = 0; i < 3; i++) {
-        microel_encode_block(settore[i], debugBuf);
-        Serial.print("Block ");
-        Serial.print(i);
-        Serial.print(": ");
-        for (int j = 0; j < 16; j++) {
-            if (debugBuf[j] < 0x10) Serial.print("0");
-            Serial.print(debugBuf[j], HEX);
-            Serial.print(" ");
-        }
-        Serial.println();
-    }
-    // Debug: Stampo i tre blocchi modificati
-
-    if (!microel_write_modified_blocks(settore, nfc)) {
+    if (!microel_write_modified_blocks(microel_blocks, &nfc_)) {
         displayError("Tag write failed!", true);
-        set_state(SET_CREDIT_MODE);
+        set_state(current_state_);
         return;
     }
 
-    displaySuccess("Credit set successfully!");
+    displaySuccess(add ? "Credit added successfully!" : "Credit set successfully!");
     delay(1000);
-    set_state(IDLE_MODE);
+    set_state(State::IDLE_MODE);
 }
 
-void Microel::add_credit_tag() {}
-
 void Microel::calculate_keys_tag() {
-    if (_screen_drawn) {
+    if (screen_drawn_) {
         delay(50);
         return;
     }
 
-    display_banner();
-    padprintln("Place a Microel tag on the reader.");
-    padprintln("");
-
-    if (!microel_read_tag(settore, nfc)) {
-        if (returnToMenu) return;
-        displayError("Microel tag read failed!");
-        delay(2000);
-        set_state(CALCULATE_KEYS_MODE);
-        return;
-    }
+    if (!prepare_tag()) return;
 
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-
-    String info = microel_get_keys_string(settore);
-    int inizio = 0;
-    while (inizio < info.length()) {
-        int fine = info.indexOf('\n', inizio);
-        if (fine < 0) fine = info.length();
-        padprintln(info.substring(inizio, fine));
-        inizio = fine + 1;
-    }
+    print_multiline(microel_get_keys_string(microel_blocks));
     padprintln("");
 
     tft.setTextColor(getColorVariation(bruceConfig.priColor), bruceConfig.bgColor);
     padprintln("Press [OK] for Main Menu");
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-
-    _screen_drawn = true;
+    screen_drawn_ = true;
 }
 
-void startMicroel() { Microel microel_tool; }
+void startMicroel() {
+    Microel microel;
+    microel.run();
+}

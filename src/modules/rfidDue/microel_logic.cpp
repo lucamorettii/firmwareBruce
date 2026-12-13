@@ -1,229 +1,203 @@
 /**
  * @file microel_logic.cpp
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
 #include "microel_logic.h"
 #include "core/mykeyboard.h"
 
-uint8_t uid[8];
-uint8_t uidLength;
-uint8_t sumHex[6];
-uint8_t chiaveA[6];
-uint8_t chiaveB[6];
-Blocco settore[3]; // settore[0] = B4, settore[1] = B5, settore[2] = B6
+namespace {
+constexpr uint16_t PREVIOUS_CREDIT_OFFSET_CENTS = 200;
 
-uint8_t calcolaChecksum(uint8_t dati[16]) {
-    uint16_t somma = 0x21;
-    for (int i = 0; i < 15; i++) somma += dati[i];
-    return (uint8_t)(somma % 256);
+uint8_t tag_uid[8];
+uint8_t tag_uid_length;
+uint8_t key_material[6];
+uint8_t key_a[6];
+uint8_t key_b[6];
+
+uint8_t calculate_checksum(const uint8_t data[16]) {
+    uint16_t sum = 0x21;
+    for (uint8_t i = 0; i < 15; ++i) sum += data[i];
+    return static_cast<uint8_t>(sum % 256);
 }
 
-void microel_encode_block(const Blocco &blocco, uint8_t out[16]) {
-    out[0] = (uint8_t)(blocco.numeroOperazione & 0xFF);
-    out[1] = (uint8_t)(blocco.numeroOperazione >> 8);
-    out[2] = (uint8_t)(blocco.sommaTotaleCredito & 0xFF);
-    out[3] = (uint8_t)(blocco.sommaTotaleCredito >> 8);
-    out[4] = blocco.deposito;
-    out[5] = (uint8_t)(blocco.credito & 0xFF);
-    out[6] = (uint8_t)(blocco.credito >> 8);
-    out[7] = (uint8_t)(blocco.dataTransazione & 0xFF);
-    out[8] = (uint8_t)((blocco.dataTransazione >> 8) & 0xFF);
-    out[9] = (uint8_t)((blocco.dataTransazione >> 16) & 0xFF);
-    out[10] = (uint8_t)((blocco.dataTransazione >> 24) & 0xFF);
-    out[11] = (uint8_t)(blocco.puntiFedelta & 0xFF);
-    out[12] = (uint8_t)(blocco.puntiFedelta >> 8);
-    out[13] = (uint8_t)(blocco.importoUltimaOperazione & 0xFF);
-    out[14] = (uint8_t)(blocco.importoUltimaOperazione >> 8);
-    out[15] = calcolaChecksum(out);
+void calculate_key_material() {
+    const uint8_t xor_key[6] = {0x01, 0x92, 0xA7, 0x75, 0x2B, 0xF9};
+    uint16_t uid_sum = 0;
+    for (uint8_t i = 0; i < tag_uid_length; ++i) uid_sum += tag_uid[i];
+    int value = uid_sum % 256;
+    if (value % 2 == 1) value += 2;
+
+    for (uint8_t i = 0; i < 6; ++i) key_material[i] = static_cast<uint8_t>(value ^ xor_key[i]);
 }
 
-void calcolaSumHex() {
-    const uint8_t xorKey[6] = {0x01, 0x92, 0xA7, 0x75, 0x2B, 0xF9};
+void generate_key_a() {
+    calculate_key_material();
+    const uint8_t first_nibble = (key_material[0] >> 4) & 0x0F;
 
-    int somma = 0;
-    for (size_t i = 0; i < uidLength; i++) somma += uid[i];
-    int val = somma % 256;
-
-    if (val % 2 == 1) val += 2;
-
-    for (size_t i = 0; i < 6; i++) sumHex[i] = (uint8_t)(val ^ xorKey[i]);
-}
-
-void generaChiaveA() {
-    calcolaSumHex();
-
-    uint8_t primoNibble = (sumHex[0] >> 4) & 0x0F;
-
-    if (primoNibble == 0x2 || primoNibble == 0x3 || primoNibble == 0xA || primoNibble == 0xB) {
-        for (size_t i = 0; i < 6; i++) chiaveA[i] = 0x40 ^ sumHex[i];
-    } else if (primoNibble == 0x6 || primoNibble == 0x7 || primoNibble == 0xE || primoNibble == 0xF) {
-        for (size_t i = 0; i < 6; i++) chiaveA[i] = 0xC0 ^ sumHex[i];
+    if (first_nibble == 0x2 || first_nibble == 0x3 || first_nibble == 0xA || first_nibble == 0xB) {
+        for (uint8_t i = 0; i < 6; ++i) key_a[i] = 0x40 ^ key_material[i];
+    } else if (first_nibble == 0x6 || first_nibble == 0x7 || first_nibble == 0xE || first_nibble == 0xF) {
+        for (uint8_t i = 0; i < 6; ++i) key_a[i] = 0xC0 ^ key_material[i];
     } else {
-        for (size_t i = 0; i < 6; i++) chiaveA[i] = sumHex[i];
+        for (uint8_t i = 0; i < 6; ++i) key_a[i] = key_material[i];
     }
 }
 
-void generaChiaveB() {
-    for (size_t i = 0; i < 6; i++) chiaveB[i] = 0xFF ^ chiaveA[i];
+void generate_key_b() {
+    for (uint8_t i = 0; i < 6; ++i) key_b[i] = 0xFF ^ key_a[i];
 }
 
-void decodificaBlocco(Blocco &out, const uint8_t dati[16]) {
-    out.numeroOperazione = (uint16_t)dati[0] | ((uint16_t)dati[1] << 8);
-    out.sommaTotaleCredito = (uint16_t)dati[2] | ((uint16_t)dati[3] << 8);
-    out.deposito = dati[4];
-    out.credito = (uint16_t)dati[5] | ((uint16_t)dati[6] << 8);
-    out.dataTransazione =
-        (uint32_t)dati[7] | ((uint32_t)dati[8] << 8) | ((uint32_t)dati[9] << 16) | ((uint32_t)dati[10] << 24);
-    out.puntiFedelta = (uint16_t)dati[11] | ((uint16_t)dati[12] << 8);
-    out.importoUltimaOperazione = (uint16_t)dati[13] | ((uint16_t)dati[14] << 8);
-    out.checkSum = dati[15];
+void decode_block(MicroelBlock &block, const uint8_t data[16]) {
+    block.operation_number = static_cast<uint16_t>(data[0]) | (static_cast<uint16_t>(data[1]) << 8);
+    block.total_credit = static_cast<uint16_t>(data[2]) | (static_cast<uint16_t>(data[3]) << 8);
+    block.deposit = data[4];
+    block.credit = static_cast<uint16_t>(data[5]) | (static_cast<uint16_t>(data[6]) << 8);
+    block.transaction_date = static_cast<uint32_t>(data[7]) | (static_cast<uint32_t>(data[8]) << 8) |
+                             (static_cast<uint32_t>(data[9]) << 16) | (static_cast<uint32_t>(data[10]) << 24);
+    block.loyalty_points = static_cast<uint16_t>(data[11]) | (static_cast<uint16_t>(data[12]) << 8);
+    block.last_operation_amount = static_cast<uint16_t>(data[13]) | (static_cast<uint16_t>(data[14]) << 8);
+    block.checksum = data[15];
 }
 
-bool microel_read_tag(Blocco *settore, PN532 *nfc) {
-    if (nfc == nullptr || settore == nullptr) {
-        uidLength = 0;
+String format_credit(uint16_t cents) {
+    String result = String(cents / 100) + ".";
+    if (cents % 100 < 10) result += "0";
+    result += String(cents % 100) + " euro";
+    return result;
+}
+
+String format_hex_bytes(const uint8_t *bytes, uint8_t length) {
+    String result;
+    for (uint8_t i = 0; i < length; ++i) {
+        if (bytes[i] < 0x10) result += "0";
+        result += String(bytes[i], HEX);
+        if (i + 1 < length) result += " ";
+    }
+    result.toUpperCase();
+    return result;
+}
+
+String format_uid() { return format_hex_bytes(tag_uid, tag_uid_length); }
+
+String format_keys_info() {
+    return "UID (" + String(tag_uid_length) + " byte): " + format_uid() +
+           "\nKey A: " + format_hex_bytes(key_a, 6) + "\nKey B: " + format_hex_bytes(key_b, 6);
+}
+} // namespace
+
+MicroelBlock microel_blocks[3];
+
+void microel_encode_block(const MicroelBlock &block, uint8_t output[16]) {
+    output[0] = static_cast<uint8_t>(block.operation_number & 0xFF);
+    output[1] = static_cast<uint8_t>(block.operation_number >> 8);
+    output[2] = static_cast<uint8_t>(block.total_credit & 0xFF);
+    output[3] = static_cast<uint8_t>(block.total_credit >> 8);
+    output[4] = block.deposit;
+    output[5] = static_cast<uint8_t>(block.credit & 0xFF);
+    output[6] = static_cast<uint8_t>(block.credit >> 8);
+    output[7] = static_cast<uint8_t>(block.transaction_date & 0xFF);
+    output[8] = static_cast<uint8_t>((block.transaction_date >> 8) & 0xFF);
+    output[9] = static_cast<uint8_t>((block.transaction_date >> 16) & 0xFF);
+    output[10] = static_cast<uint8_t>((block.transaction_date >> 24) & 0xFF);
+    output[11] = static_cast<uint8_t>(block.loyalty_points & 0xFF);
+    output[12] = static_cast<uint8_t>(block.loyalty_points >> 8);
+    output[13] = static_cast<uint8_t>(block.last_operation_amount & 0xFF);
+    output[14] = static_cast<uint8_t>(block.last_operation_amount >> 8);
+    output[15] = calculate_checksum(output);
+}
+
+bool microel_read_tag(MicroelBlock *blocks, PN532 *reader) {
+    if (reader == nullptr || blocks == nullptr) {
+        tag_uid_length = 0;
         return false;
     }
 
-    uidLength = 0;
-    const uint32_t readStart = millis();
-    while (millis() - readStart < 5000) {
+    tag_uid_length = 0;
+    const uint32_t read_start = millis();
+    while (millis() - read_start < 5000) {
         if (check(EscPress)) {
             returnToMenu = true;
             return false;
         }
 
-        if (nfc->nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 100)) break;
+        if (reader->nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, tag_uid, &tag_uid_length, 100)) break;
         delay(10);
     }
 
-    if (uidLength == 0) return false;
-
-    if (uidLength == 0 || uidLength > sizeof(uid)) {
-        uidLength = 0;
+    if (tag_uid_length == 0) return false;
+    if (tag_uid_length > sizeof(tag_uid)) {
+        tag_uid_length = 0;
         return false;
     }
 
-    generaChiaveA();
-    generaChiaveB();
+    generate_key_a();
+    generate_key_b();
 
-    bool autenticato = nfc->nfc.mifareclassic_AuthenticateBlock(uid, uidLength, 4, 0, chiaveA);
-    if (!autenticato) {
-        autenticato = nfc->nfc.mifareclassic_AuthenticateBlock(uid, uidLength, 4, 1, chiaveB);
+    bool authenticated = reader->nfc.mifareclassic_AuthenticateBlock(tag_uid, tag_uid_length, 4, 0, key_a);
+    if (!authenticated) {
+        authenticated = reader->nfc.mifareclassic_AuthenticateBlock(tag_uid, tag_uid_length, 4, 1, key_b);
     }
-    if (!autenticato) return false;
+    if (!authenticated) return false;
 
-    uint8_t primoBlocco = 4;
-    uint8_t dati[16];
-    for (uint8_t indice = 0; indice < 3; ++indice) {
-        if (!nfc->nfc.mifareclassic_ReadDataBlock(primoBlocco + indice, dati)) { return false; }
-        decodificaBlocco(settore[indice], dati);
+    const uint8_t first_block = 4;
+    uint8_t data[16];
+    for (uint8_t i = 0; i < 3; ++i) {
+        if (!reader->nfc.mifareclassic_ReadDataBlock(first_block + i, data)) return false;
+        decode_block(blocks[i], data);
     }
 
     return true;
 }
 
-String microel_get_current_credit(Blocco *settore) {
-    if (settore == nullptr) return "No data available";
-
-    const uint16_t centesimi = settore[0].credito;
-    String credito = String(centesimi / 100) + ".";
-    if (centesimi % 100 < 10) credito += "0";
-    credito += String(centesimi % 100) + " euro";
-    return credito;
+String microel_get_current_credit(const MicroelBlock *blocks) {
+    if (blocks == nullptr) return "No data available";
+    return format_credit(blocks[0].credit);
 }
 
-String microel_get_info_string(Blocco *settore) {
-    if (settore == nullptr) return "No data available";
+String microel_get_info_string(const MicroelBlock *blocks) {
+    if (blocks == nullptr) return "No data available";
 
-    String uidString;
-    for (uint8_t i = 0; i < uidLength; ++i) {
-        if (uid[i] < 0x10) uidString += "0";
-        uidString += String(uid[i], HEX);
-        if (i + 1 < uidLength) uidString += " ";
-    }
-    uidString.toUpperCase();
-
-    String keyAString;
-    String keyBString;
-    for (uint8_t i = 0; i < 6; ++i) {
-        if (chiaveA[i] < 0x10) keyAString += "0";
-        keyAString += String(chiaveA[i], HEX);
-        if (i + 1 < 6) keyAString += " ";
-
-        if (chiaveB[i] < 0x10) keyBString += "0";
-        keyBString += String(chiaveB[i], HEX);
-        if (i + 1 < 6) keyBString += " ";
-    }
-    keyAString.toUpperCase();
-    keyBString.toUpperCase();
-
-    return "UID (" + String(uidLength) + " byte): " + uidString + "\nKey A: " + keyAString +
-           "\nKey B: " + keyBString + "\nCurrent credit: " + microel_get_current_credit(settore) +
-           "\nPrevious credit: " + String(settore[1].credito / 100) + "." +
-           (settore[1].credito % 100 < 10 ? "0" : "") + String(settore[1].credito % 100) + " euro";
+    return format_keys_info() + "\nCurrent credit: " + microel_get_current_credit(blocks) +
+           "\nPrevious credit: " + format_credit(blocks[1].credit);
 }
 
-String microel_get_keys_string(Blocco *settore) {
-    if (settore == nullptr) return "No data available";
-
-    String uidString;
-    for (uint8_t i = 0; i < uidLength; ++i) {
-        if (uid[i] < 0x10) uidString += "0";
-        uidString += String(uid[i], HEX);
-        if (i + 1 < uidLength) uidString += " ";
-    }
-    uidString.toUpperCase();
-
-    String keyAString;
-    String keyBString;
-    for (uint8_t i = 0; i < 6; ++i) {
-        if (chiaveA[i] < 0x10) keyAString += "0";
-        keyAString += String(chiaveA[i], HEX);
-        if (i + 1 < 6) keyAString += " ";
-
-        if (chiaveB[i] < 0x10) keyBString += "0";
-        keyBString += String(chiaveB[i], HEX);
-        if (i + 1 < 6) keyBString += " ";
-    }
-    keyAString.toUpperCase();
-    keyBString.toUpperCase();
-
-    return "UID (" + String(uidLength) + " byte): " + uidString + "\nKey A: " + keyAString +
-           "\nKey B: " + keyBString;
+String microel_get_keys_string(const MicroelBlock *blocks) {
+    if (blocks == nullptr) return "No data available";
+    return format_keys_info();
 }
 
-bool microel_set_cents(Blocco *settore, uint16_t cents) {
-    if (settore == nullptr) return false;
+bool microel_set_cents(MicroelBlock *blocks, uint16_t cents) {
+    if (blocks == nullptr) return false;
+    if (cents < PREVIOUS_CREDIT_OFFSET_CENTS) return false;
 
-    const uint32_t data = 0xD25E501A;
-    const uint16_t importo = cents > settore[0].credito ? cents - settore[0].credito : cents;
+    const uint32_t transaction_date = 0xD25E501A;
+    const uint16_t amount = cents > blocks[0].credit ? cents - blocks[0].credit : cents;
 
-    settore[1] = settore[0];
+    blocks[1] = blocks[0];
+    blocks[1].credit = cents - PREVIOUS_CREDIT_OFFSET_CENTS;
 
-    settore[0].numeroOperazione++;
-    settore[0].sommaTotaleCredito += importo;
-    settore[0].credito = cents;
-    settore[0].dataTransazione = data;
-    settore[0].importoUltimaOperazione = importo;
+    blocks[0].operation_number++;
+    blocks[0].total_credit += amount;
+    blocks[0].credit = cents;
+    blocks[0].transaction_date = transaction_date;
+    blocks[0].last_operation_amount = amount;
 
-    settore[2] = settore[0];
+    blocks[2] = blocks[0];
 
     return true;
 }
 
-bool microel_write_modified_blocks(Blocco *settore, PN532 *nfc) {
-    if (nfc == nullptr || settore == nullptr) return false;
+bool microel_write_modified_blocks(const MicroelBlock *blocks, PN532 *reader) {
+    if (reader == nullptr || blocks == nullptr) return false;
 
-    uint8_t bloccoDati[16];
-    uint8_t blocchi[] = {4, 5, 6};
+    uint8_t block_data[16];
+    const uint8_t block_numbers[] = {4, 5, 6};
 
-    for (int i = 0; i < 3; i++) {
-        microel_encode_block(settore[i], bloccoDati);
-        if (!nfc->nfc.mifareclassic_WriteDataBlock(blocchi[i], bloccoDati)) return false;
+    for (uint8_t i = 0; i < 3; ++i) {
+        microel_encode_block(blocks[i], block_data);
+        if (!reader->nfc.mifareclassic_WriteDataBlock(block_numbers[i], block_data)) return false;
     }
 
     return true;
