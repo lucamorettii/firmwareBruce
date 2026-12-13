@@ -1,38 +1,41 @@
 /**
  * @file YBB.h
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
-#ifndef __YBB_H__
-#define __YBB_H__
+#ifndef BRUCE_YBB_H
+#define BRUCE_YBB_H
 
 #include "modules/rfid/PN532.h"
-#include <Arduino.h>
 
 class YBB {
 public:
-    enum YBB_State { IDLE_MODE, READ_TAG_MODE, SET_CREDIT_MODE, ADD_CREDIT_MODE };
-
-    YBB();
+    YBB() = default;
     ~YBB();
 
-    void setup();
-    void loop();
+    YBB(const YBB &) = delete;
+    YBB &operator=(const YBB &) = delete;
+
+    void run();
 
 private:
-    PN532 *nfc = nullptr;
+    enum class State { IDLE_MODE, READ_TAG_MODE, SET_CREDIT_MODE, ADD_CREDIT_MODE };
 
-    YBB_State current_state;
-    bool _screen_drawn = false;
+    PN532 nfc_{PN532::CONNECTION_TYPE::I2C};
+    State current_state_ = State::IDLE_MODE;
+    bool screen_drawn_ = false;
 
+    bool load_ybb_keys();
+    bool read_credit_block(uint8_t *buffer);
+    bool prepare_credit_block(uint8_t *buffer);
+    void event_loop();
     void display_banner();
     void select_state();
-    void set_state(YBB_State state);
+    void set_state(State state);
     void read_tag();
-    void set_credit_tag();
-    void add_credit_tag();
+    void change_credit(bool add);
+    void write_credit_block(uint8_t *buffer, uint16_t credit_cents);
     void show_main_menu();
 };
 

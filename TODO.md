@@ -4,14 +4,10 @@
     - Import vendor (da sistemare il menu e da verificare)
   - Microel
     - Set (da testare) e Add
-  - YBB (controllo che funzioni)
-  - StoBene (controllo che funzioni)
 
 - File modificati
   - A mikai-x3-linux/personal/mikai.cpp
   - A mikai-x3-linux/personal/mikai.h
-  - A src/modules/rfidDue/YBB.cpp
-  - A src/modules/rfidDue/YBB.h
   - A src/modules/rfidDue/microel.cpp
   - A src/modules/rfidDue/microel.h
   - A src/modules/rfidDue/microel_logic.cpp
@@ -20,8 +16,8 @@
   - A src/modules/rfidDue/mikai.h
   - A src/modules/rfidDue/mikai_logic.cpp
   - A src/modules/rfidDue/mikai_logic.h
-  - A src/modules/rfidDue/stoBene.cpp
-  - A src/modules/rfidDue/stoBene.h
 
 - Verificare
   - Aqvagold
+  - YBB
+  - stoBene
