@@ -1,9 +1,8 @@
 /**
  * @file mikai_logic.cpp
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
 #include "mikai_logic.h"
 #include "core/mykeyboard.h"
@@ -12,6 +11,7 @@ Arduino_PN532_SRIX nfcSrix(255, 255);
 struct srix_t srix;
 struct mykey_t srixKey = {&srix, 0};
 
+// Attende la selezione del tag da parte del lettore, consentendo l'annullamento.
 static bool nfc_wait_and_select(Arduino_PN532_SRIX *nfc) {
     if (!nfc->SRIX_init()) return false;
     for (int attempt = 0; attempt < 60; attempt++) {
@@ -25,6 +25,7 @@ static bool nfc_wait_and_select(Arduino_PN532_SRIX *nfc) {
     return false;
 }
 
+// Tenta di ripristinare la comunicazione tra lettore e tag.
 static bool nfc_reselect(Arduino_PN532_SRIX *nfc) {
     nfc->SRIX_init();
     for (int i = 0; i < 60; i++) {
@@ -38,6 +39,7 @@ static bool nfc_reselect(Arduino_PN532_SRIX *nfc) {
     return false;
 }
 
+// Legge un blocco del tag e ripete la selezione se la comunicazione si interrompe.
 static bool read_block(Arduino_PN532_SRIX *nfc, uint8_t rx[4], uint8_t blockNum) {
     while (!nfc->SRIX_read_block(blockNum, rx)) {
         if (!nfc_reselect(nfc)) return false;
@@ -45,6 +47,7 @@ static bool read_block(Arduino_PN532_SRIX *nfc, uint8_t rx[4], uint8_t blockNum)
     return true;
 }
 
+// Scrive un blocco modificato e verifica la scrittura rileggendolo.
 static bool write_block(Arduino_PN532_SRIX *nfc, struct srix_t *target, uint8_t blockNum) {
     while (true) {
         if (check(EscPress)) {
@@ -59,6 +62,7 @@ static bool write_block(Arduino_PN532_SRIX *nfc, struct srix_t *target, uint8_t 
     }
 }
 
+// Converte un blocco tra la rappresentazione memorizzata e quella logica.
 static void encode_decode_block(uint8_t block[4]) {
     uint8_t in[4] = {block[0], block[1], block[2], block[3]};
 
@@ -83,11 +87,13 @@ static void encode_decode_block(uint8_t block[4]) {
     block[3] |= (in[3] & 0x03);
 }
 
+// Aggiorna il checksum di un blocco logico del tag.
 static void calculateBlockChecksum(uint8_t block[4], uint8_t blockNum) {
     block[0] = 0xFF - blockNum - (block[3] & 0x0F) - ((block[3] >> 4) & 0x0F) - (block[2] & 0x0F) -
                ((block[2] >> 4) & 0x0F) - (block[1] & 0x0F) - ((block[1] >> 4) & 0x0F);
 }
 
+// Calcola la chiave associata al tag caricato.
 static void calculateEncryptionKey(struct mykey_t *key) {
     uint32_t otp = (((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][3]) << 24) |
                     ((uint32_t)(0xFFu - key->srix4k->eeprom[0x06][2]) << 16) |
@@ -109,6 +115,7 @@ static void calculateEncryptionKey(struct mykey_t *key) {
     key->encryptionKey = masterKey * otp;
 }
 
+// Restituisce la posizione corrente nello storico delle transazioni del tag.
 static uint8_t get_current_transaction_offset(struct mykey_t *key) {
     if (key->srix4k->eeprom[0x3C][1] == 0xFF) return 0x07;
 
@@ -123,6 +130,7 @@ static uint8_t get_current_transaction_offset(struct mykey_t *key) {
     return cur[1];
 }
 
+// Carica identità e memoria di un tag compatibile nella struttura fornita.
 bool mikai_read_tag(struct mykey_t *key, Arduino_PN532_SRIX *nfc) {
     memset(key->srix4k, 0, sizeof(struct srix_t));
     key->srix4k->srixFlag = srix_flag_init();
@@ -147,6 +155,7 @@ bool mikai_read_tag(struct mykey_t *key, Arduino_PN532_SRIX *nfc) {
     return true;
 }
 
+// Verifica se i dati vendor contengono la firma di ripristino di fabbrica.
 bool mikai_is_reset(struct mykey_t *key) {
     return key->srix4k->eeprom[0x18][0] == 0x8F && key->srix4k->eeprom[0x18][1] == 0xCD &&
            key->srix4k->eeprom[0x18][2] == 0x0F && key->srix4k->eeprom[0x18][3] == 0x48 &&
@@ -154,6 +163,7 @@ bool mikai_is_reset(struct mykey_t *key) {
            key->srix4k->eeprom[0x19][2] == 0x00 && key->srix4k->eeprom[0x19][3] == 0x07;
 }
 
+// Verifica se il tag segnala un Lock-ID attivo.
 bool mikai_check_lock_id(struct mykey_t *key) {
     uint8_t cc[4];
     cc[0] = key->srix4k->eeprom[0x21][0] ^ (key->encryptionKey >> 24);
@@ -168,6 +178,7 @@ bool mikai_check_lock_id(struct mykey_t *key) {
     return (key->srix4k->eeprom[0x05][3] == 0x7F && saved != cc[0]);
 }
 
+// Restituisce il credito memorizzato, decodificato in centesimi.
 uint16_t mikai_get_current_credit(struct mykey_t *key) {
     uint8_t cc[4];
     cc[0] = key->srix4k->eeprom[0x21][0] ^ (key->encryptionKey >> 24);
@@ -179,6 +190,7 @@ uint16_t mikai_get_current_credit(struct mykey_t *key) {
     return (uint16_t)((cc[2] << 8) | cc[3]);
 }
 
+// Formatta identità, stato, data di produzione e storico delle transazioni del tag.
 void mikai_get_info_string(struct mykey_t *key, char *out, size_t outLen) {
     char tmp[80];
     out[0] = '\0';
@@ -189,7 +201,7 @@ void mikai_get_info_string(struct mykey_t *key, char *out, size_t outLen) {
     strncat(out, tmp, outLen - strlen(out) - 1);
 
     bool lockId = mikai_check_lock_id(key);
-    snprintf(tmp, sizeof(tmp), "Lock ID: %s\n", lockId ? "si" : "no");
+    snprintf(tmp, sizeof(tmp), "Lock ID: %s\n", lockId ? "yes" : "no");
     strncat(out, tmp, outLen - strlen(out) - 1);
 
     if (!lockId) {
@@ -200,7 +212,7 @@ void mikai_get_info_string(struct mykey_t *key, char *out, size_t outLen) {
         }
         snprintf(tmp, sizeof(tmp), "SK: %08X\n", key->encryptionKey);
         strncat(out, tmp, outLen - strlen(out) - 1);
-        snprintf(tmp, sizeof(tmp), "Associated vendor: %s\n", !mikai_is_reset(key) ? "si" : "no");
+        snprintf(tmp, sizeof(tmp), "Associated vendor: %s\n", !mikai_is_reset(key) ? "yes" : "no");
         strncat(out, tmp, outLen - strlen(out) - 1);
     }
 
@@ -232,6 +244,7 @@ void mikai_get_info_string(struct mykey_t *key, char *out, size_t outLen) {
     }
 }
 
+// Converte una data nel conteggio di giorni usato dai metadati del tag.
 static uint32_t days_difference(int day, int month, int year) {
     if (month < 3) {
         year--;
@@ -240,6 +253,7 @@ static uint32_t days_difference(int day, int month, int year) {
     return (uint32_t)(year * 365 + year / 4 - year / 100 + year / 400 + (month * 153 + 3) / 5 + day - 728692);
 }
 
+// Aggiorna in memoria il credito e lo storico delle transazioni con gli incrementi supportati.
 int mikai_add_cents(struct mykey_t *key, uint16_t cents, uint8_t day, uint8_t month, uint8_t year) {
     if (mikai_check_lock_id(key)) return -1;
     if (mikai_is_reset(key)) return -2;
@@ -323,6 +337,8 @@ int mikai_add_cents(struct mykey_t *key, uint16_t cents, uint8_t day, uint8_t mo
     return 0;
 }
 
+// Ricostruisce in memoria credito e storico con gli incrementi supportati; in caso di errore ripristina i
+// dati precedenti.
 int mikai_set_cents(struct mykey_t *key, uint16_t cents, uint8_t day, uint8_t month, uint8_t year) {
     uint8_t dump21[SRIX_BLOCK_LENGTH];
     uint8_t dump34[9 * SRIX_BLOCK_LENGTH];
@@ -347,6 +363,7 @@ int mikai_set_cents(struct mykey_t *key, uint16_t cents, uint8_t day, uint8_t mo
     return 0;
 }
 
+// Aggiorna in memoria i dati vendor e lo stato correlato.
 void mikai_import_vendor(struct mykey_t *key, const uint8_t block18[4], const uint8_t block19[4]) {
     memcpy(key->srix4k->eeprom[0x18], block18, SRIX_BLOCK_LENGTH);
     srix_flag_add(&key->srix4k->srixFlag, 0x18);
@@ -389,12 +406,14 @@ void mikai_import_vendor(struct mykey_t *key, const uint8_t block18[4], const ui
     srix_flag_add(&key->srix4k->srixFlag, 0x1D);
 }
 
+// Copia i dati vendor del tag caricato nel buffer del chiamante.
 int mikai_export_vendor(struct mykey_t *key, uint8_t buffer[8]) {
     if (mikai_is_reset(key)) return -1;
     memcpy(buffer, key->srix4k->eeprom[0x18], SRIX_BLOCK_LENGTH * 2);
     return 0;
 }
 
+// Prepara i valori di reset per i dati scrivibili del tag.
 void mikai_reset_key(struct mykey_t *key) {
     for (uint8_t i = 0x10; i < SRIX4K_BLOCKS; i++) {
         uint8_t block[4] = {0, 0, 0, 0};
@@ -528,6 +547,7 @@ void mikai_reset_key(struct mykey_t *key) {
     }
 }
 
+// Scrive sul tag tutte le modifiche pendenti in memoria e ne azzera i contrassegni.
 int mikai_write_modified_blocks(struct mykey_t *key, Arduino_PN532_SRIX *nfc) {
     if (srix_flag_get(&key->srix4k->srixFlag, 0x06)) {
         if (!write_block(nfc, key->srix4k, 0x06)) return -1;
@@ -542,19 +562,23 @@ int mikai_write_modified_blocks(struct mykey_t *key, Arduino_PN532_SRIX *nfc) {
     return 0;
 }
 
+// Indica se dei dati del tag sono contrassegnati per la scrittura.
 bool mikai_has_pending_writes(struct mykey_t *key) { return srix_flag_isModified(&key->srix4k->srixFlag); }
 
+// Copia UID e immagine completa della memoria del tag nei buffer forniti dal chiamante.
 void mikai_export_dump(struct mykey_t *key, uint64_t *uid_out, uint8_t eeprom_out[SRIX4K_BYTES]) {
     memcpy(eeprom_out, key->srix4k->eeprom, SRIX4K_BYTES);
     *uid_out = key->srix4k->uid;
 }
 
+// Sostituisce in memoria un blocco scrivibile e lo contrassegna come pendente.
 void mikai_modify_block(struct mykey_t *key, const uint8_t block[4], uint8_t blockNum) {
     if (blockNum < 0x10 || blockNum > 0x7F) return;
     memcpy(key->srix4k->eeprom[blockNum], block, 4);
     srix_flag_add(&key->srix4k->srixFlag, blockNum);
 }
 
+// Riduce il contatore interno del tag se la capacità disponibile è sufficiente.
 static bool srix_decrease_block6(struct srix_t *target, uint32_t toDecrease) {
     if (toDecrease == 0) return true;
 
@@ -572,6 +596,7 @@ static bool srix_decrease_block6(struct srix_t *target, uint32_t toDecrease) {
     return true;
 }
 
+// Prepara il reset dell'area OTP e indica se può essere completato.
 static int srix_reset_otp_internal(struct srix_t *target) {
     uint8_t reset[5 * SRIX_BLOCK_LENGTH];
     memset(reset, 0xFF, sizeof(reset));
@@ -587,6 +612,7 @@ static int srix_reset_otp_internal(struct srix_t *target) {
     return 0;
 }
 
+// Tenta il reset dell'area OTP e, se riesce, aggiorna la chiave in memoria.
 void mikai_reset_otp(struct mykey_t *key) {
     if (srix_reset_otp_internal(key->srix4k) >= 0) { calculateEncryptionKey(key); }
 }

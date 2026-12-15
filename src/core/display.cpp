@@ -191,17 +191,16 @@ void displayRedStripe(const String &text, uint16_t fgcolor, uint16_t bgcolor) {
         wrappedLines = wrapText(text, maxCharsFP);
     }
 
-    // Adjust box height based on number of lines
-    if (wrappedLines.size() > 1) { boxHeight = 13 + (wrappedLines.size() * (size == FM ? 8 : 10)); }
+    tft.setTextSize(size);
+    const int lineHeight = tft.fontHeight(1);
+    if (wrappedLines.size() > 1) { boxHeight = 13 + static_cast<int>(wrappedLines.size()) * lineHeight; }
 
     tft.drawPixel(0, 0, 0);
     tft.fillRoundRect(10, tftHeight / 2 - boxHeight / 2, tftWidth - 20, boxHeight, 7, bgcolor);
     tft.setTextColor(fgcolor, bgcolor);
-    tft.setTextSize(size);
 
     // Draw each line centered
-    int lineHeight = size == FM ? 8 : 10;
-    int startY = tftHeight / 2 - (wrappedLines.size() * lineHeight) / 2;
+    const int startY = tftHeight / 2 - (static_cast<int>(wrappedLines.size()) * lineHeight) / 2;
     for (size_t i = 0; i < wrappedLines.size(); i++) {
         tft.drawCentreString(wrappedLines[i], tftWidth / 2, startY + i * lineHeight);
     }

@@ -1,22 +1,13 @@
-- Todo
-  - Mikai
-    - Reset (aggiungere possibilità di uscita in lettura e scrittura, fare test)
-    - Import vendor (da sistemare il menu e da verificare)
-
 - File modificati
   - A mikai-x3-linux/personal/mikai.cpp
   - A mikai-x3-linux/personal/mikai.h
-  - A src/modules/rfidDue/microel.cpp
-  - A src/modules/rfidDue/microel.h
-  - A src/modules/rfidDue/microel_logic.cpp
-  - A src/modules/rfidDue/microel_logic.h
-  - A src/modules/rfidDue/mikai.cpp
-  - A src/modules/rfidDue/mikai.h
-  - A src/modules/rfidDue/mikai_logic.cpp
-  - A src/modules/rfidDue/mikai_logic.h
 
 - Verificare
   - Aqvagold
   - YBB
   - stoBene
   - Microel
+  - Mikai
+
+- Mikai
+  - Reset, Import vendor e Export vendor

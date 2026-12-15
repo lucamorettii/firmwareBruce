@@ -1,31 +1,30 @@
 /**
  * @file mikai_logic.h
  * @author Luca Moretti
- * @brief
  * @version 0.1
- * @date 2026-09-26
+ * @date 2026-12-12
  */
-#ifndef MIKAI_LOGIC_H
-#define MIKAI_LOGIC_H
+#ifndef BRUCE_MIKAI_LOGIC_H
+#define BRUCE_MIKAI_LOGIC_H
 
 #include "pn532_srix.h"
 
 // Funzione                         Descrizione
-// mikai_read_tag                   Legge UID + 128 blocchi, calcola chiave
-// mikai_is_reset                   true se tag in stato di fabbrica
-// mikai_check_lock_id              true se Lock-ID attivo (sola lettura)
-// mikai_get_current_credit         Decifra e restituisce credito in centesimi
-// mikai_get_info_string            Compone stringa info (UID, Lock ID, credito, SK, data prod, transazioni)
-// mikai_add_cents                  Aggiunge centesimi con step 5/10/20/50/100/200
-// mikai_set_cents                  Azzera storico e imposta credito esatto
-// mikai_import_vendor              Imposta nuovo vendor e ricalcola chiave
-// mikai_export_vendor              Copia blocchi vendor (0x18-0x19) in buffer
-// mikai_reset_key                  Reset completo del tag (tutti i blocchi 0x10-0x7F)
-// mikai_write_modified_blocks      Scrive blocchi modificati sul tag fisico
-// mikai_has_pending_writes         true se ci sono blocchi da scrivere
-// mikai_export_dump                Copia UID + EEPROM per salvataggio
-// mikai_modify_block               Modifica blocco arbitrario (0x10-0x7F)
-// mikai_reset_otp                  Reset contatori OTP (blocchi 0x00-0x04)
+// mikai_read_tag                   Carica UID e memoria del tag nella struttura fornita
+// mikai_is_reset                   Verifica la firma di ripristino nei dati vendor
+// mikai_check_lock_id              Verifica se il tag segnala un Lock-ID attivo
+// mikai_get_current_credit         Restituisce il credito decodificato in centesimi
+// mikai_get_info_string            Formatta identità, stato, data di produzione e transazioni
+// mikai_add_cents                  Aggiorna credito e storico in memoria con incrementi supportati
+// mikai_set_cents                  Ricostruisce credito e storico in memoria con incrementi supportati
+// mikai_import_vendor              Aggiorna in memoria i dati vendor e lo stato correlato
+// mikai_export_vendor              Copia i dati vendor dallo stato del tag in memoria
+// mikai_reset_key                  Prepara i valori di reset per i dati scrivibili del tag
+// mikai_write_modified_blocks      Scrive sul tag fisico le modifiche pendenti
+// mikai_has_pending_writes         Indica se dati del tag sono contrassegnati per la scrittura
+// mikai_export_dump                Copia UID e memoria del tag nei buffer di output
+// mikai_modify_block               Sostituisce in memoria un blocco scrivibile e lo contrassegna
+// mikai_reset_otp                  Prepara in memoria il reset dell'area OTP
 
 #define SRIX4K_BLOCKS 128
 #define SRIX_BLOCK_LENGTH 4
@@ -88,4 +87,4 @@ void mikai_export_dump(struct mykey_t *key, uint64_t *uid_out, uint8_t eeprom_ou
 void mikai_modify_block(struct mykey_t *key, const uint8_t block[4], uint8_t blockNum);
 void mikai_reset_otp(struct mykey_t *key);
 
-#endif // MIKAI_LOGIC_H
+#endif
